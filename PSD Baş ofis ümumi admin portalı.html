@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSD Baş Ofis • İdarəçi Komanda Paneli — Baku Electronics</title>
+
+    <!-- Google Fonts: Inter & Noto Serif (Full Azerbaijani Latin-Extended Support) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. DESIGN TOKENS & THEME SYSTEM (OBSIDIAN & CHAMPAGNE GOLD / ALABASTER)
+           ========================================================================== */
+        :root {
+            --bg-canvas-start: #05070C;
+            --bg-canvas-end: #0B0F19;
+            --bg-surface: rgba(15, 20, 32, 0.72);
+            --bg-surface-strong: rgba(13, 18, 30, 0.92);
+            --bg-surface-hover: rgba(22, 29, 46, 0.84);
+            --bg-input: rgba(255, 255, 255, 0.04);
+            --bg-elevated: rgba(20, 26, 42, 0.88);
+
+            --border-gold: rgba(212, 175, 55, 0.16);
+            --border-gold-strong: rgba(212, 175, 55, 0.42);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --grid-line: rgba(212, 175, 55, 0.035);
+
+            --gold: #D4AF37;
+            --gold-light: #E5C158;
+            --gold-dark: #B88A28;
+            --gold-gradient: linear-gradient(135deg, #E5C158 0%, #D4AF37 50%, #B88A28 100%);
+            --gold-soft: rgba(212, 175, 55, 0.12);
+
+            --crimson: #C8102E;
+            --crimson-soft: rgba(200, 16, 46, 0.14);
+            --emerald: #10B981;
+            --emerald-soft: rgba(16, 185, 129, 0.14);
+            --sapphire: #3B82F6;
+
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --text-muted: #64748B;
+            --text-on-gold: #090C14;
+
+            --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.45);
+            --shadow-hover: 0 22px 48px rgba(0, 0, 0, 0.65), 0 0 24px rgba(212, 175, 55, 0.12);
+            --shadow-modal: 0 32px 80px rgba(0, 0, 0, 0.78);
+
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 26px;
+
+            --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+            --font-sans: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-display: 'Noto Serif', Georgia, serif;
+        }
+
+        /* Light Executive Theme — Alabaster & Platinum */
+        body.light-theme {
+            --bg-canvas-start: #F6F5F0;
+            --bg-canvas-end: #ECEAE1;
+            --bg-surface: rgba(255, 255, 255, 0.80);
+            --bg-surface-strong: rgba(255, 255, 255, 0.96);
+            --bg-surface-hover: rgba(255, 255, 255, 0.95);
+            --bg-input: rgba(17, 24, 39, 0.04);
+            --bg-elevated: rgba(255, 255, 255, 0.96);
+
+            --border-gold: rgba(154, 123, 44, 0.22);
+            --border-gold-strong: rgba(154, 123, 44, 0.52);
+            --border-subtle: rgba(17, 24, 39, 0.09);
+            --grid-line: rgba(154, 123, 44, 0.055);
+
+            --gold: #9A7B2C;
+            --gold-light: #B69238;
+            --gold-dark: #7D6220;
+            --gold-gradient: linear-gradient(135deg, #B69238 0%, #9A7B2C 55%, #7D6220 100%);
+            --gold-soft: rgba(154, 123, 44, 0.11);
+
+            --text-primary: #111827;
+            --text-secondary: #4B5563;
+            --text-muted: #6B7280;
+            --text-on-gold: #FFFFFF;
+
+            --shadow-card: 0 10px 30px rgba(17, 24, 39, 0.07);
+            --shadow-hover: 0 18px 40px rgba(17, 24, 39, 0.12), 0 0 20px rgba(154, 123, 44, 0.12);
+            --shadow-modal: 0 28px 70px rgba(17, 24, 39, 0.22);
+        }
+
+        /* ==========================================================================
+           2. RESET & ATMOSPHERIC CANVAS
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            font-family: var(--font-sans);
+            color: var(--text-primary);
+            background: linear-gradient(155deg, var(--bg-canvas-start) 0%, var(--bg-canvas-end) 100%);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background 0.4s var(--ease-silk), color 0.3s ease;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse 65% 50% at 12% 8%, rgba(212, 175, 55, 0.09), transparent 60%),
+                radial-gradient(ellipse 55% 45% at 88% 12%, rgba(30, 64, 175, 0.10), transparent 60%),
+                radial-gradient(ellipse 45% 40% at 50% 95%, rgba(200, 16, 46, 0.05), transparent 65%);
+        }
+
+        body.light-theme::before {
+            background:
+                radial-gradient(ellipse 65% 50% at 12% 8%, rgba(154, 123, 44, 0.10), transparent 60%),
+                radial-gradient(ellipse 55% 45% at 88% 12%, rgba(59, 130, 246, 0.06), transparent 60%);
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(circle at center, black 45%, transparent 100%);
+            -webkit-mask-image: radial-gradient(circle at center, black 45%, transparent 100%);
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.25); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.5); }
+
+        /* ==========================================================================
+           3. SHARED UI COMPONENTS (TICKER, NAV, BUTTONS, TABLES, MODALS, TOASTS)
+           ========================================================================== */
+        .app-shell {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+
+        .ticker-bar {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 7px 24px;
+            background: var(--bg-surface-strong);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-gold);
+            flex-shrink: 0;
+            z-index: 30;
+        }
+
+        .ticker-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--gold-gradient);
+            color: var(--text-on-gold);
+            font-family: var(--font-sans);
+            font-size: 10.5px;
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            flex-shrink: 0;
+            box-shadow: 0 2px 12px rgba(212, 175, 55, 0.28);
+            border: none;
+        }
+
+        .ticker-badge svg {
+            width: 11px;
+            height: 11px;
+            flex-shrink: 0;
+        }
+
+        .ticker-viewport {
+            overflow: hidden;
+            flex: 1;
+            mask-image: linear-gradient(90deg, transparent, black 3%, black 97%, transparent);
+            -webkit-mask-image: linear-gradient(90deg, transparent, black 3%, black 97%, transparent);
+        }
+
+        .ticker-track {
+            display: inline-block;
+            white-space: nowrap;
+            font-family: var(--font-sans);
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--text-primary);
+            letter-spacing: 0.15px;
+            animation: tickerScroll 32s linear infinite;
+        }
+
+        .ticker-track:hover { animation-play-state: paused; }
+
+        @keyframes tickerScroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .top-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 24px;
+            background: var(--bg-surface);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--border-gold);
+            flex-shrink: 0;
+            z-index: 25;
+        }
+
+        .brand-cluster {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .logo-halo {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--gold-light), var(--crimson));
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.25), 0 0 12px rgba(200, 16, 46, 0.2);
+            flex-shrink: 0;
+        }
+
+        .logo-halo img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            background: #05070C;
+        }
+
+        .brand-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            border-left: 1px solid var(--border-gold);
+            padding-left: 14px;
+            min-width: 0;
+        }
+
+        .brand-title {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-sub {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .exec-identity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 2px;
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .exec-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .exec-pill svg { width: 12px; height: 12px; color: var(--gold); }
+
+        .exec-clock {
+            font-variant-numeric: tabular-nums;
+            color: var(--text-muted);
+            font-weight: 600;
+            padding-left: 10px;
+            border-left: 1px solid var(--border-subtle);
+        }
+
+        .search-shell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: 999px;
+            padding: 8px 16px;
+            width: 100%;
+            max-width: 320px;
+            transition: all 0.25s var(--ease-silk);
+        }
+
+        .search-shell:focus-within {
+            border-color: var(--border-gold-strong);
+            background: var(--bg-surface-strong);
+            box-shadow: 0 0 0 3px var(--gold-soft);
+        }
+
+        .search-shell svg { width: 15px; height: 15px; color: var(--gold); flex-shrink: 0; }
+
+        .search-shell input {
+            background: transparent;
+            border: none;
+            outline: none;
+            width: 100%;
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 12.5px;
+            font-weight: 500;
+        }
+
+        .search-shell input::placeholder { color: var(--text-muted); }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .icon-btn {
+            position: relative;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-input);
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.25s var(--ease-silk);
+        }
+
+        .icon-btn:hover {
+            color: var(--gold-light);
+            border-color: var(--border-gold-strong);
+            background: var(--gold-soft);
+            transform: translateY(-1px);
+        }
+
+        .icon-btn svg { width: 15px; height: 15px; }
+
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            border: none;
+            background: var(--gold-gradient);
+            color: var(--text-on-gold);
+            font-family: var(--font-sans);
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.28s var(--ease-silk);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
+            white-space: nowrap;
+        }
+
+        .btn-gold:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(212, 175, 55, 0.38);
+            filter: brightness(1.05);
+        }
+
+        .btn-gold:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn-gold svg { width: 14px; height: 14px; }
+
+        .btn-outline-gold {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border-gold-strong);
+            background: var(--gold-soft);
+            color: var(--gold-light);
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: all 0.25s var(--ease-silk);
+            white-space: nowrap;
+        }
+
+        body.light-theme .btn-outline-gold { color: var(--gold-dark); }
+
+        .btn-outline-gold:hover {
+            background: var(--gold-gradient);
+            color: var(--text-on-gold);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline-gold svg { width: 13px; height: 13px; }
+
+        .notif-badge {
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            min-width: 17px;
+            height: 17px;
+            padding: 0 4px;
+            border-radius: 999px;
+            background: var(--crimson);
+            color: #fff;
+            font-size: 9.5px;
+            font-weight: 800;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 10px rgba(200, 16, 46, 0.7);
+            border: 1.5px solid var(--bg-canvas-start);
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: var(--emerald-soft);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--emerald);
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--emerald);
+            box-shadow: 0 0 10px var(--emerald);
+            animation: pulseEmerald 2.2s infinite;
+        }
+
+        @keyframes pulseEmerald {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.55; transform: scale(0.85); }
+        }
+
+        /* Full-Screen App Viewer */
+        #app-viewer {
+            position: fixed;
+            inset: 0;
+            z-index: 400;
+            display: none;
+            flex-direction: column;
+            background: var(--bg-canvas-start);
+        }
+
+        .viewer-bar {
+            height: 54px;
+            padding: 0 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-surface-strong);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-gold);
+            flex-shrink: 0;
+        }
+
+        .viewer-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border-gold);
+            background: var(--gold-soft);
+            color: var(--gold-light);
+            font-family: var(--font-sans);
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.25s var(--ease-silk);
+        }
+
+        body.light-theme .viewer-back-btn { color: var(--gold-dark); }
+        .viewer-back-btn:hover { background: var(--gold-gradient); color: var(--text-on-gold); }
+        .viewer-back-btn svg { width: 15px; height: 15px; }
+
+        .viewer-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        #app-iframe {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #0B0F19;
+        }
+
+        /* Executive Tables & Modals */
+        .exec-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .exec-table th {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            padding: 11px 14px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--gold);
+            background: var(--bg-surface-strong);
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .exec-table td {
+            padding: 12px 14px;
+            font-size: 12.5px;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            vertical-align: top;
+        }
+
+        .exec-table tr:hover td { background: var(--gold-soft); }
+        .table-empty { text-align: center !important; padding: 36px 16px !important; color: var(--text-muted) !important; }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 900;
+            background: rgba(3, 5, 10, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.open { display: flex; }
+
+        .modal-box {
+            width: 100%;
+            max-width: 860px;
+            max-height: 82vh;
+            border-radius: var(--radius-xl);
+            background: var(--bg-surface-strong);
+            border: 1px solid var(--border-gold-strong);
+            box-shadow: var(--shadow-modal);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            animation: modalIn 0.32s var(--ease-silk);
+        }
+
+        .modal-box.sm { max-width: 480px; }
+        .modal-box.md { max-width: 680px; }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .modal-header {
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-gold);
+            background: var(--gold-soft);
+        }
+
+        .modal-title {
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .modal-title svg { width: 17px; height: 17px; color: var(--gold); }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-input);
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .modal-close:hover { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+
+        .modal-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 22px 24px;
+        }
+
+        .modal-body.flush { padding: 0; }
+
+        .modal-footer {
+            padding: 14px 24px;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .exec-textarea, .exec-input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-gold);
+            background: var(--bg-input);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .exec-textarea { min-height: 110px; resize: vertical; }
+        .exec-textarea:focus, .exec-input:focus {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 0 3px var(--gold-soft);
+        }
+
+        /* Executive Toast Stack */
+        #toast-stack {
+            position: fixed;
+            top: 56px;
+            right: 22px;
+            z-index: 1200;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .toast-item {
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            border-radius: var(--radius-md);
+            background: var(--bg-surface-strong);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-gold-strong);
+            border-left: 3px solid var(--gold);
+            color: var(--text-primary);
+            font-size: 12.5px;
+            font-weight: 600;
+            box-shadow: var(--shadow-modal);
+            animation: toastIn 0.32s var(--ease-silk);
+            max-width: 360px;
+        }
+
+        .toast-item.error { border-left-color: var(--crimson); }
+        .toast-item.success { border-left-color: var(--emerald); }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateX(24px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ==========================================================================
+           4. ADMIN COMMAND PANEL STYLES
+           ========================================================================== */
+        .ticker-badge.editable {
+            cursor: pointer;
+            transition: transform 0.2s var(--ease-silk), filter 0.2s ease;
+        }
+        .ticker-badge.editable:hover {
+            transform: scale(1.04);
+            filter: brightness(1.08);
+        }
+
+        .admin-workspace {
+            flex: 1;
+            overflow-y: auto;
+            padding: 28px 32px 48px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 22px;
+            align-content: start;
+        }
+
+        .admin-card {
+            position: relative;
+            height: 264px;
+            display: flex;
+            flex-direction: column;
+            border-radius: var(--radius-lg);
+            background: var(--bg-surface);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--border-gold);
+            box-shadow: var(--shadow-card);
+            transition: transform 0.35s var(--ease-silk), box-shadow 0.35s var(--ease-silk), border-color 0.25s ease;
+        }
+
+        .admin-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--border-gold-strong);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .admin-card.over {
+            border: 2px dashed var(--gold-light);
+            opacity: 0.85;
+        }
+
+        .admin-card-header {
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-bottom: 1px solid var(--border-subtle);
+            background: rgba(255, 255, 255, 0.02);
+            border-top-left-radius: var(--radius-lg);
+            border-top-right-radius: var(--radius-lg);
+        }
+
+        .drag-handle { cursor: grab; }
+        .drag-handle:active { cursor: grabbing; }
+
+        .admin-title-zone {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .led {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .led.active {
+            background: var(--emerald);
+            box-shadow: 0 0 8px var(--emerald);
+        }
+
+        .admin-icon-badge {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .admin-icon-badge svg { width: 14px; height: 14px; }
+
+        .admin-card-title {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .admin-card-controls {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            position: relative;
+        }
+
+        .ctrl-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .ctrl-btn:hover { background: var(--gold-soft); color: var(--gold-light); }
+        .ctrl-btn.danger:hover { background: var(--crimson); color: #fff; }
+        .ctrl-btn.locked { color: var(--crimson); }
+        .ctrl-btn svg { width: 13px; height: 13px; pointer-events: none; }
+
+        .admin-card-screen {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            background: rgba(5, 7, 12, 0.45);
+            border-bottom-left-radius: var(--radius-lg);
+            border-bottom-right-radius: var(--radius-lg);
+        }
+
+        body.light-theme .admin-card-screen { background: rgba(17, 24, 39, 0.04); }
+
+        .admin-card-screen iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1440px;
+            height: 810px;
+            border: none;
+            transform-origin: 0 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .empty-upload-zone {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+        }
+
+        .glass-add-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid var(--border-gold-strong);
+            background: var(--gold-soft);
+            color: var(--gold-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s var(--ease-silk);
+        }
+
+        .glass-add-btn:hover {
+            transform: scale(1.1);
+            background: var(--gold-gradient);
+            color: var(--text-on-gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
+        }
+
+        .glass-add-btn svg { width: 20px; height: 20px; }
+
+        .glass-menu, .edit-menu {
+            position: absolute;
+            background: var(--bg-elevated);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--border-gold-strong);
+            border-radius: var(--radius-md);
+            padding: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.22s var(--ease-silk);
+            box-shadow: var(--shadow-modal);
+            z-index: 40;
+        }
+
+        .glass-menu {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            min-width: 205px;
+        }
+
+        .glass-menu.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .edit-menu {
+            top: 32px;
+            right: 0;
+            transform: translateY(-8px);
+            min-width: 170px;
+        }
+
+        .edit-menu.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .menu-item:hover { background: var(--gold-soft); color: var(--gold-light); }
+        body.light-theme .menu-item:hover { color: var(--gold-dark); }
+        .menu-item svg { width: 14px; height: 14px; color: var(--gold); }
+
+        /* Icon & Color Picker Grids */
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+            gap: 10px;
+        }
+
+        .icon-picker-btn {
+            height: 52px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-input);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.22s var(--ease-silk);
+        }
+
+        .icon-picker-btn:hover {
+            background: var(--gold-gradient);
+            color: var(--text-on-gold);
+            transform: translateY(-2px);
+            border-color: transparent;
+        }
+
+        .icon-picker-btn svg { width: 22px; height: 22px; }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+            gap: 12px;
+        }
+
+        .color-picker-btn {
+            height: 62px;
+            border-radius: var(--radius-md);
+            border: 1.5px solid rgba(255, 255, 255, 0.14);
+            cursor: pointer;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+            padding: 8px 10px;
+            color: #fff;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+            transition: all 0.25s var(--ease-silk);
+        }
+
+        .color-picker-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            border-color: var(--gold-light);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+        }
+
+
+        /* Account & OTP Management Modal Controls */
+        .modal-toolbar {
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-subtle);
+            background: var(--bg-surface);
+            flex-wrap: wrap;
+        }
+
+        .seg-tabs {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px;
+            border-radius: 999px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-gold);
+            gap: 3px;
+        }
+
+        .seg-tab {
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.25s var(--ease-silk);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .seg-tab:hover { color: var(--text-primary); }
+
+        .seg-tab.active {
+            background: var(--gold-gradient);
+            color: var(--text-on-gold);
+            box-shadow: 0 3px 12px rgba(212, 175, 55, 0.25);
+        }
+
+        .seg-count {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.22);
+        }
+
+        .seg-tab:not(.active) .seg-count {
+            background: var(--gold-soft);
+            color: var(--gold);
+        }
+
+        .modal-search-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            min-width: 220px;
+        }
+
+        .modal-search-box:focus-within {
+            border-color: var(--border-gold-strong);
+            box-shadow: 0 0 0 3px var(--gold-soft);
+        }
+
+        .modal-search-box svg { width: 13px; height: 13px; color: var(--gold); flex-shrink: 0; }
+
+        .modal-search-box input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 12px;
+            width: 100%;
+        }
+
+        .modal-search-box input::placeholder { color: var(--text-muted); }
+
+        .acc-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .acc-status-badge.active {
+            background: var(--emerald-soft);
+            color: var(--emerald);
+            border: 1px solid rgba(16, 185, 129, 0.28);
+        }
+
+        .acc-status-badge.pending {
+            background: var(--gold-soft);
+            color: var(--gold-light);
+            border: 1px solid var(--border-gold);
+        }
+
+        body.light-theme .acc-status-badge.pending { color: var(--gold-dark); }
+
+        .acc-status-badge.offline {
+            background: var(--bg-input);
+            color: var(--text-muted);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .presence-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .presence-dot.online {
+            background: var(--emerald);
+            box-shadow: 0 0 10px var(--emerald);
+            animation: pulseEmerald 2s infinite;
+        }
+
+        .presence-dot.offline {
+            background: var(--text-muted);
+            opacity: 0.55;
+        }
+
+        .presence-user-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .presence-module-tag {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--emerald);
+            margin-top: 2px;
+        }
+
+        .presence-summary-bar {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .presence-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .presence-chip.online {
+            background: var(--emerald-soft);
+            color: var(--emerald);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .presence-chip.offline {
+            background: var(--bg-input);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .icon-btn.has-online {
+            border-color: rgba(16, 185, 129, 0.45);
+            color: var(--emerald);
+            background: var(--emerald-soft);
+        }
+
+        tr.row-online td {
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+
+        .btn-danger-soft {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(200, 16, 46, 0.42);
+            background: var(--crimson-soft);
+            color: #F87171;
+            font-family: var(--font-sans);
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: all 0.22s var(--ease-silk);
+            white-space: nowrap;
+        }
+
+        body.light-theme .btn-danger-soft { color: #B91C1C; }
+
+        .btn-danger-soft:hover {
+            background: var(--crimson);
+            border-color: var(--crimson);
+            color: #FFFFFF;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(200, 16, 46, 0.35);
+        }
+
+        .btn-danger-soft svg { width: 12px; height: 12px; }
+
+        @media (max-width: 1080px) {
+            .top-nav { flex-wrap: wrap; padding: 12px 16px; }
+            .search-shell { order: 3; max-width: 100%; }
+            .admin-workspace { padding: 20px 16px 40px; }
+        }
+
+        @media (max-width: 640px) {
+            .brand-title { font-size: 11.5px; }
+            .status-pill { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Notification Stack -->
+    <div id="toast-stack" aria-live="polite"></div>
+
+    <!-- ======================================================================
+         ADMIN APPLICATION SHELL
+         ====================================================================== -->
+    <div class="app-shell">
+        <!-- Executive System Ticker (Click badge to broadcast custom announcement) -->
+        <div class="ticker-bar">
+            <button class="ticker-badge editable" onclick="window.editCustomTicker()" title="Rəhbərlər üçün yeni elan yayımla">
+                <span>MƏRKƏZİ BİLDİRİŞ</span>
+                <svg><use href="#icon-edit"></use></svg>
+            </button>
+            <div class="ticker-viewport">
+                <div class="ticker-track" id="ticker-text">Baku Electronics PSD Baş Ofis Executive Portalına xoş gəldiniz. Bütün sistemlər aktivdir.</div>
+            </div>
+        </div>
+
+        <header class="top-nav">
+            <div class="brand-cluster">
+                <div class="logo-halo">
+                    <img src="https://play-lh.googleusercontent.com/oyaWdsfkGW3zA-4axxYeSsy85HMq138YthvDASUJsIF5Y_OtIZrEMAz8k6MLTpr1ny6CJmkwgzVd-r158SCjYA" alt="Baku Electronics Logo">
+                </div>
+                <div class="brand-meta">
+                    <div class="brand-title">PSD Baş Ofis • İdarəçi Komanda Paneli</div>
+                    <div class="brand-sub">Performance Management</div>
+                    <div class="exec-identity">
+                        <span class="exec-pill">
+                            <svg><use href="#icon-shield"></use></svg>
+                            <span>Baş İdarəçi</span>
+                        </span>
+                        <span class="exec-clock" id="baku-clock">--:--</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="search-shell">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="admin-search-input" placeholder="İdarəçi modullarını axtar..." oninput="window.filterAdminCards()">
+            </div>
+
+            <div class="nav-actions">
+                <button class="btn-gold" onclick="window.addModule()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    Yeni Modul
+                </button>
+
+                <button class="icon-btn" id="admin-profile-btn" onclick="window.openSecurityModal('accounts')" title="Portal İstifadəçiləri (Online Status və Hesablar)">
+                    <svg><use href="#icon-user"></use></svg>
+                    <span class="notif-badge" id="admin-accounts-badge" style="background:var(--gold); color:var(--text-on-gold); box-shadow:0 0 10px rgba(212,175,55,0.5);">0</span>
+                </button>
+                <button class="icon-btn" onclick="window.openModal('admin-msg-modal')" title="Rəhbərlərdən Gələn Müraciətlər">
+                    <svg><use href="#icon-bell"></use></svg>
+                    <span class="notif-badge" id="admin-msg-badge">0</span>
+                </button>
+                <button class="icon-btn" onclick="window.toggleTheme()" title="Gecə / Gündüz Rejimi">
+                    <svg class="theme-icon-svg"><use href="#icon-moon"></use></svg>
+                </button>
+                <button class="icon-btn" onclick="location.reload()" title="Yenilə">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                </button>
+                <div class="status-pill" title="Firebase Real-Time Aktiv"><span class="status-dot"></span> Online</div>
+            </div>
+        </header>
+
+        <main class="admin-workspace" id="admin-workspace"></main>
+    </div>
+
+    <!-- ======================================================================
+         FULL-SCREEN PREVIEW VIEWER (FOR ADMIN TESTING)
+         ====================================================================== -->
+    <div id="app-viewer">
+        <div class="viewer-bar">
+            <button class="viewer-back-btn" onclick="window.closeApp()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                PANELƏ QAYIT
+            </button>
+            <div class="viewer-title" id="viewer-title">MODUL ÖNİZLƏMƏSİ</div>
+            <button class="btn-outline-gold" onclick="window.openExternal()">
+                Yeni Tabda Aç
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            </button>
+        </div>
+        <iframe id="app-iframe" sandbox="allow-scripts allow-same-origin allow-downloads allow-popups allow-forms"></iframe>
+    </div>
+
+    <!-- ======================================================================
+         ADMIN MODALS
+         ====================================================================== -->
+    <!-- 1. Admin Accounts & OTP Archive Modal -->
+    <div class="modal-overlay" id="otp-modal">
+        <div class="modal-box" style="max-width: 960px;">
+            <div class="modal-header">
+                <div class="modal-title"><svg><use href="#icon-shield"></use></svg> Hesablar və OTP Giriş Logları (İdarəetmə)</div>
+                <button class="modal-close" onclick="window.closeModal('otp-modal')">✕</button>
+            </div>
+            <div class="modal-toolbar">
+                <div class="seg-tabs" role="tablist">
+                    <button class="seg-tab active" id="tab-btn-accounts" onclick="window.switchSecurityTab('accounts')">
+                        Aktiv Hesablar <span class="seg-count" id="tab-accounts-count">0</span>
+                    </button>
+                    <button class="seg-tab" id="tab-btn-logs" onclick="window.switchSecurityTab('logs')">
+                        OTP Giriş Logları <span class="seg-count" id="tab-logs-count">0</span>
+                    </button>
+                </div>
+                <div class="presence-summary-bar">
+                    <span class="presence-chip online"><span class="presence-dot online"></span> <span id="online-summary-count">0</span> Online</span>
+                    <span class="presence-chip offline"><span class="presence-dot offline"></span> <span id="offline-summary-count">0</span> Offline</span>
+                </div>
+                <div class="modal-search-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="security-search-input" placeholder="Ad və ya e-mail axtar..." oninput="window.renderSecurityTables()">
+                </div>
+            </div>
+            <div class="modal-body flush" id="security-view-accounts">
+                <table class="exec-table">
+                    <thead>
+                        <tr>
+                            <th>Departament Rəhbəri</th>
+                            <th>Korporativ E-mail</th>
+                            <th>Portal Statusu</th>
+                            <th>Ən Son Online</th>
+                            <th style="text-align:right;">Əməliyyat</th>
+                        </tr>
+                    </thead>
+                    <tbody id="accounts-modal-body">
+                        <tr><td colspan="5" class="table-empty">Yüklənir...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-body flush" id="security-view-logs" style="display:none;">
+                <table class="exec-table">
+                    <thead>
+                        <tr>
+                            <th>Tarix və Saat</th>
+                            <th>Departament Rəhbəri</th>
+                            <th>Korporativ E-mail</th>
+                            <th>OTP Kodu</th>
+                            <th style="text-align:right;">Əməliyyat</th>
+                        </tr>
+                    </thead>
+                    <tbody id="otp-modal-body">
+                        <tr><td colspan="5" class="table-empty">Yüklənir...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Admin Messages & Requests Modal -->
+    <div class="modal-overlay" id="admin-msg-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title"><svg><use href="#icon-mail"></use></svg> Departament Rəhbərlərindən Gələn Müraciətlər</div>
+                <button class="modal-close" onclick="window.closeModal('admin-msg-modal')">✕</button>
+            </div>
+            <div class="modal-body flush">
+                <table class="exec-table">
+                    <thead>
+                        <tr><th>Tarix</th><th>Kimdən</th><th>Müraciət və Cavab</th><th style="text-align:right;">Status</th></tr>
+                    </thead>
+                    <tbody id="admin-msg-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. 50-Icon Picker Modal -->
+    <div class="modal-overlay" id="icon-modal">
+        <div class="modal-box md">
+            <div class="modal-header">
+                <div class="modal-title"><svg><use href="#icon-star"></use></svg> Modul İkonunu Seçin (50 İkon)</div>
+                <button class="modal-close" onclick="window.closeModal('icon-modal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="icon-grid" id="icon-picker-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Executive Color & Gradient Picker Modal -->
+    <div class="modal-overlay" id="color-modal">
+        <div class="modal-box md">
+            <div class="modal-header">
+                <div class="modal-title"><svg><use href="#icon-zap"></use></svg> Modul Rəngini Seçin</div>
+                <button class="modal-close" onclick="window.closeModal('color-modal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="color-grid" id="color-picker-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Custom Executive Dialog (Confirm / Prompt) -->
+    <div class="modal-overlay" id="dialog-modal" style="z-index:1100;">
+        <div class="modal-box sm">
+            <div class="modal-header">
+                <div class="modal-title" id="dialog-title">Təsdiq</div>
+                <button class="modal-close" onclick="window.resolveDialog(null)">✕</button>
+            </div>
+            <div class="modal-body">
+                <p id="dialog-message" style="font-size:13px; color:var(--text-secondary); line-height:1.6; margin-bottom:14px;"></p>
+                <input type="text" id="dialog-input" class="exec-input" style="display:none;">
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline-gold" onclick="window.resolveDialog(null)">Ləğv et</button>
+                <button class="btn-gold" id="dialog-confirm-btn" onclick="window.confirmDialogAction()">Təsdiqlə</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         FULL 50-ICON SVG SYMBOL LIBRARY (IDENTICAL IDs PRESERVED)
+         ====================================================================== -->
+    <svg style="display:none;">
+        <symbol id="icon-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect></symbol>
+        <symbol id="icon-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
+        <symbol id="icon-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></symbol>
+        <symbol id="icon-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></symbol>
+        <symbol id="icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></symbol>
+        <symbol id="icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20h18M7 16V10M12 16V5M17 16v-4"></path></symbol>
+        <symbol id="icon-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></symbol>
+        <symbol id="icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></symbol>
+        <symbol id="icon-piechart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></symbol>
+        <symbol id="icon-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></symbol>
+        <symbol id="icon-support" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></symbol>
+        <symbol id="icon-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></symbol>
+        <symbol id="icon-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></symbol>
+        <symbol id="icon-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></symbol>
+        <symbol id="icon-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></symbol>
+        <symbol id="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></symbol>
+        <symbol id="icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></symbol>
+        <symbol id="icon-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></symbol>
+        <symbol id="icon-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></symbol>
+        <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></symbol>
+        <symbol id="icon-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></symbol>
+        <symbol id="icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></symbol>
+        <symbol id="icon-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></symbol>
+        <symbol id="icon-credit-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></symbol>
+        <symbol id="icon-shopping-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></symbol>
+        <symbol id="icon-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></symbol>
+        <symbol id="icon-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></symbol>
+        <symbol id="icon-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></symbol>
+        <symbol id="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></symbol>
+        <symbol id="icon-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></symbol>
+        <symbol id="icon-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></symbol>
+        <symbol id="icon-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></symbol>
+        <symbol id="icon-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></symbol>
+        <symbol id="icon-battery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="6" width="18" height="12" rx="2" ry="2"></rect><line x1="23" y1="13" x2="23" y2="11"></line></symbol>
+        <symbol id="icon-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></symbol>
+        <symbol id="icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></symbol>
+        <symbol id="icon-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></symbol>
+        <symbol id="icon-smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></symbol>
+        <symbol id="icon-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></symbol>
+        <symbol id="icon-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></symbol>
+        <symbol id="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></symbol>
+        <symbol id="icon-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></symbol>
+        <symbol id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></symbol>
+        <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></symbol>
+        <symbol id="icon-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></symbol>
+        <symbol id="icon-headphones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></symbol>
+        <symbol id="icon-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></symbol>
+        <symbol id="icon-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></symbol>
+
+        <!-- Control Icons -->
+        <symbol id="icon-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></symbol>
+        <symbol id="icon-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></symbol>
+        <symbol id="icon-clear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line></symbol>
+        <symbol id="icon-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></symbol>
+        <symbol id="icon-unlock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></symbol>
+    </svg>
+
+    <!-- ======================================================================
+         ADMIN PANEL APPLICATION LOGIC (FIREBASE 10.7.1 + HQ_ NAMESPACE)
+         ====================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, set, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCxTMQmx8d53dhkx3D51mRe7Lq_7YItQCo",
+            authDomain: "psd-global-window.firebaseapp.com",
+            projectId: "psd-global-window",
+            storageBucket: "psd-global-window.firebasestorage.app",
+            messagingSenderId: "240872605027",
+            appId: "1:240872605027:web:d9e7eecb6ae18c42e23f56",
+            measurementId: "G-7B11K6272Q",
+            databaseURL: "https://psd-global-window-default-rtdb.europe-west1.firebasedatabase.app"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        const DB_PATHS = {
+            modules: 'hq_modules',
+            messages: 'hq_messages',
+            otpLogs: 'hq_otp_logs',
+            otps: 'hq_otps',
+            accounts: 'hq_accounts',
+            presence: 'hq_presence',
+            revoked: 'hq_revoked',
+            ticker: 'hq_system_ticker'
+        };
+
+        const ICON_LIST = [
+            "icon-box", "icon-trophy", "icon-target", "icon-message", "icon-book", "icon-chart", "icon-clipboard", "icon-user",
+            "icon-piechart", "icon-library", "icon-support", "icon-file", "icon-folder", "icon-image", "icon-video", "icon-shield",
+            "icon-star", "icon-heart", "icon-bell", "icon-calendar", "icon-clock", "icon-map", "icon-globe", "icon-briefcase",
+            "icon-credit-card", "icon-shopping-cart", "icon-tag", "icon-gift", "icon-camera", "icon-phone", "icon-mail", "icon-truck",
+            "icon-database", "icon-cpu", "icon-wifi", "icon-battery", "icon-award", "icon-mic", "icon-compass", "icon-smile",
+            "icon-cloud", "icon-link", "icon-eye", "icon-key", "icon-sun", "icon-moon", "icon-zap", "icon-headphones", "icon-printer", "icon-monitor"
+        ];
+
+        const COLOR_LIST = [
+            { name: "Champagne Gold", value: "linear-gradient(135deg, #E5C158, #B88A28)" },
+            { name: "Royal Sapphire", value: "linear-gradient(135deg, #2563EB, #1E3A8A)" },
+            { name: "Deep Emerald", value: "linear-gradient(135deg, #10B981, #065F46)" },
+            { name: "Imperial Crimson", value: "linear-gradient(135deg, #C8102E, #7F1D1D)" },
+            { name: "Obsidian Platinum", value: "linear-gradient(135deg, #64748B, #1E293B)" },
+            { name: "Royal Amethyst", value: "linear-gradient(135deg, #8B5CF6, #4C1D95)" },
+            { name: "Copper Bronze", value: "linear-gradient(135deg, #D97706, #78350F)" },
+            { name: "Midnight Teal", value: "linear-gradient(135deg, #0D9488, #134E4A)" },
+            { name: "Standart Şüşə", value: "" }
+        ];
+
+        const state = {
+            modules: {},
+            accounts: {},
+            presence: {},
+            otpLogs: {},
+            revoked: {},
+            serverTimeOffset: 0,
+            activeSecurityTab: 'accounts',
+            currentEditId: null,
+            dialogResolver: null,
+            dialogIsPrompt: false,
+            appLoadTime: Date.now(),
+            notifiedAdminMsgs: new Set()
+        };
+
+        if ("Notification" in window && Notification.permission === "default") {
+            Notification.requestPermission().catch(() => {});
+        }
+
+        function triggerPush(title, body) {
+            if ("Notification" in window && Notification.permission === "granted") {
+                try {
+                    new Notification(title, {
+                        body,
+                        icon: "https://play-lh.googleusercontent.com/oyaWdsfkGW3zA-4axxYeSsy85HMq138YthvDASUJsIF5Y_OtIZrEMAz8k6MLTpr1ny6CJmkwgzVd-r158SCjYA"
+                    });
+                } catch (_) {}
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        function showToast(message, type = 'info') {
+            const stack = document.getElementById('toast-stack');
+            const el = document.createElement('div');
+            el.className = `toast-item ${type}`;
+            el.textContent = message;
+            stack.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateX(24px)';
+                el.style.transition = 'all 0.25s ease';
+                setTimeout(() => el.remove(), 260);
+            }, 3400);
+        }
+
+        function openConfirm(title, message) {
+            return new Promise((resolve) => {
+                state.dialogResolver = resolve;
+                state.dialogIsPrompt = false;
+                document.getElementById('dialog-title').textContent = title;
+                document.getElementById('dialog-message').textContent = message;
+                document.getElementById('dialog-input').style.display = 'none';
+                window.openModal('dialog-modal');
+            });
+        }
+
+        function openPrompt(title, message, defaultValue = "") {
+            return new Promise((resolve) => {
+                state.dialogResolver = resolve;
+                state.dialogIsPrompt = true;
+                document.getElementById('dialog-title').textContent = title;
+                document.getElementById('dialog-message').textContent = message;
+                const input = document.getElementById('dialog-input');
+                input.style.display = 'block';
+                input.value = defaultValue;
+                window.openModal('dialog-modal');
+                setTimeout(() => input.focus(), 80);
+            });
+        }
+
+        window.resolveDialog = function(val) {
+            window.closeModal('dialog-modal');
+            if (state.dialogResolver) {
+                const res = state.dialogResolver;
+                state.dialogResolver = null;
+                res(val);
+            }
+        };
+
+        window.confirmDialogAction = function() {
+            if (state.dialogIsPrompt) {
+                window.resolveDialog(document.getElementById('dialog-input').value);
+            } else {
+                window.resolveDialog(true);
+            }
+        };
+
+        function updateTicker(actionText, isCustom = false) {
+            const timeStr = new Date().toLocaleTimeString('az-AZ', { hour: '2-digit', minute: '2-digit' });
+            const msg = isCustom
+                ? `${actionText} (${timeStr})`
+                : `BAŞ OFİS SİSTEM BİLDİRİŞİ: "${actionText}" (${timeStr})`;
+            set(ref(db, DB_PATHS.ticker), { text: msg, timestamp: Date.now() }).catch(() => {});
+        }
+
+        window.editCustomTicker = async function() {
+            const current = document.getElementById('ticker-text').textContent || '';
+            const val = await openPrompt('Mərkəzi Bildiriş (Elan) Yayımla', 'Bütün departament rəhbərlərinin ekranında görünəcək qaçan sətir mətnini daxil edin:', current);
+            if (val && val.trim()) {
+                updateTicker(val.trim(), true);
+                showToast('Mərkəzi bildiriş bütün rəhbərlər üçün yeniləndi.', 'success');
+            }
+        };
+
+        const AZ_MONTHS = ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'İyn', 'İyl', 'Avq', 'Sen', 'Okt', 'Noy', 'Dek'];
+
+        function formatAzDateTime(ts) {
+            if (!ts) return '-';
+            const d = new Date(ts);
+            if (isNaN(d.getTime())) return '-';
+            const day = String(d.getDate()).padStart(2, '0');
+            const mon = AZ_MONTHS[d.getMonth()];
+            const yr = d.getFullYear();
+            const hh = String(d.getHours()).padStart(2, '0');
+            const mm = String(d.getMinutes()).padStart(2, '0');
+            return `${day} ${mon} ${yr} • ${hh}:${mm}`;
+        }
+
+        function startBakuClock() {
+            const tick = () => {
+                const el = document.getElementById('baku-clock');
+                if (el) el.textContent = formatAzDateTime(Date.now());
+            };
+            tick();
+            setInterval(tick, 15000);
+        }
+
+        window.openModal = function(id) {
+            document.getElementById(id)?.classList.add('open');
+        };
+
+        window.closeModal = function(id) {
+            document.getElementById(id)?.classList.remove('open');
+        };
+
+        window.toggleTheme = function() {
+            const isLight = document.body.classList.toggle('light-theme');
+            document.querySelectorAll('.theme-icon-svg').forEach(svg => {
+                svg.innerHTML = `<use href="#${isLight ? 'icon-sun' : 'icon-moon'}"></use>`;
+            });
+        };
+
+        function buildHtmlWithData(html, dataText) {
+            if (!dataText || !dataText.trim()) return html;
+            const b64 = btoa(unescape(encodeURIComponent(dataText)));
+            const dataUri = `data:text/javascript;charset=utf-8;base64,${b64}`;
+            let out = html.replace(/['"]data\.js\?v=['"]\s*\+\s*Date\.now\(\)/g, `'${dataUri}'`);
+            out = out.replace(/['"]data\.js['"]/g, `'${dataUri}'`);
+            return out;
+        }
+
+        // Full-Screen Admin Preview
+        window.previewModule = function(id) {
+            const mod = state.modules[id];
+            if (!mod) return;
+            document.getElementById(`edit-menu-${id}`)?.classList.remove('active');
+            const isActive = Boolean((mod.content && mod.content.trim()) || (mod.externalLink && mod.externalLink.trim()));
+            if (!isActive) {
+                showToast('Bu modulun içi boşdur. Əvvəlcə fayl və ya link yükləyin.', 'info');
+                return;
+            }
+            const iframe = document.getElementById('app-iframe');
+            document.getElementById('viewer-title').textContent = `${mod.title} (ÖNİZLƏMƏ)`;
+            if (mod.externalLink && mod.externalLink.trim()) {
+                iframe.removeAttribute('srcdoc');
+                iframe.src = mod.externalLink;
+            } else if (mod.content.startsWith('data:')) {
+                iframe.removeAttribute('srcdoc');
+                iframe.src = mod.content;
+            } else {
+                iframe.removeAttribute('src');
+                iframe.srcdoc = buildHtmlWithData(mod.content, mod.data);
+            }
+            document.getElementById('app-viewer').style.display = 'flex';
+        };
+
+        window.closeApp = function() {
+            const iframe = document.getElementById('app-iframe');
+            document.getElementById('app-viewer').style.display = 'none';
+            iframe.src = '';
+            iframe.removeAttribute('srcdoc');
+        };
+
+        window.openExternal = function() {
+            const iframe = document.getElementById('app-iframe');
+            if (iframe.src && iframe.src !== window.location.href) {
+                window.open(iframe.src, '_blank');
+            } else {
+                showToast('Bu modul daxili HTML panelidir.', 'info');
+            }
+        };
+
+        // Admin Messages & Reply
+        window.markMessageAsRead = function(id) {
+            update(ref(db, `${DB_PATHS.messages}/${id}`), { status: 'read' });
+        };
+
+        window.sendReply = function(msgId) {
+            const input = document.getElementById(`reply-text-${msgId}`);
+            const replyText = input ? input.value.trim() : '';
+            if (!replyText) {
+                showToast('Cavab mətnini daxil edin.', 'error');
+                return;
+            }
+            update(ref(db, `${DB_PATHS.messages}/${msgId}`), {
+                reply: replyText,
+                replyTimestamp: Date.now(),
+                workerRead: false,
+                status: 'read'
+            }).then(() => {
+                showToast('Cavab Departament Rəhbərinə göndərildi.', 'success');
+            });
+        };
+
+        function renderAdminMessages(allMessages) {
+            const tbody = document.getElementById('admin-msg-body');
+            if (!tbody) return;
+            const list = Object.values(allMessages).sort((a, b) => b.timestamp - a.timestamp);
+            let unreadCount = 0;
+            tbody.innerHTML = '';
+
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="table-empty">Hələ heç bir müraciət daxil olmayıb</td></tr>`;
+            } else {
+                list.forEach(msg => {
+                    const isUnread = msg.status === 'unread';
+                    if (isUnread) {
+                        unreadCount++;
+                        if (!state.notifiedAdminMsgs.has(msg.id) && msg.timestamp > state.appLoadTime) {
+                            triggerPush(`Yeni Müraciət (${msg.name})`, msg.text.substring(0, 60));
+                            state.notifiedAdminMsgs.add(msg.id);
+                        }
+                    }
+
+                    const d = new Date(msg.timestamp);
+                    const timeStr = `${d.toLocaleDateString('az-AZ')} ${d.toLocaleTimeString('az-AZ', { hour: '2-digit', minute: '2-digit' })}`;
+
+                    let replyBlock = '';
+                    if (msg.reply) {
+                        const rd = new Date(msg.replyTimestamp);
+                        const rTime = `${rd.toLocaleDateString('az-AZ')} ${rd.toLocaleTimeString('az-AZ', { hour: '2-digit', minute: '2-digit' })}`;
+                        replyBlock = `
+                            <div style="margin-top:10px; padding:10px 12px; border-radius:10px; background:var(--emerald-soft); border-left:3px solid var(--emerald);">
+                                <div style="font-size:10.5px; font-weight:700; color:var(--emerald); margin-bottom:3px;">İdarəçi Cavabı (${rTime})</div>
+                                <div style="font-size:12.5px;">${escapeHtml(msg.reply)}</div>
+                            </div>
+                        `;
+                    } else {
+                        replyBlock = `
+                            <div style="margin-top:10px; display:flex; gap:8px;">
+                                <textarea id="reply-text-${msg.id}" class="exec-textarea" style="min-height:44px; padding:8px 10px; font-size:12px;" placeholder="Cavabınızı yazın..."></textarea>
+                                <button class="btn-gold" style="padding:0 14px; border-radius:10px;" onclick="window.sendReply('${msg.id}')">Cavabla</button>
+                            </div>
+                        `;
+                    }
+
+                    const tr = document.createElement('tr');
+                    if (isUnread) tr.style.background = 'var(--crimson-soft)';
+                    tr.innerHTML = `
+                        <td style="white-space:nowrap; color:var(--text-muted); font-size:11.5px;">${timeStr}</td>
+                        <td style="min-width:150px;">
+                            <div style="font-weight:700;">${escapeHtml(msg.name)}</div>
+                            <div style="font-size:11px; color:var(--gold);">${escapeHtml(msg.email)}</div>
+                        </td>
+                        <td style="width:55%;">
+                            <div style="line-height:1.45;">${escapeHtml(msg.text)}</div>
+                            ${replyBlock}
+                        </td>
+                        <td style="text-align:right; white-space:nowrap;">
+                            ${isUnread
+                                ? `<button class="btn-outline-gold" style="padding:5px 11px; font-size:10.5px;" onclick="window.markMessageAsRead('${msg.id}')">Oxundu et</button>`
+                                : `<span style="color:var(--emerald); font-size:11px; font-weight:700;">✔ Oxunub</span>`
+                            }
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            const badge = document.getElementById('admin-msg-badge');
+            badge.textContent = unreadCount;
+            badge.style.display = unreadCount > 0 ? 'flex' : 'none';
+        }
+
+        // Module Cards Rendering, Live Preview Scaling & Drag-and-Drop
+        const previewResizeObserver = new ResizeObserver(entries => {
+            for (const entry of entries) {
+                const iframe = entry.target.querySelector('iframe');
+                if (!iframe) continue;
+                const cw = entry.contentRect.width;
+                const ch = entry.contentRect.height;
+                const scale = Math.min(cw / 1440, ch / 810);
+                const tx = (cw - 1440 * scale) / 2;
+                const ty = (ch - 810 * scale) / 2;
+                iframe.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+            }
+        });
+
+        let dragSrcEl = null;
+        function bindDragEvents(card) {
+            card.setAttribute('draggable', 'true');
+            card.addEventListener('dragstart', function(e) {
+                dragSrcEl = this;
+                this.style.opacity = '0.45';
+                e.dataTransfer.effectAllowed = 'move';
+            });
+            card.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = 'move';
+            });
+            card.addEventListener('dragenter', function() {
+                if (this !== dragSrcEl) this.classList.add('over');
+            });
+            card.addEventListener('dragleave', function() {
+                this.classList.remove('over');
+            });
+            card.addEventListener('drop', function(e) {
+                e.stopPropagation();
+                if (dragSrcEl && dragSrcEl !== this) {
+                    const ws = document.getElementById('admin-workspace');
+                    const cards = Array.from(ws.querySelectorAll('.admin-card'));
+                    const srcIdx = cards.indexOf(dragSrcEl);
+                    const tgtIdx = cards.indexOf(this);
+                    if (srcIdx < tgtIdx) this.after(dragSrcEl); else this.before(dragSrcEl);
+
+                    const reordered = Array.from(ws.querySelectorAll('.admin-card'));
+                    reordered.forEach((c, idx) => {
+                        const modId = c.id.replace('admin-card-', '');
+                        update(ref(db, `${DB_PATHS.modules}/${modId}`), { order: idx });
+                    });
+                    showToast('Modulların sıralaması yeniləndi.', 'success');
+                }
+            });
+            card.addEventListener('dragend', function() {
+                this.style.opacity = '1';
+                document.querySelectorAll('.admin-card.over').forEach(c => c.classList.remove('over'));
+            });
+        }
+
+        function renderAdminWorkspace() {
+            const ws = document.getElementById('admin-workspace');
+            const list = Object.values(state.modules)
+                .filter(m => m && m.id && m.title)
+                .sort((a, b) => (a.order || 0) - (b.order || 0));
+
+            list.forEach(mod => {
+                let card = document.getElementById(`admin-card-${mod.id}`);
+                const hasHtml = Boolean(mod.content && mod.content.trim());
+                const hasLink = Boolean(mod.externalLink && mod.externalLink.trim());
+                const isActive = hasHtml || hasLink;
+                const isLocked = mod.locked === true;
+                const iconName = mod.icon || 'icon-box';
+                const bg = mod.color || 'linear-gradient(135deg, rgba(212,175,55,0.28), rgba(15,23,42,0.9))';
+
+                if (!card) {
+                    card = document.createElement('div');
+                    card.id = `admin-card-${mod.id}`;
+                    card.className = 'admin-card';
+                    card.innerHTML = `
+                        <div class="admin-card-header drag-handle">
+                            <div class="admin-title-zone">
+                                <div class="led" id="led-${mod.id}"></div>
+                                <div class="admin-icon-badge" id="admin-icon-bg-${mod.id}">
+                                    <svg id="admin-icon-svg-${mod.id}"></svg>
+                                </div>
+                                <span class="admin-card-title" id="admin-title-${mod.id}"></span>
+                            </div>
+                            <div class="admin-card-controls">
+                                <button class="ctrl-btn" id="lock-btn-${mod.id}" title="Kilidlə / Aç"></button>
+                                <button class="ctrl-btn" title="Düzəlişlər" onclick="window.toggleMenu('edit-menu-${mod.id}', event)">
+                                    <svg><use href="#icon-edit"></use></svg>
+                                </button>
+                                <div class="edit-menu" id="edit-menu-${mod.id}">
+                                    <div class="menu-item" onclick="window.previewModule('${mod.id}')"><svg><use href="#icon-eye"></use></svg> Tam Ekran Bax</div>
+                                    <div class="menu-item" onclick="window.renameModule('${mod.id}')"><svg><use href="#icon-edit"></use></svg> Adı Dəyiş</div>
+                                    <div class="menu-item" onclick="window.openIconPicker('${mod.id}')"><svg><use href="#icon-star"></use></svg> İkonu Dəyiş</div>
+                                    <div class="menu-item" onclick="window.openColorPicker('${mod.id}')"><svg><use href="#icon-zap"></use></svg> Rəngi Dəyiş</div>
+                                </div>
+                                <button class="ctrl-btn" id="clear-btn-${mod.id}" title="Məzmunu Təmizlə" onclick="window.clearContent('${mod.id}')" style="display:none;">
+                                    <svg><use href="#icon-clear"></use></svg>
+                                </button>
+                                <button class="ctrl-btn danger" title="Modulu Sil" onclick="window.deleteModule('${mod.id}')">
+                                    <svg><use href="#icon-trash"></use></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="admin-card-screen">
+                            <div class="empty-upload-zone" id="empty-zone-${mod.id}">
+                                <button class="glass-add-btn" onclick="window.toggleMenu('glass-menu-${mod.id}', event)" title="Məzmun Əlavə Et">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                </button>
+                                <div class="glass-menu" id="glass-menu-${mod.id}">
+                                    <label class="menu-item">
+                                        <svg><use href="#icon-file"></use></svg> Sənəd / Media Yüklə
+                                        <input type="file" accept=".html,.htm,.pdf,.pptx,.xlsx,.jpeg,.jpg,.png,.mp4" style="display:none;" onchange="window.loadScreen(event, '${mod.id}')">
+                                    </label>
+                                    <label class="menu-item">
+                                        <svg><use href="#icon-database"></use></svg> Data (JS/JSON) Yüklə
+                                        <input type="file" accept=".js,.json,.txt" multiple style="display:none;" onchange="window.loadDataFile(event, '${mod.id}')">
+                                    </label>
+                                    <div class="menu-item" onclick="window.setLink('${mod.id}')">
+                                        <svg><use href="#icon-link"></use></svg> Şəbəkə / Veb Linki
+                                    </div>
+                                </div>
+                            </div>
+                            <iframe id="admin-iframe-${mod.id}" sandbox="allow-scripts allow-same-origin" data-sig=""></iframe>
+                        </div>
+                    `;
+                    ws.appendChild(card);
+                    previewResizeObserver.observe(card.querySelector('.admin-card-screen'));
+                    bindDragEvents(card);
+                } else {
+                    ws.appendChild(card);
+                }
+
+                document.getElementById(`admin-title-${mod.id}`).textContent = mod.title;
+                document.getElementById(`admin-icon-bg-${mod.id}`).style.background = bg;
+                document.getElementById(`admin-icon-svg-${mod.id}`).innerHTML = `<use href="#${iconName}"></use>`;
+                document.getElementById(`led-${mod.id}`).className = isActive ? 'led active' : 'led';
+
+                const lockBtn = document.getElementById(`lock-btn-${mod.id}`);
+                lockBtn.className = `ctrl-btn ${isLocked ? 'locked' : ''}`;
+                lockBtn.title = isLocked ? 'İstifadəyə Aç' : 'Modulu Kilidlə';
+                lockBtn.innerHTML = `<svg><use href="#${isLocked ? 'icon-lock' : 'icon-unlock'}"></use></svg>`;
+                lockBtn.onclick = () => window.toggleLock(mod.id);
+
+                const iframe = document.getElementById(`admin-iframe-${mod.id}`);
+                const emptyZone = document.getElementById(`empty-zone-${mod.id}`);
+                const clearBtn = document.getElementById(`clear-btn-${mod.id}`);
+
+                if (isActive) {
+                    emptyZone.style.display = 'none';
+                    clearBtn.style.display = 'inline-flex';
+                    const sig = `${hasLink ? mod.externalLink : (mod.content || '').slice(0, 60)}_${(mod.data || '').length}`;
+                    if (iframe.getAttribute('data-sig') !== sig) {
+                        iframe.setAttribute('data-sig', sig);
+                        if (hasLink) {
+                            iframe.removeAttribute('src');
+                            iframe.srcdoc = `<div style="display:flex;height:100%;align-items:center;justify-content:center;background:#0B0F19;color:#D4AF37;font-family:sans-serif;font-size:32px;font-weight:700;">🔗 Xarici Linkə Bağlanıb</div>`;
+                        } else if (mod.content.startsWith('data:')) {
+                            iframe.removeAttribute('srcdoc');
+                            iframe.src = mod.content;
+                        } else {
+                            iframe.removeAttribute('src');
+                            iframe.srcdoc = buildHtmlWithData(mod.content, mod.data);
+                        }
+                        iframe.style.opacity = '1';
+                    }
+                } else {
+                    emptyZone.style.display = 'flex';
+                    clearBtn.style.display = 'none';
+                    if (iframe.getAttribute('data-sig') !== '') {
+                        iframe.setAttribute('data-sig', '');
+                        iframe.srcdoc = '';
+                        iframe.removeAttribute('src');
+                        iframe.style.opacity = '0';
+                    }
+                }
+            });
+
+            Array.from(ws.children).forEach(child => {
+                const id = child.id.replace('admin-card-', '');
+                if (!state.modules[id]) child.remove();
+            });
+            window.filterAdminCards();
+        }
+
+        window.filterAdminCards = function() {
+            const q = document.getElementById('admin-search-input')?.value.toLowerCase().trim() || '';
+            document.querySelectorAll('#admin-workspace .admin-card').forEach(card => {
+                const titleEl = card.querySelector('.admin-card-title');
+                if (!titleEl) return;
+                card.style.display = titleEl.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+            });
+        };
+
+        window.toggleMenu = function(menuId, event) {
+            if (event) event.stopPropagation();
+            document.querySelectorAll('.glass-menu.active, .edit-menu.active').forEach(m => {
+                if (m.id !== menuId) m.classList.remove('active');
+            });
+            document.getElementById(menuId)?.classList.toggle('active');
+        };
+
+        window.addModule = function() {
+            const id = 'mod_' + Date.now();
+            set(ref(db, `${DB_PATHS.modules}/${id}`), {
+                id,
+                title: 'Yeni Rəhbər Modulu',
+                content: '',
+                data: '',
+                externalLink: '',
+                icon: 'icon-chart',
+                color: 'linear-gradient(135deg, #E5C158, #B88A28)',
+                locked: false,
+                order: Date.now()
+            }).then(() => {
+                updateTicker('Yeni Rəhbər Modulu əlavə edildi');
+                showToast('Yeni modul yaradıldı.', 'success');
+            });
+        };
+
+        window.renameModule = async function(id) {
+            const mod = state.modules[id];
+            if (!mod) return;
+            document.getElementById(`edit-menu-${id}`)?.classList.remove('active');
+            const newTitle = await openPrompt('Modulun Adını Dəyiş', 'Yeni modul adını daxil edin:', mod.title);
+            if (newTitle && newTitle.trim()) {
+                await update(ref(db, `${DB_PATHS.modules}/${id}`), { title: newTitle.trim() });
+                updateTicker(`'${mod.title}' modulu '${newTitle.trim()}' olaraq adlandırıldı`);
+                showToast('Modul adı yeniləndi.', 'success');
+            }
+        };
+
+        window.toggleLock = function(id) {
+            const mod = state.modules[id];
+            if (!mod) return;
+            const next = !mod.locked;
+            update(ref(db, `${DB_PATHS.modules}/${id}`), { locked: next }).then(() => {
+                updateTicker(`'${mod.title}' modulu ${next ? 'kilidləndi' : 'istifadəyə açıldı'}`);
+                showToast(next ? 'Modul kilidləndi.' : 'Modul istifadəyə açıldı.');
+            });
+        };
+
+        window.clearContent = async function(id) {
+            const mod = state.modules[id];
+            if (!mod) return;
+            const ok = await openConfirm('Məzmunu Təmizlə', `'${mod.title}' modulunun içindəki məlumatı silmək istəyirsiniz?`);
+            if (ok) {
+                await update(ref(db, `${DB_PATHS.modules}/${id}`), { content: '', data: '', externalLink: '' });
+                updateTicker(`'${mod.title}' modulunun məzmunu təmizləndi`);
+                showToast('Modul məzmunu təmizləndi.');
+            }
+        };
+
+        window.deleteModule = async function(id) {
+            const mod = state.modules[id];
+            if (!mod) return;
+            const ok = await openConfirm('Modulu Sil', `'${mod.title}' modulunu tamamilə silmək istəyirsiniz?`);
+            if (ok) {
+                await remove(ref(db, `${DB_PATHS.modules}/${id}`));
+                updateTicker(`'${mod.title}' modulu silindi`);
+                showToast('Modul silindi.');
+            }
+        };
+
+        window.loadScreen = function(event, id) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const mod = state.modules[id];
+            const reader = new FileReader();
+            const isText = /\.(html|htm|txt|json|js)$/i.test(file.name);
+            reader.onload = (e) => {
+                update(ref(db, `${DB_PATHS.modules}/${id}`), { content: e.target.result, externalLink: '' });
+                updateTicker(`'${mod.title}' moduluna yeni fayl yükləndi`);
+                showToast('Fayl uğurla yükləndi.', 'success');
+            };
+            if (isText) reader.readAsText(file); else reader.readAsDataURL(file);
+            event.target.value = '';
+            document.getElementById(`glass-menu-${id}`)?.classList.remove('active');
+        };
+
+        window.loadDataFile = function(event, id) {
+            const files = event.target.files;
+            if (!files || !files.length) return;
+            const mod = state.modules[id];
+            let combined = '';
+            let readCount = 0;
+            for (let i = 0; i < files.length; i++) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    combined += e.target.result + '\n';
+                    readCount++;
+                    if (readCount === files.length) {
+                        update(ref(db, `${DB_PATHS.modules}/${id}`), { data: combined });
+                        updateTicker(`'${mod.title}' modulunun data faylları yeniləndi`);
+                        showToast('Data faylı uğurla yükləndi.', 'success');
+                    }
+                };
+                reader.readAsText(files[i]);
+            }
+            event.target.value = '';
+            document.getElementById(`glass-menu-${id}`)?.classList.remove('active');
+        };
+
+        window.setLink = async function(id) {
+            const mod = state.modules[id];
+            document.getElementById(`glass-menu-${id}`)?.classList.remove('active');
+            let newLink = await openPrompt('Şəbəkə / Veb Linki', 'URL və ya şəbəkə qovluğu ünvanını daxil edin:', mod?.externalLink || '');
+            if (newLink !== null) {
+                newLink = newLink.trim();
+                if (newLink.startsWith('\\\\')) {
+                    newLink = 'file://' + newLink.substring(2).replace(/\\/g, '/');
+                }
+                await update(ref(db, `${DB_PATHS.modules}/${id}`), { externalLink: newLink });
+                updateTicker(`'${mod.title}' moduluna xarici link təyin edildi`);
+                showToast('Xarici link yadda saxlanıldı.', 'success');
+            }
+        };
+
+        window.openIconPicker = function(id) {
+            state.currentEditId = id;
+            document.getElementById(`edit-menu-${id}`)?.classList.remove('active');
+            window.openModal('icon-modal');
+        };
+
+        window.openColorPicker = function(id) {
+            state.currentEditId = id;
+            document.getElementById(`edit-menu-${id}`)?.classList.remove('active');
+            window.openModal('color-modal');
+        };
+
+        function buildPickers() {
+            const iconGrid = document.getElementById('icon-picker-grid');
+            ICON_LIST.forEach(name => {
+                const btn = document.createElement('button');
+                btn.className = 'icon-picker-btn';
+                btn.title = name;
+                btn.innerHTML = `<svg><use href="#${name}"></use></svg>`;
+                btn.onclick = () => {
+                    if (!state.currentEditId) return;
+                    const mod = state.modules[state.currentEditId];
+                    update(ref(db, `${DB_PATHS.modules}/${state.currentEditId}`), { icon: name });
+                    updateTicker(`'${mod.title}' modulunun ikonu yeniləndi`);
+                    showToast('İkon yeniləndi.', 'success');
+                    window.closeModal('icon-modal');
+                };
+                iconGrid.appendChild(btn);
+            });
+
+            const colorGrid = document.getElementById('color-picker-grid');
+            COLOR_LIST.forEach(c => {
+                const btn = document.createElement('button');
+                btn.className = 'color-picker-btn';
+                btn.style.background = c.value || 'rgba(255,255,255,0.06)';
+                btn.textContent = c.name;
+                btn.onclick = () => {
+                    if (!state.currentEditId) return;
+                    const mod = state.modules[state.currentEditId];
+                    update(ref(db, `${DB_PATHS.modules}/${state.currentEditId}`), { color: c.value });
+                    updateTicker(`'${mod.title}' modulunun rəngi yeniləndi`);
+                    showToast('Rəng yeniləndi.', 'success');
+                    window.closeModal('color-modal');
+                };
+                colorGrid.appendChild(btn);
+            });
+        }
+
+        // Firebase Real-Time Listeners
+        onValue(ref(db, DB_PATHS.modules), (snap) => {
+            state.modules = snap.val() || {};
+            renderAdminWorkspace();
+        });
+
+        onValue(ref(db, DB_PATHS.ticker), (snap) => {
+            const data = snap.val();
+            if (data && data.text) {
+                document.getElementById('ticker-text').textContent = data.text;
+            }
+        });
+
+        function sanitizeEmail(email) {
+            return String(email || '').trim().toLowerCase().replace(/\./g, ',');
+        }
+
+        window.openSecurityModal = function(tab = 'accounts') {
+            window.switchSecurityTab(tab);
+            window.openModal('otp-modal');
+        };
+
+        window.switchSecurityTab = function(tab) {
+            state.activeSecurityTab = tab;
+            document.getElementById('tab-btn-accounts')?.classList.toggle('active', tab === 'accounts');
+            document.getElementById('tab-btn-logs')?.classList.toggle('active', tab === 'logs');
+            const accView = document.getElementById('security-view-accounts');
+            const logsView = document.getElementById('security-view-logs');
+            if (accView) accView.style.display = tab === 'accounts' ? 'block' : 'none';
+            if (logsView) logsView.style.display = tab === 'logs' ? 'block' : 'none';
+        };
+
+        function getServerNow() {
+            return Date.now() + (state.serverTimeOffset || 0);
+        }
+
+        function formatRelativeAz(ts) {
+            if (!ts) return 'Məlumat yoxdur';
+            const diffSec = Math.max(0, Math.floor((getServerNow() - ts) / 1000));
+            if (diffSec < 60) return 'Az əvvəl';
+            const mins = Math.floor(diffSec / 60);
+            if (mins < 60) return `${mins} dəq əvvəl`;
+            const hours = Math.floor(mins / 60);
+            if (hours < 24) return `${hours} saat əvvəl`;
+            const days = Math.floor(hours / 24);
+            if (days === 1) return 'Dünən';
+            if (days < 30) return `${days} gün əvvəl`;
+            return formatAzDateTime(ts);
+        }
+
+        function getCombinedAccounts() {
+            const map = new Map();
+
+            // 1. Registered Accounts
+            Object.values(state.accounts || {}).forEach(acc => {
+                if (!acc || !acc.email) return;
+                const email = String(acc.email).trim().toLowerCase();
+                const safeEmail = sanitizeEmail(email);
+                const pres = state.presence?.[safeEmail];
+                const isOnline = pres ? (pres.online === true) : (acc.isOnline === true);
+                const lastSeen = Math.max(
+                    Number(pres?.lastSeen || 0),
+                    Number(acc.lastSeen || 0),
+                    Number(acc.lastLogin || 0)
+                );
+                map.set(email, {
+                    email,
+                    name: acc.name || pres?.name || email.split('@')[0],
+                    lastOtp: acc.lastOtp || '-',
+                    lastLogin: Number(acc.lastLogin || 0),
+                    lastSeen,
+                    isOnline,
+                    currentModule: isOnline ? (pres?.currentModule || acc.currentModule || 'Ana Səhifə') : '',
+                    verified: true
+                });
+            });
+
+            // 2. Presence records (in case a live session exists before/independently)
+            Object.values(state.presence || {}).forEach(pres => {
+                if (!pres || !pres.email) return;
+                const email = String(pres.email).trim().toLowerCase();
+                const safeEmail = sanitizeEmail(email);
+                const rev = state.revoked?.[safeEmail];
+                if (rev && rev.revokedAt && (!pres.lastSeen || pres.lastSeen <= rev.revokedAt) && !pres.online) {
+                    return;
+                }
+                const existing = map.get(email);
+                if (!existing) {
+                    map.set(email, {
+                        email,
+                        name: pres.name || email.split('@')[0],
+                        lastOtp: '-',
+                        lastLogin: Number(pres.connectedAt || pres.lastSeen || 0),
+                        lastSeen: Number(pres.lastSeen || pres.connectedAt || 0),
+                        isOnline: pres.online === true,
+                        currentModule: pres.online === true ? (pres.currentModule || 'Ana Səhifə') : '',
+                        verified: true
+                    });
+                } else {
+                    existing.isOnline = pres.online === true;
+                    existing.lastSeen = Math.max(existing.lastSeen || 0, Number(pres.lastSeen || 0));
+                    if (pres.online === true) {
+                        existing.currentModule = pres.currentModule || existing.currentModule || 'Ana Səhifə';
+                    }
+                }
+            });
+
+            // 3. OTP Logs (pending OTPs or historical logins not revoked)
+            Object.values(state.otpLogs || {}).forEach(log => {
+                if (!log || !log.email) return;
+                const email = String(log.email).trim().toLowerCase();
+                const safeEmail = sanitizeEmail(email);
+                const rev = state.revoked?.[safeEmail];
+                if (rev && rev.revokedAt && (!log.timestamp || log.timestamp <= rev.revokedAt)) {
+                    return;
+                }
+                const existing = map.get(email);
+                if (!existing) {
+                    map.set(email, {
+                        email,
+                        name: log.name || email.split('@')[0],
+                        lastOtp: log.otp || '-',
+                        lastLogin: Number(log.timestamp || 0),
+                        lastSeen: Number(log.timestamp || 0),
+                        isOnline: false,
+                        currentModule: '',
+                        verified: false
+                    });
+                } else if ((log.timestamp || 0) >= (existing.lastLogin || 0)) {
+                    existing.lastLogin = Number(log.timestamp || existing.lastLogin);
+                    existing.lastSeen = Math.max(existing.lastSeen || 0, existing.lastLogin);
+                    if (log.otp) existing.lastOtp = log.otp;
+                    if (log.name && !existing.name) existing.name = log.name;
+                }
+            });
+
+            // Sort: ONLINE users ALWAYS at the top, then by most recent activity
+            return Array.from(map.values()).sort((a, b) => {
+                if (a.isOnline !== b.isOnline) return a.isOnline ? -1 : 1;
+                return (b.lastSeen || b.lastLogin || 0) - (a.lastSeen || a.lastLogin || 0);
+            });
+        }
+
+        window.deleteAccount = async function(email, name) {
+            const normalizedEmail = String(email || '').trim().toLowerCase();
+            if (!normalizedEmail) return;
+            const displayLabel = name ? `'${name}' (${normalizedEmail})` : normalizedEmail;
+
+            const ok = await openConfirm(
+                'Hesabı Sil və OTP Sıfırla',
+                `${displayLabel} hesabını silmək istəyirsiniz? İstifadəçinin aktiv girişi dərhal ləğv ediləcək və portala yenidən daxil olmaq üçün yeni OTP kodu alıb təsdiqləməli olacaq.`
+            );
+            if (!ok) return;
+
+            const safeEmail = sanitizeEmail(normalizedEmail);
+            try {
+                const ops = [
+                    remove(ref(db, `${DB_PATHS.accounts}/${safeEmail}`)),
+                    remove(ref(db, `${DB_PATHS.presence}/${safeEmail}`)),
+                    remove(ref(db, `${DB_PATHS.otps}/${safeEmail}`)),
+                    set(ref(db, `${DB_PATHS.revoked}/${safeEmail}`), {
+                        email: normalizedEmail,
+                        name: name || '',
+                        revokedAt: Date.now()
+                    })
+                ];
+
+                Object.entries(state.otpLogs || {}).forEach(([logKey, logVal]) => {
+                    if (logVal && String(logVal.email || '').trim().toLowerCase() === normalizedEmail) {
+                        ops.push(remove(ref(db, `${DB_PATHS.otpLogs}/${logKey}`)));
+                    }
+                });
+
+                await Promise.all(ops);
+                updateTicker(`${name || normalizedEmail} hesabı silindi və yenidən OTP girişi aktivləşdirildi`);
+                showToast('Hesab silindi. İşçi yenidən OTP kodu alaraq daxil olmalıdır.', 'success');
+            } catch (err) {
+                showToast('Hesab silinərkən xəta baş verdi.', 'error');
+            }
+        };
+
+        window.deleteOtpLog = async function(logKey) {
+            if (!logKey) return;
+            const ok = await openConfirm('OTP Qeydini Sil', 'Bu OTP giriş logunu arxivdən silmək istəyirsiniz?');
+            if (!ok) return;
+            try {
+                await remove(ref(db, `${DB_PATHS.otpLogs}/${logKey}`));
+                showToast('OTP qeydi silindi.');
+            } catch (err) {
+                showToast('Silinmə zamanı xəta baş verdi.', 'error');
+            }
+        };
+
+        window.renderSecurityTables = function() {
+            const query = document.getElementById('security-search-input')?.value.toLowerCase().trim() || '';
+            const accounts = getCombinedAccounts();
+            const onlineCount = accounts.filter(a => a.isOnline).length;
+            const offlineCount = accounts.length - onlineCount;
+            const logs = Object.entries(state.otpLogs || {})
+                .map(([key, val]) => ({ ...(val || {}), _key: key }))
+                .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+            // Update counts, summary chips & profile icon badge
+            const accCountEl = document.getElementById('tab-accounts-count');
+            const logCountEl = document.getElementById('tab-logs-count');
+            const onlineSumEl = document.getElementById('online-summary-count');
+            const offlineSumEl = document.getElementById('offline-summary-count');
+            const navBadge = document.getElementById('admin-accounts-badge');
+            const profileBtn = document.getElementById('admin-profile-btn');
+
+            if (accCountEl) accCountEl.textContent = accounts.length;
+            if (logCountEl) logCountEl.textContent = logs.length;
+            if (onlineSumEl) onlineSumEl.textContent = onlineCount;
+            if (offlineSumEl) offlineSumEl.textContent = offlineCount;
+
+            if (profileBtn) {
+                profileBtn.classList.toggle('has-online', onlineCount > 0);
+                profileBtn.title = onlineCount > 0
+                    ? `Portal İstifadəçiləri: ${onlineCount} nəfər hal-hazırda online (Cəmi ${accounts.length} hesab)`
+                    : `Portal İstifadəçiləri: Hal-hazırda online yoxdur (Cəmi ${accounts.length} hesab)`;
+            }
+
+            if (navBadge) {
+                if (onlineCount > 0) {
+                    navBadge.textContent = onlineCount;
+                    navBadge.style.background = 'var(--emerald)';
+                    navBadge.style.color = '#05070C';
+                    navBadge.style.boxShadow = '0 0 10px rgba(16, 185, 129, 0.75)';
+                    navBadge.style.display = 'flex';
+                } else if (accounts.length > 0) {
+                    navBadge.textContent = accounts.length;
+                    navBadge.style.background = 'var(--gold)';
+                    navBadge.style.color = 'var(--text-on-gold)';
+                    navBadge.style.boxShadow = '0 0 10px rgba(212, 175, 55, 0.5)';
+                    navBadge.style.display = 'flex';
+                } else {
+                    navBadge.style.display = 'none';
+                }
+            }
+
+            // 1. Active Accounts Modal Table (Online first!)
+            const accBody = document.getElementById('accounts-modal-body');
+            if (accBody) {
+                accBody.innerHTML = '';
+                const filteredAccs = accounts.filter(a => !query || a.name.toLowerCase().includes(query) || a.email.toLowerCase().includes(query));
+                if (filteredAccs.length === 0) {
+                    accBody.innerHTML = `<tr><td colspan="5" class="table-empty">${accounts.length === 0 ? 'Hələ aktiv hesab yoxdur' : 'Axtarışa uyğun hesab tapılmadı'}</td></tr>`;
+                } else {
+                    filteredAccs.forEach(acc => {
+                        const lastTs = acc.lastSeen || acc.lastLogin || 0;
+                        const exactTime = formatAzDateTime(lastTs);
+                        const relTime = formatRelativeAz(lastTs);
+
+                        let statusBadgeHtml = '';
+                        if (acc.isOnline) {
+                            statusBadgeHtml = `<span class="acc-status-badge active"><span class="presence-dot online" style="width:6px;height:6px;"></span> Hal-hazırda Online</span>`;
+                        } else if (acc.verified) {
+                            statusBadgeHtml = `<span class="acc-status-badge offline"><span class="presence-dot offline" style="width:6px;height:6px;"></span> Offline</span>`;
+                        } else {
+                            statusBadgeHtml = `<span class="acc-status-badge pending">◌ OTP Gözləyir</span>`;
+                        }
+
+                        const activityHtml = acc.isOnline
+                            ? `<div style="font-weight:700; color:var(--emerald); font-size:12.5px;">İndi portalda</div>`
+                            : `<div style="font-weight:600; color:var(--text-primary); font-size:12.5px;">${exactTime}</div>
+                               <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${relTime}</div>`;
+
+                        const tr = document.createElement('tr');
+                        if (acc.isOnline) tr.className = 'row-online';
+                        tr.innerHTML = `
+                            <td style="vertical-align:middle;">
+                                <div class="presence-user-cell">
+                                    <span class="presence-dot ${acc.isOnline ? 'online' : 'offline'}"></span>
+                                    <div>
+                                        <div style="font-weight:700;">${escapeHtml(acc.name)}</div>
+                                        ${acc.isOnline && acc.currentModule ? `<div class="presence-module-tag">Baxır: ${escapeHtml(acc.currentModule)}</div>` : ''}
+                                    </div>
+                                </div>
+                            </td>
+                            <td style="color:var(--gold); vertical-align:middle;">${escapeHtml(acc.email)}</td>
+                            <td style="vertical-align:middle;">${statusBadgeHtml}</td>
+                            <td style="vertical-align:middle;">${activityHtml}</td>
+                            <td style="text-align:right; vertical-align:middle;"></td>
+                        `;
+                        const delBtn = document.createElement('button');
+                        delBtn.className = 'btn-danger-soft';
+                        delBtn.title = 'Hesabı sil və istifadəçidən yenidən OTP kodu tələb et';
+                        delBtn.innerHTML = `<svg><use href="#icon-trash"></use></svg> Hesabı Sil`;
+                        delBtn.onclick = () => window.deleteAccount(acc.email, acc.name);
+                        tr.lastElementChild.appendChild(delBtn);
+                        accBody.appendChild(tr);
+                    });
+                }
+            }
+
+            // 2. Full OTP Logs Modal Table
+            const fullBody = document.getElementById('otp-modal-body');
+            if (fullBody) {
+                fullBody.innerHTML = '';
+                const filteredLogs = logs.filter(l => !query || String(l.name || '').toLowerCase().includes(query) || String(l.email || '').toLowerCase().includes(query));
+                if (filteredLogs.length === 0) {
+                    fullBody.innerHTML = `<tr><td colspan="5" class="table-empty">${logs.length === 0 ? 'Hələ heç bir OTP girişi qeydə alınmayıb' : 'Axtarışa uyğun qeyd tapılmadı'}</td></tr>`;
+                } else {
+                    filteredLogs.forEach(log => {
+                        const timeStr = formatAzDateTime(log.timestamp);
+                        const trFull = document.createElement('tr');
+                        trFull.innerHTML = `
+                            <td style="color:var(--text-muted); white-space:nowrap; vertical-align:middle;">${timeStr}</td>
+                            <td style="font-weight:700; vertical-align:middle;">${escapeHtml(log.name || '')}</td>
+                            <td style="color:var(--gold); vertical-align:middle;">${escapeHtml(log.email || '-')}</td>
+                            <td style="font-weight:800; color:var(--emerald); letter-spacing:2px; font-size:14px; vertical-align:middle;">${escapeHtml(log.otp || '-')}</td>
+                            <td style="text-align:right; vertical-align:middle; white-space:nowrap;"></td>
+                        `;
+                        const delLogBtn = document.createElement('button');
+                        delLogBtn.className = 'btn-danger-soft';
+                        delLogBtn.title = 'Bu logu sil';
+                        delLogBtn.innerHTML = `<svg><use href="#icon-trash"></use></svg> Sil`;
+                        delLogBtn.onclick = () => window.deleteOtpLog(log._key);
+                        trFull.lastElementChild.appendChild(delLogBtn);
+                        fullBody.appendChild(trFull);
+                    });
+                }
+            }
+        };
+
+        onValue(ref(db, '.info/serverTimeOffset'), (snap) => {
+            state.serverTimeOffset = Number(snap.val() || 0);
+        });
+
+        onValue(ref(db, DB_PATHS.accounts), (snap) => {
+            state.accounts = snap.val() || {};
+            window.renderSecurityTables();
+        });
+
+        onValue(ref(db, DB_PATHS.presence), (snap) => {
+            state.presence = snap.val() || {};
+            window.renderSecurityTables();
+        });
+
+        onValue(ref(db, DB_PATHS.revoked), (snap) => {
+            state.revoked = snap.val() || {};
+            window.renderSecurityTables();
+        });
+
+        onValue(ref(db, DB_PATHS.otpLogs), (snap) => {
+            state.otpLogs = snap.val() || {};
+            window.renderSecurityTables();
+        });
+
+        // Refresh relative timestamps every 20 seconds while modal is open
+        setInterval(() => {
+            if (document.getElementById('otp-modal')?.classList.contains('open')) {
+                window.renderSecurityTables();
+            }
+        }, 20000);
+
+        onValue(ref(db, DB_PATHS.messages), (snap) => {
+            renderAdminMessages(snap.val() || {});
+        });
+
+        // Global Listeners (Menus, Modals, Keyboard)
+        document.addEventListener('click', (e) => {
+            document.querySelectorAll('.glass-menu.active, .edit-menu.active').forEach(menu => {
+                if (!menu.contains(e.target) && !e.target.closest('.glass-add-btn') && !e.target.closest('.ctrl-btn')) {
+                    menu.classList.remove('active');
+                }
+            });
+            if (e.target.classList.contains('modal-overlay')) {
+                if (e.target.id === 'dialog-modal') window.resolveDialog(null);
+                else e.target.classList.remove('open');
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.open').forEach(m => {
+                    if (m.id === 'dialog-modal') window.resolveDialog(null);
+                    else m.classList.remove('open');
+                });
+            } else if (e.key === 'Enter' && document.getElementById('dialog-modal').classList.contains('open')) {
+                e.preventDefault();
+                window.confirmDialogAction();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            buildPickers();
+            startBakuClock();
+        });
+    </script>
+</body>
+</html>
