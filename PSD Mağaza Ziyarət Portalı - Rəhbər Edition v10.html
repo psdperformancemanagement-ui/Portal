@@ -14,6 +14,7 @@
   <!-- Chart.js, ExcelJS & FileSaver Kitabxanaları -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.3.0/dist/exceljs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
 
   <style>
@@ -1523,7 +1524,7 @@
         <div class="header-title">
           <h1>PSD Mağaza Ziyarət Portalı</h1>
           <div class="header-gold-subtitle">Performance Management</div>
-          <p>OPERATİV İDARƏETMƏ VƏ MONİTORİNQ PANELİ</p>
+          <p>OPERATİV İDARƏETMƏ VƏ ZİYARƏT PANELİ</p>
         </div>
       </div>
       <div class="header-right">
@@ -1575,7 +1576,7 @@
       <div class="kpi-card kpi-red">
         <div class="kpi-icon red"><span class="material-symbols-rounded">monitoring</span></div>
         <div class="kpi-meta">
-          <div class="kpi-label">Toplam Monitorinq</div>
+          <div class="kpi-label">Toplam Ziyarət</div>
           <div class="kpi-value mono" id="kpiTotal">0</div>
           <div class="kpi-sub" id="kpiTotalSub">Seçilmiş ay üzrə ümumi fakt</div>
         </div>
@@ -1618,7 +1619,7 @@
       </div>
       <div class="glass-card" style="margin-bottom: 0;">
         <div class="section-header">
-          <div class="section-title"><span class="title-accent" style="background: linear-gradient(180deg, #818cf8, #4f46e5);"></span> Monitorinq Payı</div>
+          <div class="section-title"><span class="title-accent" style="background: linear-gradient(180deg, #818cf8, #4f46e5);"></span> Ziyarət Payı</div>
           <span class="chart-badge">Paylanma (%)</span>
         </div>
         <div class="chart-container">
@@ -1667,8 +1668,8 @@
           <button type="button" class="filter-chip chip-amber" data-filter="mid" onclick="setEmpFilter('mid', this)">
             İcrada (50–99%) <span class="chip-count" id="chipCountMid">0</span>
           </button>
-          <button type="button" class="filter-chip chip-red" data-filter="risk" onclick="setEmpFilter('risk', this)">
-            Risk zonası (&lt;50%) <span class="chip-count" id="chipCountRisk">0</span>
+          <button type="button" class="filter-chip chip-red" data-filter="low" onclick="setEmpFilter('low', this)">
+            Aşağı icra (&lt;50%) <span class="chip-count" id="chipCountLow">0</span>
           </button>
         </div>
 
@@ -1794,7 +1795,7 @@
       <div class="section-header">
         <div>
           <div class="section-title"><span class="title-accent" style="background: linear-gradient(180deg, #34d399, #059669);"></span> Arxivləşdirilmiş Aylıq Hesabatlar</div>
-          <div class="section-subtitle">Seçilən aya aid arxiv dəyərlərinin əməkdaş bazlı monitorinq jurnalı</div>
+          <div class="section-subtitle">Seçilən aya aid arxiv dəyərlərinin əməkdaş bazlı ziyarət jurnalı</div>
         </div>
         <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
           <div class="select-shell" style="min-width: 195px;">
@@ -1832,7 +1833,7 @@
         <div>
           <div style="font-weight: 700; font-size: 14px; color: #fff; margin-bottom: 5px;">Arxivləşdirmə Prosesi</div>
           <p style="color: #cbd5e1; font-size: 13px; line-height: 1.55;">
-            Yuxarıda seçilən ayın məlumatları <b style="color: #fff;">Data</b> vərəqindən <b style="color: #fff;">Monitorinq_Data_Arxiv</b> vərəqinə təhlükəsiz şəkildə köçürülür və cari işçi siyahısı yeni dövr üçün sıfırlanır.
+            Yuxarıda seçilən ayın məlumatları <b style="color: #fff;">Data</b> vərəqindən <b style="color: #fff;">Arxiv</b> vərəqinə təhlükəsiz şəkildə köçürülür və cari işçi siyahısı yeni dövr üçün sıfırlanır.
           </p>
         </div>
       </div>
@@ -2332,7 +2333,7 @@
     });
 
     let totalVisits = 0, totalTarget = 0, topEmp = "-", maxVis = -1;
-    let countCompleted = 0, countMid = 0, countRisk = 0;
+    let countCompleted = 0, countMid = 0, countLow = 0;
 
     const empLabels = [];
     const empVisitsData = [];
@@ -2349,7 +2350,7 @@
 
       if (percent >= 100) countCompleted++;
       else if (percent >= 50) countMid++;
-      else countRisk++;
+      else countLow++;
 
       empLabels.push(d.emp);
       empVisitsData.push(visits);
@@ -2370,7 +2371,7 @@
     document.getElementById('chipCountAll').innerText = currentDashboardData.length;
     document.getElementById('chipCountCompleted').innerText = countCompleted;
     document.getElementById('chipCountMid').innerText = countMid;
-    document.getElementById('chipCountRisk').innerText = countRisk;
+    document.getElementById('chipCountLow').innerText = countLow;
 
     renderFilteredEmpCards();
     renderDashboardCharts(empLabels, empVisitsData, empTargetsData);
@@ -2398,7 +2399,7 @@
         const p = Number(d.percent) || 0;
         return p >= 50 && p < 100;
       });
-    } else if (currentEmpFilter === 'risk') {
+    } else if (currentEmpFilter === 'low') {
       list = list.filter(d => (Number(d.percent) || 0) < 50);
     }
 
@@ -2486,7 +2487,7 @@
 
     const sortedDesc = [...currentDashboardData].sort((a, b) => (Number(b.visits) || 0) - (Number(a.visits) || 0));
     const top3 = sortedDesc.slice(0, 3);
-    const riskList = currentDashboardData
+    const lowPerfList = currentDashboardData
       .filter(d => (Number(d.percent) || 0) < 50 && (Number(d.target) || 0) > 0)
       .sort((a, b) => (Number(a.percent) || 0) - (Number(b.percent) || 0));
 
@@ -2494,7 +2495,7 @@
       `📊 *PSD Mağaza Ziyarət Xülasəsi — ${month}*`,
       `🗓 Tarix: ${new Date().toLocaleDateString('az-AZ')}`,
       ``,
-      `• Toplam Monitorinq: *${totalVisits}* / ${totalTarget} (*${globalPct}%*)`,
+      `• Toplam Ziyarət: *${totalVisits}* / ${totalTarget} (*${globalPct}%*)`,
       `• Ay Sonu Proqnozu: *${pacingText}* (${pacingSub})`,
       ``,
       `🏆 *İlk 3 Lider Əməkdaş:*`
@@ -2504,18 +2505,18 @@
       lines.push(`${i + 1}. ${d.emp} — ${d.visits}/${d.target} (${d.percent}%)`);
     });
 
-    if (riskList.length > 0) {
+    if (lowPerfList.length > 0) {
       lines.push(``);
-      lines.push(`⚠️ *Diqqət Tələb Edənlər (<50%):*`);
-      riskList.slice(0, 6).forEach(d => {
+      lines.push(`📌 *Aşağı icra (<50%):*`);
+      lowPerfList.slice(0, 6).forEach(d => {
         lines.push(`• ${d.emp} — ${d.visits}/${d.target} (${d.percent}%)`);
       });
-      if (riskList.length > 6) {
-        lines.push(`... və daha ${riskList.length - 6} əməkdaş`);
+      if (lowPerfList.length > 6) {
+        lines.push(`... və daha ${lowPerfList.length - 6} əməkdaş`);
       }
     } else {
       lines.push(``);
-      lines.push(`✅ Risk zonasında (<50%) əməkdaş yoxdur.`);
+      lines.push(`✅ 50%-dən aşağı icra göstəricisi olan əməkdaş yoxdur.`);
     }
 
     const summaryText = lines.join('\n');
@@ -3409,18 +3410,455 @@
   }
 
   /* ========================================
-     EXCEL EXPORTS
+     NATIVE ACTIVE-CHART EXCEL DASHBOARD EXPORT
      ======================================== */
+  function xmlEscape(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+  }
+
+  function buildXmlStrCache(values) {
+    const pts = values.map((v, i) => `<c:pt idx="${i}"><c:v>${xmlEscape(v)}</c:v></c:pt>`).join('');
+    return `<c:strCache><c:ptCount val="${values.length}"/>${pts}</c:strCache>`;
+  }
+
+  function buildXmlNumCache(values, fmt = '#,##0') {
+    const pts = values.map((v, i) => `<c:pt idx="${i}"><c:v>${Number(v) || 0}</c:v></c:pt>`).join('');
+    return `<c:numCache><c:formatCode>${xmlEscape(fmt)}</c:formatCode><c:ptCount val="${values.length}"/>${pts}</c:numCache>`;
+  }
+
+  function buildChartTxPr(size = 850, color = '475569', bold = 0) {
+    return `<c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="${size}" b="${bold}"><a:solidFill><a:srgbClr val="${color}"/></a:solidFill><a:latin typeface="Segoe UI"/></a:defRPr></a:pPr><a:endParaRPr lang="en-US"/></a:p></c:txPr>`;
+  }
+
+  function buildNativeBarChartXml(rowsData, startRow, lastRow) {
+    const cats = rowsData.map(r => r.emp);
+    const visits = rowsData.map(r => r.visits);
+    const targets = rowsData.map(r => r.target);
+
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <c:date1904 val="0"/>
+  <c:lang val="en-US"/>
+  <c:roundedCorners val="0"/>
+  <c:chart>
+    <c:autoTitleDeleted val="1"/>
+    <c:plotArea>
+      <c:layout/>
+      <c:barChart>
+        <c:barDir val="col"/>
+        <c:grouping val="clustered"/>
+        <c:varyColors val="0"/>
+        <c:ser>
+          <c:idx val="0"/>
+          <c:order val="0"/>
+          <c:tx><c:strRef><c:f>Dashboard!$D$11</c:f>${buildXmlStrCache(['Fakt'])}</c:strRef></c:tx>
+          <c:spPr><a:solidFill><a:srgbClr val="E11D48"/></a:solidFill><a:ln><a:noFill/></a:ln></c:spPr>
+          <c:invertIfNegative val="0"/>
+          <c:dLbls>
+            ${buildChartTxPr(850, 'BE123C', 1)}
+            <c:dLblPos val="outEnd"/>
+            <c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/>
+          </c:dLbls>
+          <c:cat><c:strRef><c:f>Dashboard!$C$${startRow}:$C$${lastRow}</c:f>${buildXmlStrCache(cats)}</c:strRef></c:cat>
+          <c:val><c:numRef><c:f>Dashboard!$D$${startRow}:$D$${lastRow}</c:f>${buildXmlNumCache(visits)}</c:numRef></c:val>
+        </c:ser>
+        <c:ser>
+          <c:idx val="1"/>
+          <c:order val="1"/>
+          <c:tx><c:strRef><c:f>Dashboard!$E$11</c:f>${buildXmlStrCache(['Hədəf'])}</c:strRef></c:tx>
+          <c:spPr><a:solidFill><a:srgbClr val="CBD5E1"/></a:solidFill><a:ln w="9525"><a:solidFill><a:srgbClr val="94A3B8"/></a:solidFill></a:ln></c:spPr>
+          <c:invertIfNegative val="0"/>
+          <c:dLbls><c:showLegendKey val="0"/><c:showVal val="0"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls>
+          <c:cat><c:strRef><c:f>Dashboard!$C$${startRow}:$C$${lastRow}</c:f>${buildXmlStrCache(cats)}</c:strRef></c:cat>
+          <c:val><c:numRef><c:f>Dashboard!$E$${startRow}:$E$${lastRow}</c:f>${buildXmlNumCache(targets)}</c:numRef></c:val>
+        </c:ser>
+        <c:gapWidth val="85"/>
+        <c:overlap val="-15"/>
+        <c:axId val="1001"/>
+        <c:axId val="1002"/>
+      </c:barChart>
+      <c:catAx>
+        <c:axId val="1001"/>
+        <c:scaling><c:orientation val="minMax"/></c:scaling>
+        <c:delete val="0"/>
+        <c:axPos val="b"/>
+        <c:majorTickMark val="none"/>
+        <c:minorTickMark val="none"/>
+        <c:tickLblPos val="nextTo"/>
+        <c:spPr><a:noFill/><a:ln w="9525"><a:solidFill><a:srgbClr val="CBD5E1"/></a:solidFill></a:ln></c:spPr>
+        ${buildChartTxPr(800, '334155', 0)}
+        <c:crossAx val="1002"/>
+        <c:crosses val="autoZero"/>
+        <c:auto val="1"/>
+        <c:lblAlgn val="ctr"/>
+        <c:lblOffset val="100"/>
+        <c:noMultiLvlLbl val="0"/>
+      </c:catAx>
+      <c:valAx>
+        <c:axId val="1002"/>
+        <c:scaling><c:orientation val="minMax"/></c:scaling>
+        <c:delete val="0"/>
+        <c:axPos val="l"/>
+        <c:majorGridlines><c:spPr><a:ln w="9525"><a:solidFill><a:srgbClr val="E2E8F0"/></a:solidFill></a:ln></c:spPr></c:majorGridlines>
+        <c:numFmt formatCode="#,##0" sourceLinked="0"/>
+        <c:majorTickMark val="none"/>
+        <c:minorTickMark val="none"/>
+        <c:tickLblPos val="nextTo"/>
+        <c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>
+        ${buildChartTxPr(850, '64748B', 0)}
+        <c:crossAx val="1001"/>
+        <c:crosses val="autoZero"/>
+        <c:crossBetween val="between"/>
+      </c:valAx>
+      <c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>
+    </c:plotArea>
+    <c:legend>
+      <c:legendPos val="t"/>
+      <c:overlay val="0"/>
+      <c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>
+      ${buildChartTxPr(900, '334155', 1)}
+    </c:legend>
+    <c:plotVisOnly val="1"/>
+    <c:dispBlanksAs val="gap"/>
+    <c:showDLblsOverMax val="0"/>
+  </c:chart>
+  <c:spPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:ln><a:noFill/></a:ln></c:spPr>
+</c:chartSpace>`;
+  }
+
+  function buildNativeDoughnutChartXml(rowsData, startRow, lastRow) {
+    const cats = rowsData.map(r => r.emp);
+    const visits = rowsData.map(r => r.visits);
+    const palette = ['E11D48', '4F46E5', '10B981', 'F59E0B', '0EA5E9', '8B5CF6', 'EC4899', '14B8A6', 'FB923C', '6366F1', '84CC16', '06B6D4'];
+
+    const dPts = rowsData.map((_, idx) => {
+      const hex = palette[idx % palette.length];
+      return `<c:dPt><c:idx val="${idx}"/><c:bubble3D val="0"/><c:spPr><a:solidFill><a:srgbClr val="${hex}"/></a:solidFill><a:ln w="19050"><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill></a:ln></c:spPr></c:dPt>`;
+    }).join('');
+
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <c:date1904 val="0"/>
+  <c:lang val="en-US"/>
+  <c:roundedCorners val="0"/>
+  <c:chart>
+    <c:autoTitleDeleted val="1"/>
+    <c:plotArea>
+      <c:layout/>
+      <c:doughnutChart>
+        <c:varyColors val="1"/>
+        <c:ser>
+          <c:idx val="0"/>
+          <c:order val="0"/>
+          <c:tx><c:strRef><c:f>Dashboard!$D$11</c:f>${buildXmlStrCache(['Fakt'])}</c:strRef></c:tx>
+          ${dPts}
+          <c:dLbls>
+            <c:numFmt formatCode="0%;;&quot;&quot;" sourceLinked="0"/>
+            ${buildChartTxPr(800, '0F172A', 1)}
+            <c:showLegendKey val="0"/><c:showVal val="0"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="1"/><c:showBubbleSize val="0"/><c:showLeaderLines val="1"/>
+          </c:dLbls>
+          <c:cat><c:strRef><c:f>Dashboard!$C$${startRow}:$C$${lastRow}</c:f>${buildXmlStrCache(cats)}</c:strRef></c:cat>
+          <c:val><c:numRef><c:f>Dashboard!$D$${startRow}:$D$${lastRow}</c:f>${buildXmlNumCache(visits)}</c:numRef></c:val>
+        </c:ser>
+        <c:firstSliceAng val="0"/>
+        <c:holeSize val="60"/>
+      </c:doughnutChart>
+      <c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>
+    </c:plotArea>
+    <c:legend>
+      <c:legendPos val="b"/>
+      <c:overlay val="0"/>
+      <c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>
+      ${buildChartTxPr(780, '334155', 0)}
+    </c:legend>
+    <c:plotVisOnly val="1"/>
+    <c:dispBlanksAs val="gap"/>
+    <c:showDLblsOverMax val="0"/>
+  </c:chart>
+  <c:spPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:ln><a:noFill/></a:ln></c:spPr>
+</c:chartSpace>`;
+  }
+
+  function buildNativeTrendLineChartXml(trendEntries, trendStartRow, trendLastRow) {
+    const cats = trendEntries.map(e => e.label);
+    const vals = trendEntries.map(e => e.count);
+
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <c:date1904 val="0"/>
+  <c:lang val="en-US"/>
+  <c:roundedCorners val="0"/>
+  <c:chart>
+    <c:autoTitleDeleted val="1"/>
+    <c:plotArea>
+      <c:layout/>
+      <c:lineChart>
+        <c:grouping val="standard"/>
+        <c:varyColors val="0"/>
+        <c:ser>
+          <c:idx val="0"/>
+          <c:order val="0"/>
+          <c:tx><c:strRef><c:f>&apos;Ətraflı_Data&apos;!$J$4</c:f>${buildXmlStrCache(['Toplam Ziyarət'])}</c:strRef></c:tx>
+          <c:spPr><a:ln w="31750" cap="rnd"><a:solidFill><a:srgbClr val="10B981"/></a:solidFill></a:ln></c:spPr>
+          <c:marker>
+            <c:symbol val="circle"/>
+            <c:size val="7"/>
+            <c:spPr><a:solidFill><a:srgbClr val="10B981"/></a:solidFill><a:ln w="19050"><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill></a:ln></c:spPr>
+          </c:marker>
+          <c:dLbls>
+            ${buildChartTxPr(850, '047857', 1)}
+            <c:dLblPos val="t"/>
+            <c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/>
+          </c:dLbls>
+          <c:cat><c:strRef><c:f>&apos;Ətraflı_Data&apos;!$I$${trendStartRow}:$I$${trendLastRow}</c:f>${buildXmlStrCache(cats)}</c:strRef></c:cat>
+          <c:val><c:numRef><c:f>&apos;Ətraflı_Data&apos;!$J$${trendStartRow}:$J$${trendLastRow}</c:f>${buildXmlNumCache(vals)}</c:numRef></c:val>
+          <c:smooth val="1"/>
+        </c:ser>
+        <c:marker val="1"/>
+        <c:smooth val="1"/>
+        <c:axId val="2001"/>
+        <c:axId val="2002"/>
+      </c:lineChart>
+      <c:catAx>
+        <c:axId val="2001"/>
+        <c:scaling><c:orientation val="minMax"/></c:scaling>
+        <c:delete val="0"/>
+        <c:axPos val="b"/>
+        <c:majorTickMark val="none"/>
+        <c:minorTickMark val="none"/>
+        <c:tickLblPos val="nextTo"/>
+        <c:spPr><a:noFill/><a:ln w="9525"><a:solidFill><a:srgbClr val="CBD5E1"/></a:solidFill></a:ln></c:spPr>
+        ${buildChartTxPr(800, '334155', 0)}
+        <c:crossAx val="2002"/>
+        <c:crosses val="autoZero"/>
+        <c:auto val="1"/>
+        <c:lblAlgn val="ctr"/>
+        <c:lblOffset val="100"/>
+        <c:noMultiLvlLbl val="0"/>
+      </c:catAx>
+      <c:valAx>
+        <c:axId val="2002"/>
+        <c:scaling><c:orientation val="minMax"/></c:scaling>
+        <c:delete val="0"/>
+        <c:axPos val="l"/>
+        <c:majorGridlines><c:spPr><a:ln w="9525"><a:solidFill><a:srgbClr val="E2E8F0"/></a:solidFill></a:ln></c:spPr></c:majorGridlines>
+        <c:numFmt formatCode="#,##0" sourceLinked="0"/>
+        <c:majorTickMark val="none"/>
+        <c:minorTickMark val="none"/>
+        <c:tickLblPos val="nextTo"/>
+        <c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>
+        ${buildChartTxPr(850, '64748B', 0)}
+        <c:crossAx val="2001"/>
+        <c:crosses val="autoZero"/>
+        <c:crossBetween val="between"/>
+      </c:valAx>
+      <c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>
+    </c:plotArea>
+    <c:plotVisOnly val="1"/>
+    <c:dispBlanksAs val="gap"/>
+    <c:showDLblsOverMax val="0"/>
+  </c:chart>
+  <c:spPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:ln><a:noFill/></a:ln></c:spPr>
+</c:chartSpace>`;
+  }
+
+  function buildDashboardDrawingXml() {
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+  <xdr:twoCellAnchor>
+    <xdr:from><xdr:col>9</xdr:col><xdr:colOff>38100</xdr:colOff><xdr:row>10</xdr:row><xdr:rowOff>38100</xdr:rowOff></xdr:from>
+    <xdr:to><xdr:col>16</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>23</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to>
+    <xdr:graphicFrame macro="">
+      <xdr:nvGraphicFramePr><xdr:cNvPr id="2" name="Hədəf və Fakt Müqayisəsi"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr>
+      <xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm>
+      <a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:id="rId1"/></a:graphicData></a:graphic>
+    </xdr:graphicFrame>
+    <xdr:clientData/>
+  </xdr:twoCellAnchor>
+  <xdr:twoCellAnchor>
+    <xdr:from><xdr:col>9</xdr:col><xdr:colOff>38100</xdr:colOff><xdr:row>25</xdr:row><xdr:rowOff>38100</xdr:rowOff></xdr:from>
+    <xdr:to><xdr:col>12</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>37</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to>
+    <xdr:graphicFrame macro="">
+      <xdr:nvGraphicFramePr><xdr:cNvPr id="3" name="Ziyarət Payı"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr>
+      <xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm>
+      <a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:id="rId2"/></a:graphicData></a:graphic>
+    </xdr:graphicFrame>
+    <xdr:clientData/>
+  </xdr:twoCellAnchor>
+  <xdr:twoCellAnchor>
+    <xdr:from><xdr:col>13</xdr:col><xdr:colOff>38100</xdr:colOff><xdr:row>25</xdr:row><xdr:rowOff>38100</xdr:rowOff></xdr:from>
+    <xdr:to><xdr:col>16</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>37</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to>
+    <xdr:graphicFrame macro="">
+      <xdr:nvGraphicFramePr><xdr:cNvPr id="4" name="Aylararası Trend"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr>
+      <xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm>
+      <a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:id="rId3"/></a:graphicData></a:graphic>
+    </xdr:graphicFrame>
+    <xdr:clientData/>
+  </xdr:twoCellAnchor>
+</xdr:wsDr>`;
+  }
+
+  async function injectNativeChartsIntoXlsx(xlsxBuffer, chart1Xml, chart2Xml, chart3Xml) {
+    const zip = await JSZip.loadAsync(xlsxBuffer);
+
+    // 1. Add native chart XML parts
+    zip.file('xl/charts/chart1.xml', chart1Xml);
+    zip.file('xl/charts/chart2.xml', chart2Xml);
+    zip.file('xl/charts/chart3.xml', chart3Xml);
+
+    // 2. Add drawing & drawing relationships
+    zip.file('xl/drawings/drawing1.xml', buildDashboardDrawingXml());
+    zip.file(
+      'xl/drawings/_rels/drawing1.xml.rels',
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart" Target="../charts/chart1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart" Target="../charts/chart2.xml"/>
+  <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart" Target="../charts/chart3.xml"/>
+</Relationships>`
+    );
+
+    // 3. Link drawing1.xml to sheet1.xml via sheet1.xml.rels
+    let drawingRelId = 'rId1';
+    const sheetRelsPath = 'xl/worksheets/_rels/sheet1.xml.rels';
+    const existingRelsFile = zip.file(sheetRelsPath);
+    if (existingRelsFile) {
+      let relsXml = await existingRelsFile.async('string');
+      const ids = Array.from(relsXml.matchAll(/Id="rId(\d+)"/g)).map(m => parseInt(m[1], 10));
+      const nextId = ids.length ? Math.max(...ids) + 1 : 1;
+      drawingRelId = `rId${nextId}`;
+      relsXml = relsXml.replace(
+        '</Relationships>',
+        `<Relationship Id="${drawingRelId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing1.xml"/></Relationships>`
+      );
+      zip.file(sheetRelsPath, relsXml);
+    } else {
+      zip.file(
+        sheetRelsPath,
+        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="${drawingRelId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing1.xml"/>
+</Relationships>`
+      );
+    }
+
+    // 4. Insert <drawing r:id="..."/> into sheet1.xml in strict OOXML order
+    let sheetXml = await zip.file('xl/worksheets/sheet1.xml').async('string');
+    if (!sheetXml.includes('xmlns:r=')) {
+      sheetXml = sheetXml.replace(
+        '<worksheet ',
+        '<worksheet xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
+      );
+    }
+    const drawingTag = `<drawing r:id="${drawingRelId}"/>`;
+    if (sheetXml.includes('<tableParts')) {
+      sheetXml = sheetXml.replace('<tableParts', drawingTag + '<tableParts');
+    } else if (sheetXml.includes('<extLst')) {
+      sheetXml = sheetXml.replace('<extLst', drawingTag + '<extLst');
+    } else {
+      sheetXml = sheetXml.replace('</worksheet>', drawingTag + '</worksheet>');
+    }
+    zip.file('xl/worksheets/sheet1.xml', sheetXml);
+
+    // 5. Register MIME overrides in [Content_Types].xml
+    let ctXml = await zip.file('[Content_Types].xml').async('string');
+    const overrides = [
+      '<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>',
+      '<Override PartName="/xl/charts/chart1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawingml.chart+xml"/>',
+      '<Override PartName="/xl/charts/chart2.xml" ContentType="application/vnd.openxmlformats-officedocument.drawingml.chart+xml"/>',
+      '<Override PartName="/xl/charts/chart3.xml" ContentType="application/vnd.openxmlformats-officedocument.drawingml.chart+xml"/>'
+    ];
+    let toInsert = '';
+    overrides.forEach(ov => {
+      const partName = ov.match(/PartName="([^"]+)"/)[1];
+      if (!ctXml.includes(partName)) toInsert += ov;
+    });
+    if (toInsert) {
+      ctXml = ctXml.replace('</Types>', toInsert + '</Types>');
+      zip.file('[Content_Types].xml', ctXml);
+    }
+
+    return await zip.generateAsync({
+      type: 'blob',
+      mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      compression: 'DEFLATE'
+    });
+  }
+
+  function applyCardBoxBorders(ws, startCol, startRow, endCol, endRow, accentColorArgb = null) {
+    const subtleEdge = { style: 'thin', color: { argb: 'FFCBD5E1' } };
+    const accentTop = accentColorArgb
+      ? { style: 'medium', color: { argb: accentColorArgb } }
+      : subtleEdge;
+
+    for (let r = startRow; r <= endRow; r++) {
+      for (let c = startCol; c <= endCol; c++) {
+        const cell = ws.getCell(r, c);
+        const existing = cell.border || {};
+        const nextBorder = { ...existing };
+        if (r === startRow) nextBorder.top = accentTop;
+        if (r === endRow) nextBorder.bottom = subtleEdge;
+        if (c === startCol) nextBorder.left = subtleEdge;
+        if (c === endCol) nextBorder.right = subtleEdge;
+        cell.border = nextBorder;
+      }
+    }
+  }
+
+  function buildTrendEntriesForExcel(month, rowsData) {
+    const monthTotals = {};
+    if (Array.isArray(currentArchiveAllData)) {
+      currentArchiveAllData.forEach(item => {
+        if (!item || !item.month) return;
+        const normKey = normalizeMonthStr(item.month);
+        if (!monthTotals[normKey]) {
+          monthTotals[normKey] = { label: item.month, count: 0, isCurrent: false };
+        }
+        monthTotals[normKey].count += 1;
+      });
+    }
+
+    const liveSum = rowsData.reduce((s, r) => s + r.visits, 0);
+    const activeNorm = normalizeMonthStr(month);
+    if (!monthTotals[activeNorm] || liveSum >= monthTotals[activeNorm].count) {
+      monthTotals[activeNorm] = { label: month, count: liveSum, isCurrent: true };
+    } else {
+      monthTotals[activeNorm].isCurrent = true;
+    }
+
+    const sorted = Object.values(monthTotals)
+      .map(entry => {
+        const p = parseMonthYear(entry.label);
+        return { ...entry, sortKey: p ? (p.year * 100 + p.monthIndex) : 0 };
+      })
+      .sort((a, b) => a.sortKey - b.sortKey)
+      .slice(-6);
+
+    return sorted.length > 0 ? sorted : [{ label: month, count: liveSum, isCurrent: true }];
+  }
+
   async function exportDashboardExcel(btn = null) {
     return await withButtonLoading(btn, async () => {
-      showToast('Dinamik formulalı Excel hazırlanır...', 'info');
+      showToast('Aktiv qrafikli Excel Dashboard hazırlanır...', 'info');
 
       const month = document.getElementById('globalMonthSelect').value || 'Cari_Ay';
-      const rowsData = currentDashboardData.map(d => ({
-        emp: d.emp || '',
-        visits: Number(d.visits) || 0,
-        target: Number(d.target) || 0
-      }));
+      const rowsData = currentDashboardData
+        .map(d => ({
+          emp: d.emp || '',
+          visits: Number(d.visits) || 0,
+          target: Number(d.target) || 0
+        }))
+        .sort((a, b) => {
+          if (b.visits !== a.visits) return b.visits - a.visits;
+          const pa = a.target > 0 ? a.visits / a.target : 0;
+          const pb = b.target > 0 ? b.visits / b.target : 0;
+          return pb - pa;
+        });
 
       const totalEmployees = rowsData.length;
       if (totalEmployees === 0) {
@@ -3428,158 +3866,589 @@
         return;
       }
 
-      const startRow = 10;
-      const lastRow = startRow + totalEmployees - 1;
+      // Ensure archive trend data is loaded for 6-month native chart
+      if (!currentArchiveAllData) {
+        const arcRes = await apiCall('getFilteredArchiveData');
+        currentArchiveAllData = (arcRes && Array.isArray(arcRes.data)) ? arcRes.data : [];
+      }
+      const trendEntries = buildTrendEntriesForExcel(month, rowsData);
 
       const workbook = new ExcelJS.Workbook();
-      const worksheet = workbook.addWorksheet('Dashboard');
+      workbook.creator = 'PSD Mağaza Ziyarət Portalı';
+      workbook.created = new Date();
 
-      worksheet.columns = [
-        { width: 32 },
-        { width: 18 },
-        { width: 18 },
-        { width: 20 }
+      /* ------------------------------------------------
+         SHEET 1: DASHBOARD (NATIVE ACTIVE CHARTS)
+         ------------------------------------------------ */
+      const ws = workbook.addWorksheet('Dashboard', {
+        views: [{ showGridLines: false }],
+        pageSetup: {
+          orientation: 'landscape',
+          paperSize: 9,
+          fitToPage: true,
+          fitToWidth: 1,
+          fitToHeight: 1,
+          margins: { left: 0.25, right: 0.25, top: 0.25, bottom: 0.25, header: 0.1, footer: 0.1 }
+        }
+      });
+
+      ws.columns = [
+        { width: 2.5 },  // A: Left margin
+        { width: 5.5 },  // B: #
+        { width: 24 },   // C: Əməkdaş Adı
+        { width: 10 },   // D: Fakt
+        { width: 10 },   // E: Hədəf
+        { width: 10.5 }, // F: İcra %
+        { width: 14 },   // G: Proqres
+        { width: 15.5 }, // H: Status
+        { width: 2.8 },  // I: Center gutter
+        { width: 14.5 }, // J: Right-Left 1
+        { width: 14.5 }, // K: Right-Left 2
+        { width: 14.5 }, // L: Right-Left 3
+        { width: 2.8 },  // M: Inner right gutter
+        { width: 14.5 }, // N: Right-Right 1
+        { width: 14.5 }, // O: Right-Right 2
+        { width: 14.5 }, // P: Right-Right 3
+        { width: 2.5 }   // Q: Right margin
       ];
 
-      worksheet.mergeCells('A1:D1');
-      const titleCell = worksheet.getCell('A1');
-      titleCell.value = 'BAKU ELECTRONICS - PSD MAĞAZA ZİYARƏT PORTALI';
-      titleCell.font = { name: 'Inter', size: 14, bold: true, color: { argb: 'FFFFFFFF' } };
-      titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE11D48' } };
-      titleCell.alignment = { horizontal: 'center', vertical: 'middle' };
-      worksheet.getRow(1).height = 32;
+      const startRow = 12;
+      const lastRow = startRow + totalEmployees - 1;
+      const totalRow = lastRow + 1;
+      const breakdownHeaderRow = totalRow + 2;
+      const breakdownEndRow = breakdownHeaderRow + 3;
+      const canvasEndRow = Math.max(39, breakdownEndRow + 2);
 
-      worksheet.mergeCells('A2:D2');
-      const subTitleCell = worksheet.getCell('A2');
-      subTitleCell.value = `DASHBOARD HESABATI — ${month} | Çap Tarixi: ${new Date().toLocaleDateString('az-AZ')}`;
-      subTitleCell.font = { name: 'Inter', size: 10, bold: true, color: { argb: 'FF94A3B8' } };
-      subTitleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF12101E' } };
-      subTitleCell.alignment = { horizontal: 'center', vertical: 'middle' };
-      worksheet.getRow(2).height = 22;
+      const canvasFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFEEF2F6' } };
+      for (let r = 1; r <= canvasEndRow; r++) {
+        for (let c = 1; c <= 17; c++) {
+          ws.getCell(r, c).fill = canvasFill;
+        }
+      }
 
-      worksheet.mergeCells('A4:D4');
-      const kpiHeaderCell = worksheet.getCell('A4');
-      kpiHeaderCell.value = '--- ƏSAS KART MƏLUMATLARI (KPI) ---';
-      kpiHeaderCell.font = { name: 'Inter', size: 11, bold: true, color: { argb: 'FFFFFFFF' } };
-      kpiHeaderCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF9F1239' } };
-      kpiHeaderCell.alignment = { horizontal: 'left', vertical: 'middle' };
-      worksheet.getRow(4).height = 24;
+      ws.getRow(1).height = 10;
 
-      worksheet.getCell('A5').value = 'TOPLAM MONITORİNQ';
-      worksheet.getCell('B5').value = 'QLOBAL HƏDƏF İCRASI';
-      worksheet.mergeCells('C5:D5');
-      worksheet.getCell('C5').value = 'LİDER ƏMƏKDAŞ';
+      // TOP HEADER BANNER (B2:P3)
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('az-AZ');
+      const timeStr = now.toLocaleTimeString('az-AZ', { hour: '2-digit', minute: '2-digit' });
+      const navyFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
 
-      ['A5', 'B5', 'C5'].forEach(cellRef => {
-        const cell = worksheet.getCell(cellRef);
-        cell.font = { name: 'Inter', size: 9, bold: true, color: { argb: 'FF64748B' } };
-        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } };
-        cell.alignment = { horizontal: 'center', vertical: 'middle' };
+      for (let r = 2; r <= 3; r++) {
+        for (let c = 2; c <= 16; c++) {
+          ws.getCell(r, c).fill = navyFill;
+        }
+      }
+
+      ws.mergeCells('B2:K2');
+      const bannerTitle = ws.getCell('B2');
+      bannerTitle.value = 'BAKU ELECTRONICS  |  PSD MAĞAZA ZİYARƏT PORTALI';
+      bannerTitle.font = { name: 'Segoe UI', size: 15, bold: true, color: { argb: 'FFFFFFFF' } };
+      bannerTitle.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+
+      ws.mergeCells('L2:P2');
+      const bannerPeriod = ws.getCell('L2');
+      bannerPeriod.value = `DÖVR: ${String(month).toUpperCase()}`;
+      bannerPeriod.font = { name: 'Segoe UI', size: 11, bold: true, color: { argb: 'FFFCD34D' } };
+      bannerPeriod.alignment = { horizontal: 'right', vertical: 'middle', indent: 1 };
+      ws.getRow(2).height = 28;
+
+      ws.mergeCells('B3:K3');
+      const bannerSub = ws.getCell('B3');
+      bannerSub.value = 'PERFORMANCE MANAGEMENT  •  OPERATİV İDARƏETMƏ VƏ ZİYARƏT DASHBOARDU';
+      bannerSub.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: 'FFFBBF24' } };
+      bannerSub.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+
+      ws.mergeCells('L3:P3');
+      const bannerDate = ws.getCell('L3');
+      bannerDate.value = `Hazırlanma tarixi: ${dateStr}  •  ${timeStr}`;
+      bannerDate.font = { name: 'Segoe UI', size: 9, color: { argb: 'FF94A3B8' } };
+      bannerDate.alignment = { horizontal: 'right', vertical: 'middle', indent: 1 };
+      ws.getRow(3).height = 21;
+
+      for (let c = 2; c <= 16; c++) {
+        ws.getCell(2, c).border = { top: { style: 'thick', color: { argb: 'FFE11D48' } } };
+      }
+
+      ws.getRow(4).height = 10;
+
+      // 4 FLOATING KPI CARDS (Rows 5..8)
+      const whiteFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFFFFF' } };
+      ws.getRow(5).height = 20;
+      ws.getRow(6).height = 19;
+      ws.getRow(7).height = 19;
+      ws.getRow(8).height = 20;
+      ws.getRow(9).height = 12;
+
+      const kpiCardsSpec = [
+        {
+          sCol: 2, eCol: 4, sLet: 'B', eLet: 'D',
+          accent: 'FFE11D48',
+          label: 'TOPLAM ZİYARƏT',
+          value: { formula: `SUM(D${startRow}:D${lastRow})` },
+          numFmt: '#,##0',
+          valColor: 'FF0F172A',
+          valSize: 22,
+          sub: { formula: `"Ümumi hədəf planı: "&SUM(E${startRow}:E${lastRow})&" ziyarət"` }
+        },
+        {
+          sCol: 5, eCol: 8, sLet: 'E', eLet: 'H',
+          accent: 'FF4F46E5',
+          label: 'QLOBAL HƏDƏF İCRASI',
+          value: { formula: `IF(SUM(E${startRow}:E${lastRow})=0,0,SUM(D${startRow}:D${lastRow})/SUM(E${startRow}:E${lastRow}))` },
+          numFmt: '0%',
+          valColor: 'FF4F46E5',
+          valSize: 22,
+          sub: {
+            formula: `IF(SUM(E${startRow}:E${lastRow})=0,"Plan təyin edilməyib",IF(SUM(D${startRow}:D${lastRow})>=SUM(E${startRow}:E${lastRow}),"Plan +"&(SUM(D${startRow}:D${lastRow})-SUM(E${startRow}:E${lastRow}))&" artıq icra","Qalıq: "&(SUM(E${startRow}:E${lastRow})-SUM(D${startRow}:D${lastRow}))&" ziyarət"))`
+          }
+        },
+        {
+          sCol: 10, eCol: 12, sLet: 'J', eLet: 'L',
+          accent: 'FF10B981',
+          label: 'LİDER ƏMƏKDAŞ',
+          value: { formula: `INDEX(C${startRow}:C${lastRow},MATCH(MAX(D${startRow}:D${lastRow}),D${startRow}:D${lastRow},0))` },
+          numFmt: '@',
+          valColor: 'FF0F172A',
+          valSize: 16,
+          sub: { formula: `MAX(D${startRow}:D${lastRow})&" ziyarət • İcra: "&TEXT(INDEX(F${startRow}:F${lastRow},MATCH(MAX(D${startRow}:D${lastRow}),D${startRow}:D${lastRow},0)),"0%")` }
+        },
+        {
+          sCol: 14, eCol: 16, sLet: 'N', eLet: 'P',
+          accent: 'FFF59E0B',
+          label: 'HƏDƏF TAMAMLAYANLAR',
+          value: { formula: `COUNTIF(F${startRow}:F${lastRow},">=1")&" / "&COUNTA(C${startRow}:C${lastRow})` },
+          numFmt: '@',
+          valColor: 'FF0F172A',
+          valSize: 20,
+          sub: { formula: `"Aşağı icra (<50%): "&COUNTIF(F${startRow}:F${lastRow},"<0.5")&" əməkdaş"` }
+        }
+      ];
+
+      kpiCardsSpec.forEach(card => {
+        for (let r = 5; r <= 8; r++) {
+          for (let c = card.sCol; c <= card.eCol; c++) {
+            ws.getCell(r, c).fill = whiteFill;
+          }
+        }
+        ws.mergeCells(`${card.sLet}5:${card.eLet}5`);
+        const lblCell = ws.getCell(`${card.sLet}5`);
+        lblCell.value = card.label;
+        lblCell.font = { name: 'Segoe UI', size: 8.5, bold: true, color: { argb: 'FF64748B' } };
+        lblCell.alignment = { horizontal: 'left', vertical: 'bottom', indent: 1 };
+
+        ws.mergeCells(`${card.sLet}6:${card.eLet}7`);
+        const valCell = ws.getCell(`${card.sLet}6`);
+        valCell.value = card.value;
+        valCell.numFmt = card.numFmt;
+        valCell.font = { name: 'Segoe UI', size: card.valSize, bold: true, color: { argb: card.valColor } };
+        valCell.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+
+        ws.mergeCells(`${card.sLet}8:${card.eLet}8`);
+        const subCell = ws.getCell(`${card.sLet}8`);
+        subCell.value = card.sub;
+        subCell.font = { name: 'Segoe UI', size: 8.5, color: { argb: 'FF64748B' } };
+        subCell.alignment = { horizontal: 'left', vertical: 'top', indent: 1 };
+
+        applyCardBoxBorders(ws, card.sCol, 5, card.eCol, 8, card.accent);
       });
-      worksheet.getRow(5).height = 20;
 
-      const cellA6 = worksheet.getCell('A6');
-      cellA6.value = { formula: `SUM(B${startRow}:B${lastRow})` };
-      cellA6.numFmt = '#,##0';
+      for (let r = 5; r <= 8; r++) {
+        ws.getCell(r, 4).border = { ...(ws.getCell(r, 4).border || {}), right: { style: 'thick', color: { argb: 'FFEEF2F6' } } };
+        ws.getCell(r, 5).border = { ...(ws.getCell(r, 5).border || {}), left: { style: 'thick', color: { argb: 'FFEEF2F6' } } };
+      }
 
-      const cellB6 = worksheet.getCell('B6');
-      cellB6.value = { formula: `IF(SUM(C${startRow}:C${lastRow})=0, 0, SUM(B${startRow}:B${lastRow})/SUM(C${startRow}:C${lastRow}))` };
-      cellB6.numFmt = '0%';
+      /* ------------------------------------------------
+         LEFT PANEL: EMPLOYEE PERFORMANCE TABLE (B10:H{totalRow})
+         ------------------------------------------------ */
+      const cardHeaderFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E293B' } };
+      ws.mergeCells('B10:H10');
+      const tblTitle = ws.getCell('B10');
+      tblTitle.value = 'ƏMƏKDAŞ PERFORMANS REYTİNQİ  (FAKT vs HƏDƏF)';
+      tblTitle.font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
+      tblTitle.fill = cardHeaderFill;
+      tblTitle.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+      ws.getRow(10).height = 26;
 
-      worksheet.mergeCells('C6:D6');
-      const cellC6 = worksheet.getCell('C6');
-      cellC6.value = { formula: `INDEX(A${startRow}:A${lastRow}, MATCH(MAX(B${startRow}:B${lastRow}), B${startRow}:B${lastRow}, 0))` };
-
-      ['A6', 'B6', 'C6'].forEach(cellRef => {
-        const cell = worksheet.getCell(cellRef);
-        cell.font = { name: 'Inter', size: 14, bold: true, color: { argb: 'FF0F172A' } };
-        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1F5F9' } };
-        cell.alignment = { horizontal: 'center', vertical: 'middle' };
-      });
-      worksheet.getRow(6).height = 28;
-
-      worksheet.mergeCells('A8:D8');
-      const perfHeaderCell = worksheet.getCell('A8');
-      perfHeaderCell.value = '--- ƏMƏKDAŞ PERFORMANS DETALLARI ---';
-      perfHeaderCell.font = { name: 'Inter', size: 11, bold: true, color: { argb: 'FFFFFFFF' } };
-      perfHeaderCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF9F1239' } };
-      perfHeaderCell.alignment = { horizontal: 'left', vertical: 'middle' };
-      worksheet.getRow(8).height = 24;
-
-      const headers = ['Əməkdaş Adı', 'Faktiki Ziyarət', 'Hədəf Sayı', 'İcra Faizi (%)'];
-      headers.forEach((h, idx) => {
-        const colLetter = String.fromCharCode(65 + idx);
-        const cell = worksheet.getCell(`${colLetter}9`);
+      const tblHeaders = ['#', 'Əməkdaş Adı', 'Fakt', 'Hədəf', 'İcra %', 'Proqres', 'Status'];
+      const tblHeaderFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } };
+      tblHeaders.forEach((h, idx) => {
+        const cell = ws.getCell(11, 2 + idx);
         cell.value = h;
-        cell.font = { name: 'Inter', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
-        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E1B2E' } };
-        cell.alignment = { horizontal: 'center', vertical: 'middle' };
+        cell.font = { name: 'Segoe UI', size: 9, bold: true, color: { argb: 'FF334155' } };
+        cell.fill = tblHeaderFill;
+        cell.alignment = { horizontal: idx === 1 ? 'left' : 'center', vertical: 'middle', indent: idx === 1 ? 1 : 0 };
+        cell.border = {
+          bottom: { style: 'medium', color: { argb: 'FFCBD5E1' } },
+          left: idx === 0 ? { style: 'thin', color: { argb: 'FFCBD5E1' } } : undefined,
+          right: idx === tblHeaders.length - 1 ? { style: 'thin', color: { argb: 'FFCBD5E1' } } : undefined
+        };
       });
-      worksheet.getRow(9).height = 22;
+      ws.getRow(11).height = 23;
 
-      let currentRow = startRow;
-      rowsData.forEach((item, i) => {
-        const rowBg = i % 2 === 0 ? 'FFFFFFFF' : 'FFF8FAFC';
+      rowsData.forEach((item, idx) => {
+        const r = startRow + idx;
+        ws.getRow(r).height = 22;
 
-        const cellA = worksheet.getCell(`A${currentRow}`);
-        cellA.value = item.emp;
-        cellA.font = { name: 'Inter', size: 10, bold: true };
-        cellA.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: rowBg } };
+        const pctNum = item.target > 0 ? (item.visits / item.target) : 0;
+        const rowBg = idx % 2 === 0 ? 'FFFFFFFF' : 'FFF8FAFC';
+        const rowFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: rowBg } };
+        const hairBottom = { style: 'thin', color: { argb: 'FFE2E8F0' } };
 
-        const cellB = worksheet.getCell(`B${currentRow}`);
-        cellB.value = Number(item.visits);
-        cellB.alignment = { horizontal: 'center' };
-        cellB.numFmt = '#,##0';
-        cellB.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: rowBg } };
+        const cRank = ws.getCell(r, 2);
+        cRank.value = idx + 1;
+        cRank.alignment = { horizontal: 'center', vertical: 'middle' };
+        if (idx === 0 && item.visits > 0) {
+          cRank.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFEF3C7' } };
+          cRank.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: 'FFB45309' } };
+        } else if (idx === 1 && item.visits > 0) {
+          cRank.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE2E8F0' } };
+          cRank.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: 'FF334155' } };
+        } else if (idx === 2 && item.visits > 0) {
+          cRank.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFEDD5' } };
+          cRank.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: 'FFC2410C' } };
+        } else {
+          cRank.fill = rowFill;
+          cRank.font = { name: 'Segoe UI', size: 9, color: { argb: 'FF64748B' } };
+        }
+        cRank.border = { left: { style: 'thin', color: { argb: 'FFCBD5E1' } }, bottom: hairBottom };
 
-        const cellC = worksheet.getCell(`C${currentRow}`);
-        cellC.value = Number(item.target);
-        cellC.alignment = { horizontal: 'center' };
-        cellC.numFmt = '#,##0';
-        cellC.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: rowBg } };
+        const cName = ws.getCell(r, 3);
+        cName.value = item.emp;
+        cName.fill = rowFill;
+        cName.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: 'FF0F172A' } };
+        cName.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+        cName.border = { bottom: hairBottom };
 
-        const cellD = worksheet.getCell(`D${currentRow}`);
-        cellD.value = { formula: `IF(C${currentRow}=0, 0, B${currentRow}/C${currentRow})` };
-        cellD.numFmt = '0%';
-        cellD.alignment = { horizontal: 'center' };
-        cellD.font = { name: 'Inter', size: 10, bold: true };
-        cellD.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: rowBg } };
+        const cFakt = ws.getCell(r, 4);
+        cFakt.value = item.visits;
+        cFakt.numFmt = '#,##0';
+        cFakt.fill = rowFill;
+        cFakt.font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FF0F172A' } };
+        cFakt.alignment = { horizontal: 'center', vertical: 'middle' };
+        cFakt.border = { bottom: hairBottom };
 
-        currentRow++;
+        const cTarget = ws.getCell(r, 5);
+        cTarget.value = item.target;
+        cTarget.numFmt = '#,##0';
+        cTarget.fill = rowFill;
+        cTarget.font = { name: 'Segoe UI', size: 9.5, color: { argb: 'FF475569' } };
+        cTarget.alignment = { horizontal: 'center', vertical: 'middle' };
+        cTarget.border = { bottom: hairBottom };
+
+        const isDone = pctNum >= 1;
+        const isGood = pctNum >= 0.9;
+        const isMid = pctNum >= 0.5 && pctNum < 0.9;
+        const pctFontColor = isGood ? 'FF047857' : (isMid ? 'FFB45309' : 'FFBE123C');
+        const barFontColor = isGood ? 'FF10B981' : (isMid ? 'FFF59E0B' : 'FFE11D48');
+
+        const cPct = ws.getCell(r, 6);
+        cPct.value = { formula: `IF(E${r}=0,0,D${r}/E${r})` };
+        cPct.numFmt = '0%';
+        cPct.fill = rowFill;
+        cPct.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: pctFontColor } };
+        cPct.alignment = { horizontal: 'center', vertical: 'middle' };
+        cPct.border = { bottom: hairBottom };
+
+        const cBar = ws.getCell(r, 7);
+        cBar.value = { formula: `REPT("█",MIN(10,ROUND(F${r}*10,0)))&REPT("░",MAX(0,10-ROUND(F${r}*10,0)))` };
+        cBar.fill = rowFill;
+        cBar.font = { name: 'Consolas', size: 8.5, color: { argb: barFontColor } };
+        cBar.alignment = { horizontal: 'center', vertical: 'middle' };
+        cBar.border = { bottom: hairBottom };
+
+        const cStatus = ws.getCell(r, 8);
+        cStatus.value = { formula: `IF(E${r}=0,"Plan yoxdur",IF(F${r}>=1,"Tamamlandı",IF(F${r}>=0.5,"İcrada","Aşağı icra")))` };
+        let stFill = 'FFFFE4E6', stColor = 'FF9F1239';
+        if (item.target === 0) {
+          stFill = 'FFF1F5F9'; stColor = 'FF64748B';
+        } else if (isDone) {
+          stFill = 'FFDCFCE7'; stColor = 'FF166534';
+        } else if (pctNum >= 0.5) {
+          stFill = 'FFFEF3C7'; stColor = 'FF92400E';
+        }
+        cStatus.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: stFill } };
+        cStatus.font = { name: 'Segoe UI', size: 8.5, bold: true, color: { argb: stColor } };
+        cStatus.alignment = { horizontal: 'center', vertical: 'middle' };
+        cStatus.border = { right: { style: 'thin', color: { argb: 'FFCBD5E1' } }, bottom: hairBottom };
       });
 
-      const totalRow = currentRow;
-      const totBg = 'FFE2E8F0';
+      // TOTAL FOOTER ROW
+      ws.getRow(totalRow).height = 26;
+      for (let c = 2; c <= 8; c++) {
+        ws.getCell(totalRow, c).fill = navyFill;
+        ws.getCell(totalRow, c).border = {
+          top: { style: 'medium', color: { argb: 'FFE11D48' } },
+          bottom: { style: 'thin', color: { argb: 'FF0F172A' } }
+        };
+      }
+      ws.getCell(totalRow, 2).value = 'Σ';
+      ws.getCell(totalRow, 2).font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FFFCD34D' } };
+      ws.getCell(totalRow, 2).alignment = { horizontal: 'center', vertical: 'middle' };
 
-      const totA = worksheet.getCell(`A${totalRow}`);
-      totA.value = 'CƏMİ / YEKUN';
-      totA.font = { name: 'Inter', size: 10, bold: true };
-      totA.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: totBg } };
+      ws.getCell(totalRow, 3).value = 'CƏMİ / YEKUN';
+      ws.getCell(totalRow, 3).font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
+      ws.getCell(totalRow, 3).alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
 
-      const totB = worksheet.getCell(`B${totalRow}`);
-      totB.value = { formula: `SUM(B${startRow}:B${lastRow})` };
-      totB.numFmt = '#,##0';
-      totB.alignment = { horizontal: 'center' };
-      totB.font = { name: 'Inter', size: 10, bold: true };
-      totB.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: totBg } };
+      const tFakt = ws.getCell(totalRow, 4);
+      tFakt.value = { formula: `SUM(D${startRow}:D${lastRow})` };
+      tFakt.numFmt = '#,##0';
+      tFakt.font = { name: 'Segoe UI', size: 10.5, bold: true, color: { argb: 'FFFFFFFF' } };
+      tFakt.alignment = { horizontal: 'center', vertical: 'middle' };
 
-      const totC = worksheet.getCell(`C${totalRow}`);
-      totC.value = { formula: `SUM(C${startRow}:C${lastRow})` };
-      totC.numFmt = '#,##0';
-      totC.alignment = { horizontal: 'center' };
-      totC.font = { name: 'Inter', size: 10, bold: true };
-      totC.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: totBg } };
+      const tTarget = ws.getCell(totalRow, 5);
+      tTarget.value = { formula: `SUM(E${startRow}:E${lastRow})` };
+      tTarget.numFmt = '#,##0';
+      tTarget.font = { name: 'Segoe UI', size: 10.5, bold: true, color: { argb: 'FFCBD5E1' } };
+      tTarget.alignment = { horizontal: 'center', vertical: 'middle' };
 
-      const totD = worksheet.getCell(`D${totalRow}`);
-      totD.value = { formula: `IF(C${totalRow}=0, 0, B${totalRow}/C${totalRow})` };
-      totD.numFmt = '0%';
-      totD.alignment = { horizontal: 'center' };
-      totD.font = { name: 'Inter', size: 10, bold: true };
-      totD.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: totBg } };
+      const tPct = ws.getCell(totalRow, 6);
+      tPct.value = { formula: `IF(E${totalRow}=0,0,D${totalRow}/E${totalRow})` };
+      tPct.numFmt = '0%';
+      tPct.font = { name: 'Segoe UI', size: 10.5, bold: true, color: { argb: 'FFFCD34D' } };
+      tPct.alignment = { horizontal: 'center', vertical: 'middle' };
 
-      const buffer = await workbook.xlsx.writeBuffer();
-      saveAs(new Blob([buffer]), `PSD_Dashboard_${month.replace(/\s+/g, '_')}.xlsx`);
-      showToast('İşlək formulalı Excel faylı uğurla yükləndi!', 'success');
+      const tBar = ws.getCell(totalRow, 7);
+      tBar.value = { formula: `REPT("█",MIN(10,ROUND(F${totalRow}*10,0)))&REPT("░",MAX(0,10-ROUND(F${totalRow}*10,0)))` };
+      tBar.font = { name: 'Consolas', size: 8.5, color: { argb: 'FFFCD34D' } };
+      tBar.alignment = { horizontal: 'center', vertical: 'middle' };
+
+      const tStatus = ws.getCell(totalRow, 8);
+      tStatus.value = { formula: `IF(F${totalRow}>=1,"Hədəf Aşıldı",IF(F${totalRow}>=0.9,"Uğurlu İcra",IF(F${totalRow}>=0.5,"İcrada","Aşağı icra")))` };
+      tStatus.font = { name: 'Segoe UI', size: 9, bold: true, color: { argb: 'FF34D399' } };
+      tStatus.alignment = { horizontal: 'center', vertical: 'middle' };
+
+      /* ------------------------------------------------
+         LEFT BOTTOM MINI-CARD: LIVE STATUS BREAKDOWN
+         ------------------------------------------------ */
+      ws.getRow(totalRow + 1).height = 12;
+      ws.mergeCells(`B${breakdownHeaderRow}:H${breakdownHeaderRow}`);
+      const bdTitle = ws.getCell(`B${breakdownHeaderRow}`);
+      bdTitle.value = 'PERFORMANS KATEQORİYALARI  (AVTOMATİK HESABLAMA)';
+      bdTitle.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: 'FFFFFFFF' } };
+      bdTitle.fill = cardHeaderFill;
+      bdTitle.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+      ws.getRow(breakdownHeaderRow).height = 24;
+
+      const breakdownRows = [
+        {
+          label: 'Tamamlandı (≥ 100%)',
+          countFormula: `COUNTIF(F${startRow}:F${lastRow},">=1")`,
+          shareFormula: `IF(COUNTA(C${startRow}:C${lastRow})=0,0,COUNTIF(F${startRow}:F${lastRow},">=1")/COUNTA(C${startRow}:C${lastRow}))`,
+          bg: 'FFDCFCE7', fg: 'FF166534'
+        },
+        {
+          label: 'İcrada (50% – 99%)',
+          countFormula: `COUNTIFS(F${startRow}:F${lastRow},">=0.5",F${startRow}:F${lastRow},"<1")`,
+          shareFormula: `IF(COUNTA(C${startRow}:C${lastRow})=0,0,COUNTIFS(F${startRow}:F${lastRow},">=0.5",F${startRow}:F${lastRow},"<1")/COUNTA(C${startRow}:C${lastRow}))`,
+          bg: 'FFFEF3C7', fg: 'FF92400E'
+        },
+        {
+          label: 'Aşağı icra (< 50%)',
+          countFormula: `COUNTIF(F${startRow}:F${lastRow},"<0.5")`,
+          shareFormula: `IF(COUNTA(C${startRow}:C${lastRow})=0,0,COUNTIF(F${startRow}:F${lastRow},"<0.5")/COUNTA(C${startRow}:C${lastRow}))`,
+          bg: 'FFFFE4E6', fg: 'FF9F1239'
+        }
+      ];
+
+      breakdownRows.forEach((br, idx) => {
+        const rr = breakdownHeaderRow + 1 + idx;
+        ws.getRow(rr).height = 22;
+        for (let c = 2; c <= 8; c++) ws.getCell(rr, c).fill = whiteFill;
+
+        ws.mergeCells(`B${rr}:E${rr}`);
+        const lCell = ws.getCell(`B${rr}`);
+        lCell.value = br.label;
+        lCell.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: br.fg } };
+        lCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: br.bg } };
+        lCell.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+
+        const cntCell = ws.getCell(`F${rr}`);
+        cntCell.value = { formula: br.countFormula };
+        cntCell.numFmt = '#,##0" nəfər"';
+        cntCell.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: 'FF0F172A' } };
+        cntCell.alignment = { horizontal: 'center', vertical: 'middle' };
+
+        ws.mergeCells(`G${rr}:H${rr}`);
+        const shCell = ws.getCell(`G${rr}`);
+        shCell.value = { formula: br.shareFormula };
+        shCell.numFmt = '0%';
+        shCell.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: br.fg } };
+        shCell.alignment = { horizontal: 'center', vertical: 'middle' };
+      });
+      applyCardBoxBorders(ws, 2, breakdownHeaderRow, 8, breakdownEndRow);
+
+      /* ------------------------------------------------
+         RIGHT PANEL: 3 CARD CONTAINERS FOR NATIVE ACTIVE CHARTS
+         ------------------------------------------------ */
+      for (let r = 12; r <= 37; r++) {
+        if (!ws.getRow(r).height) ws.getRow(r).height = 22;
+      }
+      ws.getRow(24).height = 12;
+
+      // Chart 1 Container: J10:P23
+      ws.mergeCells('J10:P10');
+      const ch1Title = ws.getCell('J10');
+      ch1Title.value = 'ƏMƏKDAŞ HƏDƏF / FAKT MÜQAYİSƏSİ';
+      ch1Title.font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
+      ch1Title.fill = cardHeaderFill;
+      ch1Title.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+      for (let r = 11; r <= 23; r++) {
+        for (let c = 10; c <= 16; c++) ws.getCell(r, c).fill = whiteFill;
+      }
+      applyCardBoxBorders(ws, 10, 10, 16, 23);
+
+      // Chart 2 Container: J25:L37
+      ws.getRow(25).height = 25;
+      ws.mergeCells('J25:L25');
+      const ch2Title = ws.getCell('J25');
+      ch2Title.value = 'ZİYARƏT PAYI (%)';
+      ch2Title.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: 'FFFFFFFF' } };
+      ch2Title.fill = cardHeaderFill;
+      ch2Title.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+      for (let r = 26; r <= 37; r++) {
+        for (let c = 10; c <= 12; c++) ws.getCell(r, c).fill = whiteFill;
+      }
+      applyCardBoxBorders(ws, 10, 25, 12, 37);
+
+      // Chart 3 Container: N25:P37
+      ws.mergeCells('N25:P25');
+      const ch3Title = ws.getCell('N25');
+      ch3Title.value = 'AYLARARASI TREND (SON 6 AY)';
+      ch3Title.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: 'FFFFFFFF' } };
+      ch3Title.fill = cardHeaderFill;
+      ch3Title.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+      for (let r = 26; r <= 37; r++) {
+        for (let c = 14; c <= 16; c++) ws.getCell(r, c).fill = whiteFill;
+      }
+      applyCardBoxBorders(ws, 14, 25, 16, 37);
+
+      /* ------------------------------------------------
+         SHEET 2: ƏTRAFLI_DATA (RAW TABLE + TREND DATA SOURCE)
+         ------------------------------------------------ */
+      const wsData = workbook.addWorksheet('Ətraflı_Data', {
+        views: [{ state: 'frozen', ySplit: 4, showGridLines: true }],
+        pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0 }
+      });
+
+      wsData.columns = [
+        { width: 7 },   // A: #
+        { width: 28 },  // B: Əməkdaş Adı
+        { width: 16 },  // C: Faktiki Ziyarət
+        { width: 16 },  // D: Hədəf Sayı
+        { width: 16 },  // E: İcra Faizi
+        { width: 16 },  // F: Hədəfdən Fərq
+        { width: 18 },  // G: Status
+        { width: 4 },   // H: Spacer
+        { width: 22 },  // I: Trend Ay / Dövr
+        { width: 18 }   // J: Trend Toplam Ziyarət
+      ];
+
+      wsData.mergeCells('A1:J1');
+      const dTitle = wsData.getCell('A1');
+      dTitle.value = `PSD MAĞAZA ZİYARƏT PORTALI — ƏTRAFLI PERFORMANS VƏ TREND DATASI (${month})`;
+      dTitle.font = { name: 'Segoe UI', size: 13, bold: true, color: { argb: 'FFFFFFFF' } };
+      dTitle.fill = navyFill;
+      dTitle.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+      wsData.getRow(1).height = 30;
+
+      wsData.mergeCells('A2:J2');
+      const dSub = wsData.getCell('A2');
+      dSub.value = `Filtrləmə və Dashboard qrafik mənbəyi • Tarix: ${dateStr}`;
+      dSub.font = { name: 'Segoe UI', size: 9.5, color: { argb: 'FF475569' } };
+      dSub.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1F5F9' } };
+      dSub.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+      wsData.getRow(2).height = 20;
+      wsData.getRow(3).height = 8;
+
+      const dataHeaders = ['#', 'Əməkdaş Adı', 'Faktiki Ziyarət', 'Hədəf Sayı', 'İcra Faizi (%)', 'Hədəfdən Fərq', 'Status'];
+      dataHeaders.forEach((h, i) => {
+        const cell = wsData.getCell(4, i + 1);
+        cell.value = h;
+        cell.font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE11D48' } };
+        cell.alignment = { horizontal: i === 1 ? 'left' : 'center', vertical: 'middle', indent: i === 1 ? 1 : 0 };
+      });
+      wsData.getRow(4).height = 24;
+
+      rowsData.forEach((item, idx) => {
+        const r = 5 + idx;
+        const bg = idx % 2 === 0 ? 'FFFFFFFF' : 'FFF8FAFC';
+        const fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: bg } };
+        wsData.getRow(r).height = 21;
+
+        const c1 = wsData.getCell(r, 1); c1.value = idx + 1; c1.alignment = { horizontal: 'center', vertical: 'middle' };
+        const c2 = wsData.getCell(r, 2); c2.value = item.emp; c2.font = { name: 'Segoe UI', size: 10, bold: true }; c2.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+        const c3 = wsData.getCell(r, 3); c3.value = item.visits; c3.numFmt = '#,##0'; c3.alignment = { horizontal: 'center', vertical: 'middle' };
+        const c4 = wsData.getCell(r, 4); c4.value = item.target; c4.numFmt = '#,##0'; c4.alignment = { horizontal: 'center', vertical: 'middle' };
+        const c5 = wsData.getCell(r, 5); c5.value = { formula: `IF(D${r}=0,0,C${r}/D${r})` }; c5.numFmt = '0%'; c5.font = { name: 'Segoe UI', size: 10, bold: true }; c5.alignment = { horizontal: 'center', vertical: 'middle' };
+        const c6 = wsData.getCell(r, 6); c6.value = { formula: `C${r}-D${r}` }; c6.numFmt = '+#,##0;-#,##0;0'; c6.alignment = { horizontal: 'center', vertical: 'middle' };
+        const c7 = wsData.getCell(r, 7); c7.value = { formula: `IF(D${r}=0,"Plan yoxdur",IF(E${r}>=1,"Tamamlandı",IF(E${r}>=0.5,"İcrada","Aşağı icra")))` }; c7.alignment = { horizontal: 'center', vertical: 'middle' };
+
+        for (let c = 1; c <= 7; c++) {
+          wsData.getCell(r, c).fill = fill;
+          wsData.getCell(r, c).border = { bottom: { style: 'thin', color: { argb: 'FFE2E8F0' } } };
+        }
+      });
+
+      const dLast = 5 + rowsData.length - 1;
+      wsData.autoFilter = { from: 'A4', to: `G${dLast}` };
+
+      const dTot = dLast + 1;
+      wsData.getRow(dTot).height = 24;
+      for (let c = 1; c <= 7; c++) {
+        wsData.getCell(dTot, c).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE2E8F0' } };
+        wsData.getCell(dTot, c).font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FF0F172A' } };
+      }
+      wsData.getCell(dTot, 2).value = 'CƏMİ / YEKUN';
+      wsData.getCell(dTot, 3).value = { formula: `SUM(C5:C${dLast})` }; wsData.getCell(dTot, 3).numFmt = '#,##0'; wsData.getCell(dTot, 3).alignment = { horizontal: 'center', vertical: 'middle' };
+      wsData.getCell(dTot, 4).value = { formula: `SUM(D5:D${dLast})` }; wsData.getCell(dTot, 4).numFmt = '#,##0'; wsData.getCell(dTot, 4).alignment = { horizontal: 'center', vertical: 'middle' };
+      wsData.getCell(dTot, 5).value = { formula: `IF(D${dTot}=0,0,C${dTot}/D${dTot})` }; wsData.getCell(dTot, 5).numFmt = '0%'; wsData.getCell(dTot, 5).alignment = { horizontal: 'center', vertical: 'middle' };
+      wsData.getCell(dTot, 6).value = { formula: `C${dTot}-D${dTot}` }; wsData.getCell(dTot, 6).numFmt = '+#,##0;-#,##0;0'; wsData.getCell(dTot, 6).alignment = { horizontal: 'center', vertical: 'middle' };
+
+      // Trend Source Table on Sheet 2 (I4:J{trendLastRow}) — Live linked to Dashboard!
+      const trendStartRow = 5;
+      const trendLastRow = trendStartRow + trendEntries.length - 1;
+      const tHead1 = wsData.getCell('I4');
+      tHead1.value = 'Ay / Dövr';
+      tHead1.font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
+      tHead1.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF059669' } };
+      tHead1.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+
+      const tHead2 = wsData.getCell('J4');
+      tHead2.value = 'Toplam Ziyarət';
+      tHead2.font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
+      tHead2.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF059669' } };
+      tHead2.alignment = { horizontal: 'center', vertical: 'middle' };
+
+      trendEntries.forEach((entry, idx) => {
+        const r = trendStartRow + idx;
+        const fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: idx % 2 === 0 ? 'FFFFFFFF' : 'FFF8FAFC' } };
+        const ci = wsData.getCell(r, 9);
+        ci.value = entry.label;
+        ci.font = { name: 'Segoe UI', size: 10, bold: entry.isCurrent };
+        ci.fill = fill;
+        ci.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+        ci.border = { bottom: { style: 'thin', color: { argb: 'FFE2E8F0' } } };
+
+        const cj = wsData.getCell(r, 10);
+        cj.value = entry.isCurrent ? { formula: `Dashboard!D${totalRow}` } : Number(entry.count);
+        cj.numFmt = '#,##0';
+        cj.font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FF047857' } };
+        cj.fill = fill;
+        cj.alignment = { horizontal: 'center', vertical: 'middle' };
+        cj.border = { bottom: { style: 'thin', color: { argb: 'FFE2E8F0' } } };
+      });
+
+      // Generate base XLSX buffer with ExcelJS, then inject 3 native OOXML Active Charts via JSZip
+      const rawBuffer = await workbook.xlsx.writeBuffer();
+      const chart1Xml = buildNativeBarChartXml(rowsData, startRow, lastRow);
+      const chart2Xml = buildNativeDoughnutChartXml(rowsData, startRow, lastRow);
+      const chart3Xml = buildNativeTrendLineChartXml(trendEntries, trendStartRow, trendLastRow);
+
+      const finalBlob = await injectNativeChartsIntoXlsx(rawBuffer, chart1Xml, chart2Xml, chart3Xml);
+      saveAs(finalBlob, `PSD_Dashboard_${month.replace(/\s+/g, '_')}.xlsx`);
+      showToast('Aktiv qrafikli Excel Dashboard faylı uğurla yükləndi!', 'success');
     });
   }
 
@@ -3591,77 +4460,165 @@
         return;
       }
 
-      const workbook = new ExcelJS.Workbook();
-      const worksheet = workbook.addWorksheet(`${month}_Arxiv`);
+      showToast('Arxiv Dashboard Excel hazırlanır...', 'info');
 
-      worksheet.columns = [
-        { width: 8 },
+      const workbook = new ExcelJS.Workbook();
+      const ws = workbook.addWorksheet(`${month.slice(0, 22)}_Arxiv`, {
+        views: [{ showGridLines: false }],
+        pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0 }
+      });
+
+      ws.columns = [
+        { width: 2.5 },
+        { width: 7 },
         { width: 22 },
         { width: 28 },
-        { width: 28 },
-        { width: 15 }
+        { width: 32 },
+        { width: 15 },
+        { width: 2.5 }
       ];
 
-      worksheet.mergeCells('A1:E1');
-      const titleCell = worksheet.getCell('A1');
-      titleCell.value = 'BAKU ELECTRONICS — ARXİVLƏŞDİRİLMİŞ ZİYARƏT HESABATI';
-      titleCell.font = { name: 'Inter', size: 14, bold: true, color: { argb: 'FFFFFFFF' } };
-      titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E1B2E' } };
-      titleCell.alignment = { horizontal: 'center', vertical: 'middle' };
-      worksheet.getRow(1).height = 32;
+      const empSummary = {};
+      currentArchiveRawData.forEach(r => {
+        const emp = r.emp || 'Naməlum Əməkdaş';
+        if (!empSummary[emp]) empSummary[emp] = { visits: 0, photos: 0, stores: new Set() };
+        empSummary[emp].visits += 1;
+        empSummary[emp].photos += Number(r.photosCount || 0);
+        if (r.store) empSummary[emp].stores.add(r.store);
+      });
+      const summaryRows = Object.entries(empSummary)
+        .map(([emp, st]) => ({ emp, visits: st.visits, photos: st.photos, uniqueStores: st.stores.size }))
+        .sort((a, b) => b.visits - a.visits);
 
-      worksheet.mergeCells('A2:E2');
-      const subTitleCell = worksheet.getCell('A2');
-      subTitleCell.value = `Seçilmiş Ay: ${month} | Toplam Ziyarət Qeydi: ${currentArchiveRawData.length}`;
-      subTitleCell.font = { name: 'Inter', size: 11, bold: true, color: { argb: 'FF34D399' } };
-      subTitleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F070F' } };
-      subTitleCell.alignment = { horizontal: 'center', vertical: 'middle' };
-      worksheet.getRow(2).height = 24;
+      const startRow = 11;
+      const lastRow = startRow + currentArchiveRawData.length - 1;
+      const canvasFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFEEF2F6' } };
+      const navyFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
+      const whiteFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFFFFF' } };
+
+      for (let r = 1; r <= lastRow + 3; r++) {
+        for (let c = 1; c <= 7; c++) ws.getCell(r, c).fill = canvasFill;
+      }
+
+      ws.getRow(1).height = 10;
+      for (let r = 2; r <= 3; r++) {
+        for (let c = 2; c <= 6; c++) ws.getCell(r, c).fill = navyFill;
+      }
+      ws.mergeCells('B2:F2');
+      ws.getCell('B2').value = `BAKU ELECTRONICS — ARXİV ZİYARƏT HESABATI (${month})`;
+      ws.getCell('B2').font = { name: 'Segoe UI', size: 14, bold: true, color: { argb: 'FFFFFFFF' } };
+      ws.getCell('B2').alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+      ws.getRow(2).height = 28;
+
+      ws.mergeCells('B3:F3');
+      ws.getCell('B3').value = `PERFORMANCE MANAGEMENT  •  Çap tarixi: ${new Date().toLocaleDateString('az-AZ')}`;
+      ws.getCell('B3').font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: 'FFFBBF24' } };
+      ws.getCell('B3').alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+      ws.getRow(3).height = 20;
+      for (let c = 2; c <= 6; c++) ws.getCell(2, c).border = { top: { style: 'thick', color: { argb: 'FFE11D48' } } };
+
+      ws.getRow(4).height = 10;
+      ws.getRow(5).height = 19;
+      ws.getRow(6).height = 28;
+      ws.getRow(7).height = 10;
+
+      const arcKpis = [
+        { sCol: 2, eCol: 3, sLet: 'B', eLet: 'C', accent: 'FFE11D48', label: 'TOPLAM ZİYARƏT QEYDİ', formula: `COUNTA(D${startRow}:D${lastRow})`, fmt: '#,##0' },
+        { sCol: 4, eCol: 4, sLet: 'D', eLet: 'D', accent: 'FF4F46E5', label: 'AKTİV ƏMƏKDAŞ', formula: `COUNTA('Əməkdaş_Xülasə'!B5:B${4 + summaryRows.length})`, fmt: '#,##0' },
+        { sCol: 5, eCol: 6, sLet: 'E', eLet: 'F', accent: 'FF10B981', label: 'TOPLAM YÜKLƏNƏN ŞƏKİL', formula: `SUM(F${startRow}:F${lastRow})`, fmt: '#,##0' }
+      ];
+      arcKpis.forEach(k => {
+        for (let r = 5; r <= 6; r++) {
+          for (let c = k.sCol; c <= k.eCol; c++) ws.getCell(r, c).fill = whiteFill;
+        }
+        if (k.sCol !== k.eCol) {
+          ws.mergeCells(`${k.sLet}5:${k.eLet}5`);
+          ws.mergeCells(`${k.sLet}6:${k.eLet}6`);
+        }
+        const lc = ws.getCell(`${k.sLet}5`);
+        lc.value = k.label;
+        lc.font = { name: 'Segoe UI', size: 8.5, bold: true, color: { argb: 'FF64748B' } };
+        lc.alignment = { horizontal: 'center', vertical: 'bottom' };
+
+        const vc = ws.getCell(`${k.sLet}6`);
+        vc.value = { formula: k.formula };
+        vc.numFmt = k.fmt;
+        vc.font = { name: 'Segoe UI', size: 17, bold: true, color: { argb: 'FF0F172A' } };
+        vc.alignment = { horizontal: 'center', vertical: 'middle' };
+        applyCardBoxBorders(ws, k.sCol, 5, k.eCol, 6, k.accent);
+      });
+
+      ws.mergeCells('B9:F9');
+      const jTitle = ws.getCell('B9');
+      jTitle.value = 'ARXİV ZİYARƏT JURNALI';
+      jTitle.font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
+      jTitle.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E293B' } };
+      jTitle.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+      ws.getRow(9).height = 24;
 
       const headers = ['#', 'Tarix / Saat', 'Əməkdaş Adı', 'Ziyarət Olunan Mağaza', 'Şəkil Sayı'];
       headers.forEach((h, idx) => {
-        const colLetter = String.fromCharCode(65 + idx);
-        const cell = worksheet.getCell(`${colLetter}4`);
+        const cell = ws.getCell(10, 2 + idx);
         cell.value = h;
-        cell.font = { name: 'Inter', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
-        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE11D48' } };
-        cell.alignment = { horizontal: 'center', vertical: 'middle' };
+        cell.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: 'FF334155' } };
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } };
+        cell.alignment = { horizontal: idx === 2 || idx === 3 ? 'left' : 'center', vertical: 'middle', indent: idx === 2 || idx === 3 ? 1 : 0 };
+        cell.border = { bottom: { style: 'medium', color: { argb: 'FFCBD5E1' } } };
       });
-      worksheet.getRow(4).height = 22;
+      ws.getRow(10).height = 22;
 
       currentArchiveRawData.forEach((r, idx) => {
-        const rowNum = idx + 5;
-        const rowBg = idx % 2 === 0 ? 'FFFFFFFF' : 'FFF8FAFC';
+        const rowNum = startRow + idx;
+        ws.getRow(rowNum).height = 21;
+        const rowFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: idx % 2 === 0 ? 'FFFFFFFF' : 'FFF8FAFC' } };
+        const btm = { style: 'thin', color: { argb: 'FFE2E8F0' } };
 
-        const c1 = worksheet.getCell(`A${rowNum}`);
-        c1.value = idx + 1;
-        c1.alignment = { horizontal: 'center' };
-        c1.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: rowBg } };
+        const c1 = ws.getCell(rowNum, 2); c1.value = idx + 1; c1.alignment = { horizontal: 'center', vertical: 'middle' }; c1.font = { name: 'Segoe UI', size: 9, color: { argb: 'FF64748B' } };
+        const c2 = ws.getCell(rowNum, 3); c2.value = r.date || '-'; c2.alignment = { horizontal: 'center', vertical: 'middle' }; c2.font = { name: 'Segoe UI', size: 9.5, color: { argb: 'FF475569' } };
+        const c3 = ws.getCell(rowNum, 4); c3.value = r.emp || '-'; c3.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 }; c3.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: 'FF0F172A' } };
+        const c4 = ws.getCell(rowNum, 5); c4.value = r.store || '-'; c4.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 }; c4.font = { name: 'Segoe UI', size: 9.5, color: { argb: 'FF0F172A' } };
+        const c5 = ws.getCell(rowNum, 6); c5.value = Number(r.photosCount || 0); c5.numFmt = '#,##0'; c5.alignment = { horizontal: 'center', vertical: 'middle' }; c5.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: 'FF047857' } };
 
-        const c2 = worksheet.getCell(`B${rowNum}`);
-        c2.value = r.date || '-';
-        c2.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: rowBg } };
+        for (let c = 2; c <= 6; c++) {
+          ws.getCell(rowNum, c).fill = rowFill;
+          ws.getCell(rowNum, c).border = { bottom: btm };
+        }
+      });
+      ws.autoFilter = { from: 'B10', to: `F${lastRow}` };
 
-        const c3 = worksheet.getCell(`C${rowNum}`);
-        c3.value = r.emp || '-';
-        c3.font = { name: 'Inter', size: 10, bold: true };
-        c3.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: rowBg } };
+      const wsSum = workbook.addWorksheet('Əməkdaş_Xülasə', {
+        views: [{ state: 'frozen', ySplit: 4, showGridLines: true }]
+      });
+      wsSum.columns = [{ width: 7 }, { width: 28 }, { width: 16 }, { width: 18 }, { width: 16 }];
+      wsSum.mergeCells('A1:E1');
+      wsSum.getCell('A1').value = `ƏMƏKDAŞ BAZLI ARXİV XÜLASƏSİ — ${month}`;
+      wsSum.getCell('A1').font = { name: 'Segoe UI', size: 13, bold: true, color: { argb: 'FFFFFFFF' } };
+      wsSum.getCell('A1').fill = navyFill;
+      wsSum.getCell('A1').alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
+      wsSum.getRow(1).height = 28;
+      wsSum.getRow(4).height = 24;
 
-        const c4 = worksheet.getCell(`D${rowNum}`);
-        c4.value = r.store || '-';
-        c4.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: rowBg } };
+      ['#', 'Əməkdaş Adı', 'Ziyarət Sayı', 'Fərqli Mağaza', 'Toplam Şəkil'].forEach((h, i) => {
+        const cell = wsSum.getCell(4, i + 1);
+        cell.value = h;
+        cell.font = { name: 'Segoe UI', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE11D48' } };
+        cell.alignment = { horizontal: i === 1 ? 'left' : 'center', vertical: 'middle', indent: i === 1 ? 1 : 0 };
+      });
 
-        const c5 = worksheet.getCell(`E${rowNum}`);
-        c5.value = Number(r.photosCount || 0);
-        c5.numFmt = '#,##0';
-        c5.alignment = { horizontal: 'center' };
-        c5.font = { name: 'Inter', size: 10, bold: true, color: { argb: 'FF10B981' } };
-        c5.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: rowBg } };
+      summaryRows.forEach((sr, idx) => {
+        const r = 5 + idx;
+        wsSum.getRow(r).height = 21;
+        wsSum.getCell(r, 1).value = idx + 1; wsSum.getCell(r, 1).alignment = { horizontal: 'center', vertical: 'middle' };
+        wsSum.getCell(r, 2).value = sr.emp; wsSum.getCell(r, 2).font = { name: 'Segoe UI', size: 10, bold: true };
+        wsSum.getCell(r, 3).value = sr.visits; wsSum.getCell(r, 3).numFmt = '#,##0'; wsSum.getCell(r, 3).alignment = { horizontal: 'center', vertical: 'middle' };
+        wsSum.getCell(r, 4).value = sr.uniqueStores; wsSum.getCell(r, 4).numFmt = '#,##0'; wsSum.getCell(r, 4).alignment = { horizontal: 'center', vertical: 'middle' };
+        wsSum.getCell(r, 5).value = sr.photos; wsSum.getCell(r, 5).numFmt = '#,##0'; wsSum.getCell(r, 5).alignment = { horizontal: 'center', vertical: 'middle' };
       });
 
       const buffer = await workbook.xlsx.writeBuffer();
       saveAs(new Blob([buffer]), `PSD_Arxiv_${month.replace(/\s+/g, '_')}.xlsx`);
-      showToast('Arxiv Excel faylı uğurla yükləndi!', 'success');
+      showToast('Arxiv Dashboard Excel faylı uğurla yükləndi!', 'success');
     });
   }
 
