@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>PSD Ziyarət — Mobil Tətbiq</title>
+
+  <!-- PWA & Mobile App Meta -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PSD Ziyarət">
+  <meta name="application-name" content="PSD Ziyarət">
+  <meta name="theme-color" content="#0F172A" id="metaThemeColor">
+
+  <!-- App Icon -->
+  <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1vkddz2JLZrm5ua7aY807Fzo1PbECexEy&sz=w500">
+  <link rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=1vkddz2JLZrm5ua7aY807Fzo1PbECexEy&sz=w500">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      /* CLEAN NEO-MOBILE DAYLIGHT PALETTE (Fintech / Birbank / Revolut Style) */
+      --bg-app: #F3F5F9;
+      --bg-card: #FFFFFF;
+      --bg-soft: #EEF2F7;
+      --bg-hero: linear-gradient(145deg, #0F172A 0%, #1E1B3A 58%, #3B1228 100%);
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --text-main: #0F172A;
+      --text-sub: #64748B;
+      --text-muted: #94A3B8;
+      --brand: #E11D48;
+      --brand-dark: #9F1239;
+      --brand-soft: rgba(225, 29, 72, 0.10);
+      --indigo: #4F46E5;
+      --indigo-soft: rgba(79, 70, 229, 0.10);
+      --emerald: #059669;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --amber: #D97706;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --nav-bg: rgba(255, 255, 255, 0.94);
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.045);
+      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.08);
+      --shadow-nav: 0 14px 36px rgba(15, 23, 42, 0.14);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+    }
+
+    body.dark-mode {
+      --bg-app: #0A0D14;
+      --bg-card: #131824;
+      --bg-soft: #1B2232;
+      --bg-hero: linear-gradient(145deg, #161B2E 0%, #1F1838 58%, #411127 100%);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --text-main: #F8FAFC;
+      --text-sub: #94A3B8;
+      --text-muted: #64748B;
+      --brand: #F43F5E;
+      --brand-soft: rgba(244, 63, 94, 0.16);
+      --indigo: #818CF8;
+      --indigo-soft: rgba(129, 140, 248, 0.16);
+      --emerald: #34D399;
+      --emerald-soft: rgba(52, 211, 153, 0.15);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --nav-bg: rgba(19, 24, 36, 0.94);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.45);
+      --shadow-nav: 0 16px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background: var(--bg-app);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    body {
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-frame {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .spin { animation: spin 0.9s linear infinite; display: inline-block; }
+
+    /* ========================================
+       1. LOGIN SCREEN (NATIVE SPLASH STYLE)
+       ======================================== */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px 18px;
+      background: var(--bg-hero);
+      color: #fff;
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .brand-avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 24px;
+      padding: 3px;
+      margin: 0 auto 14px auto;
+      background: linear-gradient(135deg, #F43F5E, #FBBF24);
+      box-shadow: 0 14px 32px rgba(225, 29, 72, 0.35);
+    }
+
+    .brand-avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 21px;
+      object-fit: cover;
+      display: block;
+      background: #0F172A;
+    }
+
+    .login-brand h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: #fff;
+    }
+
+    .gold-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      background: linear-gradient(110deg, #D97706 0%, #FBBF24 25%, #FEF9C3 48%, #F59E0B 72%, #FDE047 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldFlow 4s linear infinite;
+      margin-top: 3px;
+    }
+    @keyframes goldFlow { 0% { background-position: 0% center; } 100% { background-position: 220% center; } }
+
+    .login-sheet {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 26px;
+      padding: 24px 20px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .field-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 15px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      transition: 0.2s;
+    }
+    .field-box:focus-within {
+      border-color: #F43F5E;
+      box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.22);
+    }
+    .field-box .material-symbols-rounded { color: #94A3B8; font-size: 20px; }
+    .field-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 14.5px;
+      width: 100%;
+    }
+    .field-box input::placeholder { color: #94A3B8; }
+
+    .btn-main {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.35);
+      transition: transform 0.15s ease, opacity 0.2s;
+    }
+    .btn-main:active { transform: scale(0.98); }
+    .btn-main:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    /* ========================================
+       2. TOP APP BAR
+       ======================================== */
+    .app-shell { display: none; }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .avatar-initials {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #E11D48, #9F1239);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(225, 29, 72, 0.28);
+    }
+
+    .user-meta { min-width: 0; }
+    .user-meta h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .user-meta span {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--emerald);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10B981;
+      display: inline-block;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .month-chip {
+      height: 34px;
+      padding: 0 26px 0 10px;
+      border-radius: 11px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 700;
+      outline: none;
+      max-width: 122px;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 7px center;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .icon-btn:active { transform: scale(0.93); }
+    .icon-btn .material-symbols-rounded { font-size: 19px; }
+
+    /* MAIN CONTENT PADDING */
+    .content-wrap {
+      padding: 14px 14px 10px 14px;
+    }
+
+    .tab-view { display: none; }
+    .tab-view.active {
+      display: block;
+      animation: tabSlide 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes tabSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========================================
+       3. HERO PROGRESS RING CARD (DASHBOARD)
+       ======================================== */
+    .hero-card {
+      background: var(--bg-hero);
+      color: #fff;
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244, 63, 94, 0.32), transparent 70%);
+      top: -55px;
+      right: -45px;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-text { flex: 1; min-width: 0; }
+    .hero-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #FCD34D;
+      margin-bottom: 4px;
+    }
+    .hero-headline {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .hero-pacing {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 5px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #E2E8F0;
+    }
+
+    /* SVG Circular Progress Ring */
+    .ring-box {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      flex-shrink: 0;
+    }
+    .ring-box svg {
+      transform: rotate(-90deg);
+      width: 92px;
+      height: 92px;
+    }
+    .ring-track { fill: none; stroke: rgba(255, 255, 255, 0.14); stroke-width: 8; }
+    .ring-fill {
+      fill: none;
+      stroke: #34D399;
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-dasharray: 238.76;
+      stroke-dashoffset: 238.76;
+      transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s;
+    }
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .ring-pct { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: #fff; }
+    .ring-lbl { font-size: 9px; color: #94A3B8; text-transform: uppercase; font-weight: 600; }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      z-index: 2;
+    }
+    .h-stat {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 13px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+    .h-stat-val { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; color: #fff; }
+    .h-stat-lbl { font-size: 9.5px; color: #CBD5E1; margin-top: 2px; font-weight: 500; }
+
+    /* QUICK ACTION STRIP */
+    .quick-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .quick-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease;
+    }
+    .quick-btn:active { transform: scale(0.96); }
+    .q-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .q-icon.red { background: var(--brand-soft); color: var(--brand); }
+    .q-icon.green { background: var(--emerald-soft); color: var(--emerald); }
+    .q-icon.indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .quick-btn span.q-txt { font-size: 11px; font-weight: 700; color: var(--text-main); text-align: center; }
+
+    /* SURFACE CARDS */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .card-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .card-title .material-symbols-rounded { font-size: 20px; color: var(--brand); }
+    .card-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      background: var(--bg-soft);
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+
+    /* ========================================
+       4. VISITS LIST (NATIVE CARD FEED)
+       ======================================== */
+    .search-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+    }
+    .search-pill .material-symbols-rounded { color: var(--text-muted); font-size: 19px; }
+    .search-pill input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-main);
+      font-size: 13.5px;
+      width: 100%;
+    }
+
+    .visit-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 15px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 9px;
+    }
+    .visit-idx {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--bg-card);
+      color: var(--brand);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .visit-info { flex: 1; min-width: 0; }
+    .visit-store {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .visit-date {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+    .visit-photo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 99px;
+      flex-shrink: 0;
+    }
+
+    /* ========================================
+       5. NEW VISIT TAB (SMART GPS + STORE SHEET + DUAL CAMERA)
+       ======================================== */
+    .gps-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: 15px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+    }
+    .gps-banner-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .gps-banner-left .material-symbols-rounded { color: var(--emerald); font-size: 22px; flex-shrink: 0; }
+    .gps-title { font-size: 12px; font-weight: 700; color: var(--text-main); }
+    .gps-sub { font-size: 10.5px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gps-btn {
+      border: none;
+      background: var(--emerald);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .picker-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 15px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text-main);
+    }
+    .picker-trigger-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .picker-trigger-left .material-symbols-rounded { color: var(--brand); font-size: 22px; }
+    .picker-label-small { font-size: 10px; font-weight: 700; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.6px; }
+    .picker-val { font-size: 14px; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .camera-stage {
+      width: 100%;
+      height: 210px;
+      border-radius: 18px;
+      border: 2px dashed rgba(225, 29, 72, 0.35);
+      background: var(--bg-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .camera-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .photo-size-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #34D399;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 99px;
+      display: none;
+    }
+
+    .dual-photo-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+    .btn-soft {
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .btn-soft .material-symbols-rounded { font-size: 18px; color: var(--brand); }
+
+    /* ========================================
+       6. GALLERY TAB
+       ======================================== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .photo-tile {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .photo-tile:active { transform: scale(0.97); }
+    .photo-tile img {
+      width: 100%;
+      height: 132px;
+      object-fit: cover;
+      display: block;
+      background: #1E293B;
+    }
+    .photo-tile-meta {
+      padding: 8px 10px;
+    }
+    .photo-tile-store {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ========================================
+       7. LEADERBOARD PODIUM + LIST
+       ======================================== */
+    .podium-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr 1fr;
+      gap: 8px;
+      align-items: end;
+      margin-bottom: 16px;
+      padding-top: 8px;
+    }
+    .podium-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .podium-card.p-first {
+      background: linear-gradient(160deg, rgba(245, 158, 11, 0.18), rgba(225, 29, 72, 0.10));
+      border-color: rgba(245, 158, 11, 0.45);
+      padding-top: 16px;
+      padding-bottom: 16px;
+    }
+    .podium-medal { font-size: 22px; margin-bottom: 4px; }
+    .podium-name { font-size: 11px; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .podium-val { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 800; color: var(--brand); margin-top: 3px; }
+    .podium-pct { font-size: 10px; font-weight: 700; color: var(--emerald); }
+
+    .rank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .rank-row.me {
+      background: var(--brand-soft);
+      border-color: rgba(225, 29, 72, 0.45);
+    }
+
+    /* ========================================
+       8. NATIVE BOTTOM NAVIGATION WITH RAISED FAB
+       ======================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 20px);
+      max-width: 456px;
+      height: 66px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      box-shadow: var(--shadow-nav);
+      z-index: 950;
+      padding: 0 6px;
+    }
+
+    .bnav-btn {
+      flex: 1;
+      height: 100%;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 9.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color 0.18s;
+    }
+    .bnav-btn .material-symbols-rounded { font-size: 22px; }
+    .bnav-btn.active { color: var(--brand); }
+
+    .bnav-btn.fab-center {
+      flex: 0 0 58px;
+      height: 58px;
+      margin-top: -24px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #E11D48 0%, #9F1239 100%);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.45);
+      border: 3px solid var(--bg-app);
+    }
+    .bnav-btn.fab-center .material-symbols-rounded { font-size: 26px; }
+
+    /* ========================================
+       9. BOTTOM SHEETS & LIGHTBOX & TOAST
+       ======================================== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 2000;
+    }
+    .sheet {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-radius: 26px 26px 0 0;
+      padding: 14px 18px calc(24px + env(safe-area-inset-bottom, 0px)) 18px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 84vh;
+      overflow-y: auto;
+      animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .sheet-handle {
+      width: 42px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border-strong);
+      margin: 0 auto 14px auto;
+    }
+
+    .store-opt-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 13px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      margin-bottom: 7px;
+      cursor: pointer;
+    }
+    .store-opt-item.selected {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .sheet-input {
+      width: 100%;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .skeleton {
+      background: linear-gradient(90deg, var(--bg-soft) 25%, rgba(148,163,184,0.16) 50%, var(--bg-soft) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 14px;
+    }
+    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+
+    .empty-box {
+      text-align: center;
+      padding: 32px 14px;
+      color: var(--text-sub);
+      font-size: 13px;
+      grid-column: 1 / -1;
+    }
+    .empty-box .material-symbols-rounded { font-size: 38px; color: var(--text-muted); display: block; margin-bottom: 6px; }
+
+    #toastStack {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 390px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      pointer-events: none;
+    }
+    .toast {
+      background: #0F172A;
+      color: #fff;
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+      border-left: 4px solid #6366F1;
+      animation: toastDrop 0.22s ease;
+    }
+    .toast.success { border-left-color: #10B981; }
+    .toast.error { border-left-color: #F43F5E; }
+    @keyframes toastDrop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+<div class="app-frame">
+
+  <!-- 1. GİRİŞ EKRANI -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-brand">
+      <div class="brand-avatar">
+        <img src="https://drive.google.com/thumbnail?id=1vkddz2JLZrm5ua7aY807Fzo1PbECexEy&sz=w500" referrerpolicy="no-referrer" alt="Baku Electronics">
+      </div>
+      <h1>PSD Mağaza Ziyarət</h1>
+      <div class="gold-label">Performance Management</div>
+      <p style="font-size: 11.5px; color: #94A3B8; margin-top: 6px;">Əməkdaş Mobil Kabineti</p>
+    </div>
+
+    <div class="login-sheet">
+      <div class="field-box">
+        <span class="material-symbols-rounded">person</span>
+        <input type="text" id="loginUsername" placeholder="İstifadəçi adı (Ad Soyad)" autocomplete="username">
+      </div>
+      <div class="field-box" style="margin-bottom: 18px;">
+        <span class="material-symbols-rounded">lock</span>
+        <input type="password" id="loginPassword" placeholder="Şifrə" autocomplete="current-password" onkeyup="if(event.key==='Enter') handleLogin()">
+      </div>
+      <button class="btn-main" id="btnLogin" onclick="handleLogin()">
+        <span class="material-symbols-rounded">login</span> Kabinetə Daxil Ol
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. ƏSAS MOBİL TƏTBİQ -->
+  <div class="app-shell" id="appShell">
+
+    <!-- ÜST APP BAR -->
+    <header class="top-bar">
+      <div class="user-pill">
+        <div class="avatar-initials" id="userInitials">BE</div>
+        <div class="user-meta">
+          <h3 id="currentEmpName">Əməkdaş</h3>
+          <span><i class="live-dot"></i> Aktiv sessiya</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <select id="empMonthSelect" class="month-chip" onchange="loadEmployeeCabinetData()">
+          <option value="">Aylar...</option>
+        </select>
+        <button class="icon-btn" onclick="openSheet('installSheet')" title="Telefona quraşdır">
+          <span class="material-symbols-rounded">install_mobile</span>
+        </button>
+        <button class="icon-btn" onclick="toggleDarkMode()" title="Gecə / Gündüz">
+          <span class="material-symbols-rounded" id="themeIcon">dark_mode</span>
+        </button>
+        <button class="icon-btn" onclick="openSheet('profileSheet')" title="Profil və Ayarlar">
+          <span class="material-symbols-rounded">tune</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- TAB MƏZMUNLARI -->
+    <main class="content-wrap">
+
+      <!-- TAB 1: ANA PANEL -->
+      <section id="dashboardTab" class="tab-view active">
+        <div class="hero-card">
+          <div class="hero-top">
+            <div class="hero-text">
+              <div class="hero-eyebrow">Performance Management</div>
+              <div class="hero-headline" id="heroGreeting">Salam!</div>
+              <div class="hero-pacing">
+                <span class="material-symbols-rounded" style="font-size:14px; color:#FCD34D;">trending_up</span>
+                <span id="heroPacingText">Proqnoz hesablanır...</span>
+              </div>
+            </div>
+            <div class="ring-box">
+              <svg viewBox="0 0 88 88">
+                <circle class="ring-track" cx="44" cy="44" r="38"></circle>
+                <circle class="ring-fill" id="heroRingFill" cx="44" cy="44" r="38"></circle>
+              </svg>
+              <div class="ring-center">
+                <span class="ring-pct" id="empKpiPercent">0%</span>
+                <span class="ring-lbl">İcra</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="h-stat">
+              <div class="h-stat-val" id="empKpiTarget">0</div>
+              <div class="h-stat-lbl">Hədəf</div>
+            </div>
+            <div class="h-stat">
+              <div class="h-stat-val" id="empKpiVisits" style="color:#34D399;">0</div>
+              <div class="h-stat-lbl">Faktiki</div>
+            </div>
+            <div class="h-stat">
+              <div class="h-stat-val" id="empKpiRemain" style="color:#FCD34D;">0</div>
+              <div class="h-stat-lbl">Qalan</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SÜRƏTLİ KEÇİDLƏR -->
+        <div class="quick-strip">
+          <button class="quick-btn" onclick="switchTab('addVisitTab')">
+            <div class="q-icon red"><span class="material-symbols-rounded">add_a_photo</span></div>
+            <span class="q-txt">Yeni Ziyarət</span>
+          </button>
+          <button class="quick-btn" onclick="switchTab('addVisitTab'); detectNearestStore();">
+            <div class="q-icon green"><span class="material-symbols-rounded">near_me</span></div>
+            <span class="q-txt">Yaxın Mağaza</span>
+          </button>
+          <button class="quick-btn" onclick="loadEmployeeCabinetData(true)">
+            <div class="q-icon indigo"><span class="material-symbols-rounded">sync</span></div>
+            <span class="q-txt">Yenilə</span>
+          </button>
+        </div>
+
+        <!-- GÜNLÜK DİNAMİKA -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="material-symbols-rounded">show_chart</span> Günlük Ziyarət Dinamikası</div>
+            <span class="card-pill mono" id="dashMonthTag">-</span>
+          </div>
+          <div style="height: 155px; position: relative;">
+            <canvas id="empDailyTrendChart"></canvas>
+          </div>
+        </div>
+
+        <!-- HƏDƏF TƏRƏQQİSİ -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="material-symbols-rounded" style="color:var(--emerald);">bar_chart</span> Aylıq Hədəf İcrası</div>
+          </div>
+          <div style="height: 120px; position: relative;">
+            <canvas id="empProgressChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: ZİYARƏT TARİXÇƏSİ -->
+      <section id="visitsTab" class="tab-view">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="material-symbols-rounded">history</span> Ziyarət Tarixçəm</div>
+            <span class="card-pill mono" id="visitsCountPill">0 ziyarət</span>
+          </div>
+          <div class="search-pill">
+            <span class="material-symbols-rounded">search</span>
+            <input type="text" id="visitsSearch" placeholder="Mağaza adı ilə axtar..." oninput="filterVisitsList(this.value)">
+          </div>
+          <div id="empVisitsList">
+            <div class="skeleton" style="height: 58px; margin-bottom: 8px;"></div>
+            <div class="skeleton" style="height: 58px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: YENİ ZİYARƏT (KAMERA + QALEREYA + AĞILLI GPS) -->
+      <section id="addVisitTab" class="tab-view">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="material-symbols-rounded">photo_camera</span> Yeni Ziyarət Qeydi</div>
+          </div>
+
+          <!-- GPS & YAXIN MAĞAZA -->
+          <div class="gps-banner">
+            <div class="gps-banner-left">
+              <span class="material-symbols-rounded">my_location</span>
+              <div style="min-width:0;">
+                <div class="gps-title" id="gpsTitle">Ağıllı GPS Mövqe</div>
+                <div class="gps-sub mono" id="gpsSub">Yaxın mağazanı tapmaq üçün toxunun</div>
+              </div>
+            </div>
+            <button type="button" class="gps-btn" onclick="detectNearestStore()">Mövqe Al</button>
+          </div>
+
+          <!-- AXTARILABİLƏN MAĞAZA SEÇİMİ (35 MAĞAZA) -->
+          <button type="button" class="picker-trigger" onclick="openStorePicker()">
+            <div class="picker-trigger-left">
+              <span class="material-symbols-rounded">storefront</span>
+              <div style="min-width:0;">
+                <div class="picker-label-small">Ziyarət olunan mağaza</div>
+                <div class="picker-val" id="selectedStoreLabel">Mağaza seçin...</div>
+              </div>
+            </div>
+            <span class="material-symbols-rounded" style="color:var(--text-muted);">expand_more</span>
+          </button>
+
+          <!-- GİZLİ INPUTLAR (KAMERA + QALEREYA) -->
+          <input type="file" id="cameraCaptureInput" accept="image/*" capture="environment" style="display:none;" onchange="handlePhotoSelected(event)">
+          <input type="file" id="galleryPickInput" accept="image/*" style="display:none;" onchange="handlePhotoSelected(event)">
+
+          <!-- FOTO PREVYU -->
+          <div class="camera-stage" onclick="document.getElementById('cameraCaptureInput').click()">
+            <img id="capturedImagePreview" src="" alt="Ziyarət Fotosu">
+            <span class="photo-size-badge mono" id="photoSizeBadge"></span>
+            <div id="cameraPlaceholder" style="text-align:center; padding:16px;">
+              <span class="material-symbols-rounded" style="font-size:40px; color:var(--brand); display:block; margin-bottom:6px;">add_a_photo</span>
+              <div style="font-size:13.5px; font-weight:700; color:var(--text-main);">Mağaza Fotosu Çək</div>
+              <div style="font-size:11px; color:var(--text-sub); margin-top:2px;">Avtomatik sıxışdırılıb Drive-a yüklənəcək</div>
+            </div>
+          </div>
+
+          <div class="dual-photo-btns">
+            <button type="button" class="btn-soft" onclick="document.getElementById('cameraCaptureInput').click()">
+              <span class="material-symbols-rounded">photo_camera</span> Kamera
+            </button>
+            <button type="button" class="btn-soft" onclick="document.getElementById('galleryPickInput').click()">
+              <span class="material-symbols-rounded">photo_library</span> Qalereyadan
+            </button>
+          </div>
+
+          <button class="btn-main" id="btnSubmitVisit" onclick="submitNewVisit()">
+            <span class="material-symbols-rounded">cloud_upload</span> Ziyarəti Göndər
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 4: ŞƏXSİ FOTOLAR -->
+      <section id="galleryTab" class="tab-view">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="material-symbols-rounded" style="color:var(--indigo);">collections</span> Şəxsi Foto Arxivim</div>
+            <span class="card-pill mono" id="galleryCountPill">0 foto</span>
+          </div>
+          <div class="search-pill" style="margin-bottom:12px;">
+            <span class="material-symbols-rounded">filter_list</span>
+            <input type="text" id="gallerySearchInput" placeholder="Mağaza adına görə fotoları süz..." oninput="renderGalleryGrid()">
+          </div>
+          <div class="gallery-grid" id="empGalleryGrid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: REYTİNQ -->
+      <section id="leaderboardTab" class="tab-view">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="material-symbols-rounded" style="color:var(--amber);">trophy</span> Komanda Reytinqi</div>
+            <span class="card-pill">Anonim</span>
+          </div>
+          <div id="podiumBox" class="podium-wrap"></div>
+          <div id="leaderboardList"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- MOBİL ALT NAVİQASİYA -->
+    <nav class="bottom-nav">
+      <button class="bnav-btn active" data-tab="dashboardTab" onclick="switchTab('dashboardTab')">
+        <span class="material-symbols-rounded">dashboard</span><span>Panel</span>
+      </button>
+      <button class="bnav-btn" data-tab="visitsTab" onclick="switchTab('visitsTab')">
+        <span class="material-symbols-rounded">history</span><span>Ziyarətlər</span>
+      </button>
+      <button class="bnav-btn fab-center" data-tab="addVisitTab" onclick="switchTab('addVisitTab')" aria-label="Yeni Ziyarət">
+        <span class="material-symbols-rounded">photo_camera</span>
+      </button>
+      <button class="bnav-btn" data-tab="galleryTab" onclick="switchTab('galleryTab')">
+        <span class="material-symbols-rounded">collections</span><span>Fotolar</span>
+      </button>
+      <button class="bnav-btn" data-tab="leaderboardTab" onclick="switchTab('leaderboardTab')">
+        <span class="material-symbols-rounded">trophy</span><span>Reytinq</span>
+      </button>
+    </nav>
+
+  </div>
+</div>
+
+<!-- SHEET: MAĞAZA SEÇİMİ (35 MAĞAZA + AXTARIŞ) -->
+<div class="overlay" id="storePickerSheet" onclick="closeSheet('storePickerSheet')">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="sheet-handle"></div>
+    <h3 style="font-family:'Plus Jakarta Sans',sans-serif; font-size:16px; margin-bottom:12px;">Mağaza Seçin (35 Filial)</h3>
+    <div class="search-pill">
+      <span class="material-symbols-rounded">search</span>
+      <input type="text" id="storePickerSearch" placeholder="Filial adını yazın..." oninput="renderStorePickerList(this.value)">
+    </div>
+    <div id="storePickerList" style="max-height:52vh; overflow-y:auto;"></div>
+  </div>
+</div>
+
+<!-- SHEET: PROFİL VƏ ŞİFRƏ -->
+<div class="overlay" id="profileSheet" onclick="closeSheet('profileSheet')">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="sheet-handle"></div>
+    <h3 style="font-family:'Plus Jakarta Sans',sans-serif; font-size:16px; margin-bottom:14px;">Hesab Ayarları</h3>
+    <input type="password" id="oldPassInput" class="sheet-input" placeholder="Cari şifrə">
+    <input type="password" id="newPassInput" class="sheet-input" placeholder="Yeni şifrə (min. 4 simvol)">
+    <input type="password" id="newPassConfirmInput" class="sheet-input" placeholder="Yeni şifrənin təkrarı">
+    <button class="btn-main" style="margin-bottom:10px;" id="btnSavePass" onclick="handleChangePassword()">
+      <span class="material-symbols-rounded">key</span> Şifrəni Yenilə
+    </button>
+    <button class="btn-soft" style="width:100%; height:44px; color:var(--brand); border-color:rgba(225,29,72,0.3);" onclick="handleLogout()">
+      <span class="material-symbols-rounded">logout</span> Hesabdan Çıxış Et
+    </button>
+  </div>
+</div>
+
+<!-- SHEET: TELEFONA QURAŞDIRMA BƏLƏDÇİSİ -->
+<div class="overlay" id="installSheet" onclick="closeSheet('installSheet')">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="sheet-handle"></div>
+    <h3 style="font-family:'Plus Jakarta Sans',sans-serif; font-size:16px; margin-bottom:10px;">Telefona Tətbiq Kimi Quraşdır</h3>
+    <div style="font-size:12.5px; color:var(--text-sub); line-height:1.6; margin-bottom:14px;">
+      <p style="margin-bottom:10px;"><b style="color:var(--text-main);">Android (Chrome):</b> Sağ üst küncdəki <b>⋮</b> menyusuna toxunun → <b>"Ana ekrana əlavə et" / "Tətbiqi quraşdır"</b> seçin.</p>
+      <p><b style="color:var(--text-main);">iPhone (Safari):</b> Aşağıdakı <b>Paylaş (↑)</b> düyməsinə toxunun → <b>"Ana ekrana əlavə et"</b> seçin.</p>
+    </div>
+    <button class="btn-main" onclick="closeSheet('installSheet')">Aydındır</button>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="overlay" id="lightboxModal" style="align-items:center; padding:14px;" onclick="closeSheet('lightboxModal')">
+  <div style="text-align:center; width:100%; max-width:460px;" onclick="event.stopPropagation()">
+    <img id="lightboxImg" src="" referrerpolicy="no-referrer" style="max-width:100%; max-height:72vh; border-radius:16px; box-shadow:0 20px 50px rgba(0,0,0,0.7); background:#0F172A;" alt="Foto">
+    <div id="lightboxCaption" style="color:#fff; font-size:13px; font-weight:700; margin-top:10px;"></div>
+    <div style="display:flex; justify-content:center; gap:8px; margin-top:12px;">
+      <button class="btn-soft" style="width:42px; height:36px;" onclick="stepLightbox(-1)"><span class="material-symbols-rounded">chevron_left</span></button>
+      <a id="lightboxDriveLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-soft" style="padding:0 14px; height:36px; text-decoration:none; display:none;">Drive-da Aç ↗</a>
+      <button class="btn-soft" style="padding:0 14px; height:36px;" onclick="closeSheet('lightboxModal')">Bağla</button>
+      <button class="btn-soft" style="width:42px; height:36px;" onclick="stepLightbox(1)"><span class="material-symbols-rounded">chevron_right</span></button>
+    </div>
+  </div>
+</div>
+
+<div id="toastStack"></div>
+
+<script>
+  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwhfFW4CXLPb12Zvob7PpBY75TD7Zw_CByns2KtXRrtjcU-cnzKUJTEr0WKqmOWUjza/exec";
+
+  const STORES_DB = [
+    { name: "Azadlıq Mağazası", lat: 40.4216, lng: 49.8431 },
+    { name: "Bakıxanov Mağazası", lat: 40.4201, lng: 49.9664 },
+    { name: "Bakıxanov 2 saylı Mağazası", lat: 40.4258, lng: 49.9612 },
+    { name: "Bərdə ş. Mağazası", lat: 40.3744, lng: 47.1267 },
+    { name: "BOSCH Mağazası", lat: 40.3794, lng: 49.8468 },
+    { name: "Crescent Mall Mağazası", lat: 40.3752, lng: 49.8601 },
+    { name: "Əhmədli Mağazası", lat: 40.3845, lng: 49.9538 },
+    { name: "Gəncə Mağazası", lat: 40.6828, lng: 46.3606 },
+    { name: "Gəncə ş. 2 saylı Mağaza", lat: 40.6881, lng: 46.3422 },
+    { name: "Göyçay Mağazası", lat: 40.6536, lng: 47.7408 },
+    { name: "Hökməli Mağazası", lat: 40.4124, lng: 49.7145 },
+    { name: "İmişli Mağazası", lat: 39.8703, lng: 48.0660 },
+    { name: "İnşaatçılar Mağazası", lat: 40.3891, lng: 49.8032 },
+    { name: "İsmayıllı Mağazası", lat: 40.7858, lng: 47.8647 },
+    { name: "Lənkəran ş. 2 saylı Mağaza", lat: 38.7529, lng: 48.8475 },
+    { name: "Masallı Mağazası", lat: 39.0342, lng: 48.6589 },
+    { name: "Masazır Mağazası", lat: 40.4621, lng: 49.7652 },
+    { name: "Memar Əcəmi Mağazası", lat: 40.4114, lng: 49.8118 },
+    { name: "Mərdəkan Mağazası", lat: 40.4935, lng: 50.1408 },
+    { name: "Mingəçevir ş. Mağazası", lat: 40.7641, lng: 47.0460 },
+    { name: "Motoverse Mağazası", lat: 40.3908, lng: 49.8974 },
+    { name: "Nərimanov Mağazası", lat: 40.4012, lng: 49.8687 },
+    { name: "Qara Qarayev Mağazası", lat: 40.3985, lng: 49.9436 },
+    { name: "Quba Mağazası", lat: 41.3643, lng: 48.5135 },
+    { name: "Şəki ş. Mağazası", lat: 41.2000, lng: 47.1900 },
+    { name: "Şəki ş. 2 saylı Mağaza", lat: 41.1919, lng: 47.1706 },
+    { name: "Şəmkir Mağazası", lat: 40.8291, lng: 46.0145 },
+    { name: "Sumqayıt Mağazası", lat: 40.5896, lng: 49.6575 },
+    { name: "Sumqayıt Sülh Plaza Mağazası", lat: 40.5834, lng: 49.6642 },
+    { name: "Ukrayna Dairəsi Mağazası", lat: 40.3791, lng: 49.9552 },
+    { name: "Xaçmaz Mağazası", lat: 41.4626, lng: 48.8045 },
+    { name: "Xırdalan ş. 2 saylı Mağaza", lat: 40.4509, lng: 49.7535 },
+    { name: "Yeni Günəşli Mağazası", lat: 40.3954, lng: 49.9745 },
+    { name: "Zabrat Mağazası", lat: 40.4654, lng: 49.9419 },
+    { name: "Zabrat 2 Mağazası", lat: 40.4725, lng: 49.9448 }
+  ];
+
+  const FALLBACK_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><rect width="100%" height="100%" fill="#1E293B"/><text x="50%" y="50%" fill="#94A3B8" font-family="Inter,sans-serif" font-size="13" text-anchor="middle" dominant-baseline="middle">Şəkil açılmadı</text></svg>`
+  );
+
+  let currentUser = null;
+  let empChartInstance = null;
+  let empDailyTrendChartInstance = null;
+  let allPersonalVisits = [];
+  let galleryItems = [];
+  let filteredGallery = [];
+  let currentLightboxIdx = -1;
+  let selectedStoreName = "";
+  let currentCompressedPhotoBase64 = null;
+  let userGpsLocation = null;
+
+  window.onload = function() {
+    initTheme();
+    const saved = localStorage.getItem('BE_EMP_SESSION');
+    if (saved) {
+      try {
+        currentUser = JSON.parse(saved);
+        showAppScreen();
+      } catch (e) { localStorage.removeItem('BE_EMP_SESSION'); }
+    }
+  };
+
+  /* THEME */
+  function initTheme() {
+    if (localStorage.getItem('PSD_MOB_THEME') === 'dark') {
+      document.body.classList.add('dark-mode');
+      document.getElementById('themeIcon').innerText = 'light_mode';
+      document.getElementById('metaThemeColor').setAttribute('content', '#0A0D14');
+    }
+  }
+
+  function toggleDarkMode() {
+    const isDark = document.body.classList.toggle('dark-mode');
+    localStorage.setItem('PSD_MOB_THEME', isDark ? 'dark' : 'light');
+    document.getElementById('themeIcon').innerText = isDark ? 'light_mode' : 'dark_mode';
+    document.getElementById('metaThemeColor').setAttribute('content', isDark ? '#0A0D14' : '#0F172A');
+    if (allPersonalVisits.length >= 0) {
+      renderDailyTrendFromVisits(document.getElementById('empMonthSelect').value, allPersonalVisits);
+    }
+  }
+
+  /* HELPERS */
+  function esc(s) {
+    return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  function cleanStr(str) {
+    if (!str) return "";
+    return String(str).toLowerCase().trim()
+      .replace(/ə/g,'e').replace(/ı/g,'i').replace(/İ/g,'i').replace(/ö/g,'o')
+      .replace(/ğ/g,'g').replace(/ş/g,'s').replace(/ç/g,'c').replace(/ü/g,'u');
+  }
+
+  function getInitials(name) {
+    const p = String(name || '').trim().split(/\s+/).filter(Boolean);
+    if (!p.length) return 'BE';
+    return p.length === 1 ? p[0].slice(0,2).toUpperCase() : (p[0][0] + p[1][0]).toUpperCase();
+  }
+
+  function showToast(msg, type = 'info') {
+    const stack = document.getElementById('toastStack');
+    const el = document.createElement('div');
+    el.className = `toast ${type}`;
+    const icon = type === 'success' ? 'check_circle' : (type === 'error' ? 'error' : 'info');
+    el.innerHTML = `<span class="material-symbols-rounded" style="font-size:18px;">${icon}</span><span>${esc(msg)}</span>`;
+    stack.appendChild(el);
+    setTimeout(() => el.remove(), 3100);
+  }
+
+  function openSheet(id) { document.getElementById(id).style.display = 'flex'; }
+  function closeSheet(id) { document.getElementById(id).style.display = 'none'; }
+
+  async function apiCall(action, payload = {}) {
+    try {
+      const response = await fetch(WEB_APP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, payload })
+      });
+      const result = await response.json();
+      if (result.status === 'success') return result.data;
+      throw new Error(result.message || 'Server xətası');
+    } catch (e) {
+      showToast('Bağlantı xətası: ' + e.message, 'error');
+      return null;
+    }
+  }
+
+  /* AUTH */
+  async function handleLogin() {
+    const u = document.getElementById('loginUsername').value.trim();
+    const p = document.getElementById('loginPassword').value.trim();
+    if (!u || !p) return showToast('İstifadəçi adı və şifrəni daxil edin!', 'error');
+
+    const btn = document.getElementById('btnLogin');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="material-symbols-rounded spin">progress_activity</span> Yoxlanılır...';
+
+    const res = await apiCall('verifyUserLogin', { username: u, password: p });
+
+    btn.disabled = false;
+    btn.innerHTML = '<span class="material-symbols-rounded">login</span> Kabinetə Daxil Ol';
+
+    if (res && res.success) {
+      currentUser = { name: res.username, loginTime: new Date().toISOString() };
+      localStorage.setItem('BE_EMP_SESSION', JSON.stringify(currentUser));
+      showToast(`Xoş gəldiniz, ${currentUser.name}!`, 'success');
+      showAppScreen();
+    } else {
+      showToast(res ? res.message : 'Giriş uğursuz oldu!', 'error');
+    }
+  }
+
+  function handleLogout() {
+    closeSheet('profileSheet');
+    localStorage.removeItem('BE_EMP_SESSION');
+    currentUser = null;
+    document.getElementById('appShell').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('loginPassword').value = '';
+    showToast('Hesabdan çıxış edildi', 'info');
+  }
+
+  async function handleChangePassword() {
+    const oldPass = document.getElementById('oldPassInput').value.trim();
+    const newPass = document.getElementById('newPassInput').value.trim();
+    const confirmPass = document.getElementById('newPassConfirmInput').value.trim();
+    if (!oldPass || !newPass || !confirmPass) return showToast('Bütün xanaları doldurun!', 'error');
+    if (newPass !== confirmPass) return showToast('Yeni şifrə təkrarı ilə uyğun deyil!', 'error');
+
+    const btn = document.getElementById('btnSavePass');
+    btn.disabled = true;
+    const res = await apiCall('changeUserPassword', { username: currentUser.name, oldPassword: oldPass, newPassword: newPass });
+    btn.disabled = false;
+
+    if (res && res.success) {
+      showToast(res.message || 'Şifrə yeniləndi!', 'success');
+      document.getElementById('oldPassInput').value = '';
+      document.getElementById('newPassInput').value = '';
+      document.getElementById('newPassConfirmInput').value = '';
+      closeSheet('profileSheet');
+    } else {
+      showToast(res ? res.message : 'Şifrə dəyişdirilə bilmədi!', 'error');
+    }
+  }
+
+  /* APP INIT */
+  async function showAppScreen() {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('appShell').style.display = 'block';
+    document.getElementById('currentEmpName').innerText = currentUser.name;
+    document.getElementById('userInitials').innerText = getInitials(currentUser.name);
+    const firstName = String(currentUser.name || '').split(/\s+/)[0];
+    document.getElementById('heroGreeting').innerText = `Salam, ${firstName}!`;
+    await fetchAvailableMonths();
+  }
+
+  async function fetchAvailableMonths() {
+    const months = await apiCall('getAvailableMonths');
+    const sel = document.getElementById('empMonthSelect');
+    if (months && Array.isArray(months) && months.length > 0) {
+      sel.innerHTML = months.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+    } else {
+      const now = new Date();
+      const eng = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const cur = `${eng[now.getMonth()]} ${now.getFullYear()}`;
+      sel.innerHTML = `<option value="${cur}">${cur}</option>`;
+    }
+    loadEmployeeCabinetData();
+  }
+
+  function updatePacing(monthStr, visits, target) {
+    const el = document.getElementById('heroPacingText');
+    if (!target || target <= 0) { el.innerText = 'Aylıq hədəf təyin edilməyib'; return; }
+    const now = new Date();
+    const { monthIdx, year } = parseMonthMeta(monthStr);
+    if (year === now.getFullYear() && monthIdx === now.getMonth()) {
+      const totalDays = new Date(year, monthIdx + 1, 0).getDate();
+      const ratio = Math.max(1, now.getDate()) / totalDays;
+      const proj = Math.round(visits / ratio);
+      const projPct = Math.round((proj / target) * 100);
+      el.innerText = `Ay sonu proqnozu: ${projPct}% (${proj} ziyarət)`;
+    } else {
+      const pct = Math.round((visits / target) * 100);
+      el.innerText = `Dövr yekunu: ${pct}% (${visits}/${target})`;
+    }
+  }
+
+  async function loadEmployeeCabinetData(manual = false) {
+    const month = document.getElementById('empMonthSelect').value;
+    if (!month || !currentUser) return;
+    if (manual) showToast('Məlumatlar yenilənir...', 'info');
+    document.getElementById('dashMonthTag').innerText = month;
+
+    const analytics = await apiCall('getEmployeeAnalyticsData', { month });
+    let target = 0, visits = 0, percent = 0;
+
+    if (analytics && Array.isArray(analytics.data)) {
+      const me = analytics.data.find(d => cleanStr(d.emp) === cleanStr(currentUser.name));
+      if (me) {
+        target = Number(me.target) || 0;
+        visits = Number(me.visits) || 0;
+        percent = Number(me.percent) || 0;
+      }
+      renderLeaderboard(analytics.data);
+    }
+
+    const remain = Math.max(0, target - visits);
+    document.getElementById('empKpiTarget').innerText = target;
+    document.getElementById('empKpiVisits').innerText = visits;
+    document.getElementById('empKpiPercent').innerText = percent + '%';
+    document.getElementById('empKpiRemain').innerText = remain;
+
+    // Animate Hero Ring
+    const circ = 2 * Math.PI * 38;
+    const clamped = Math.min(100, Math.max(0, percent));
+    const ring = document.getElementById('heroRingFill');
+    ring.style.strokeDashoffset = circ * (1 - clamped / 100);
+    ring.style.stroke = percent >= 90 ? '#34D399' : (percent >= 50 ? '#FBBF24' : '#F43F5E');
+
+    updatePacing(month, visits, target);
+    renderEmpChart(visits, target);
+    await loadEmpVisitsAndPhotos(month);
+    if (manual) showToast('Məlumatlar yeniləndi!', 'success');
+  }
+
+  /* DRIVE URL HELPERS (FIXES GALLERY 403 & BASE64) */
+  function extractDriveId(raw) {
+    if (!raw) return null;
+    const str = String(raw).trim();
+    const patterns = [/\/file\/d\/([-\w]{25,})/, /\/d\/([-\w]{25,})/, /[?&]id=([-\w]{25,})/, /^([-\w]{25,})$/];
+    for (const r of patterns) {
+      const m = str.match(r);
+      if (m) return m[1];
+    }
+    return null;
+  }
+
+  function buildPhotoCandidates(item) {
+    const raw = typeof item === 'string' ? item : (item.url || item.originalUrl || item.rawDriveUrl || item.link || '');
+    const str = String(raw || '').trim();
+    if (str.startsWith('data:image')) {
+      return { thumbs: [str], fulls: [str], driveView: '' };
+    }
+    const id = extractDriveId(str);
+    if (!id) return { thumbs: [str || FALLBACK_SVG], fulls: [str || FALLBACK_SVG], driveView: str.startsWith('http') ? str : '' };
+    return {
+      thumbs: [
+        `https://drive.google.com/thumbnail?id=${id}&sz=w800`,
+        `https://lh3.googleusercontent.com/d/${id}`,
+        `https://drive.google.com/uc?export=view&id=${id}`
+      ],
+      fulls: [
+        `https://drive.google.com/thumbnail?id=${id}&sz=w1600`,
+        `https://lh3.googleusercontent.com/d/${id}`
+      ],
+      driveView: `https://drive.google.com/file/d/${id}/view`
+    };
+  }
+
+  function onPhotoErr(imgEl, idx) {
+    const item = filteredGallery[idx];
+    const next = (parseInt(imgEl.dataset.try || '0', 10)) + 1;
+    if (item && next < item.thumbs.length) {
+      imgEl.dataset.try = String(next);
+      imgEl.src = item.thumbs[next];
+    } else {
+      imgEl.onerror = null;
+      imgEl.src = FALLBACK_SVG;
+    }
+  }
+
+  async function loadEmpVisitsAndPhotos(month) {
+    document.getElementById('empVisitsList').innerHTML = '<div class="skeleton" style="height:58px; margin-bottom:8px;"></div><div class="skeleton" style="height:58px;"></div>';
+    document.getElementById('empGalleryGrid').innerHTML = '<div class="skeleton" style="height:145px;"></div><div class="skeleton" style="height:145px;"></div>';
+
+    const visits = await apiCall('getLiveData', { month, emp: currentUser.name }) || [];
+    allPersonalVisits = Array.isArray(visits) ? visits : [];
+    renderVisitsList(allPersonalVisits);
+    renderDailyTrendFromVisits(month, allPersonalVisits);
+
+    const rawImgs = await apiCall('getImagesByMonthAndEmp', { month, emp: currentUser.name });
+    const list = Array.isArray(rawImgs) ? rawImgs : (Array.isArray(rawImgs?.data) ? rawImgs.data : []);
+    galleryItems = list.map(i => {
+      const c = buildPhotoCandidates(i);
+      return {
+        store: (typeof i === 'object' && i.store) ? i.store : 'Mağaza',
+        date: (typeof i === 'object' && i.date) ? i.date : '',
+        ...c
+      };
+    });
+    renderGalleryGrid();
+  }
+
+  function renderVisitsList(data) {
+    const box = document.getElementById('empVisitsList');
+    document.getElementById('visitsCountPill').innerText = `${data.length} ziyarət`;
+    if (!data.length) {
+      box.innerHTML = '<div class="empty-box"><span class="material-symbols-rounded">event_busy</span>Bu ay üçün ziyarət qeydi tapılmadı.</div>';
+      return;
+    }
+    box.innerHTML = data.map((v, i) => `
+      <div class="visit-row">
+        <div class="visit-idx">${String(i + 1).padStart(2, '0')}</div>
+        <div class="visit-info">
+          <div class="visit-store">${esc(v.store || '-')}</div>
+          <div class="visit-date mono">${esc(v.date || '-')}</div>
+        </div>
+        <span class="visit-photo-pill mono"><span class="material-symbols-rounded" style="font-size:14px;">photo_camera</span> ${v.photosCount || 1}</span>
+      </div>
+    `).join('');
+  }
+
+  function filterVisitsList(q) {
+    const f = cleanStr(q);
+    renderVisitsList(allPersonalVisits.filter(v => cleanStr(v.store).includes(f)));
+  }
+
+  function renderGalleryGrid() {
+    const q = cleanStr(document.getElementById('gallerySearchInput')?.value || '');
+    filteredGallery = q ? galleryItems.filter(g => cleanStr(g.store).includes(q)) : [...galleryItems];
+    document.getElementById('galleryCountPill').innerText = `${filteredGallery.length} foto`;
+
+    const grid = document.getElementById('empGalleryGrid');
+    if (!filteredGallery.length) {
+      grid.innerHTML = '<div class="empty-box"><span class="material-symbols-rounded">photo_library</span>Foto tapılmadı.</div>';
+      return;
+    }
+    grid.innerHTML = filteredGallery.map((g, idx) => `
+      <div class="photo-tile" onclick="openLightboxByIdx(${idx})">
+        <img src="${esc(g.thumbs[0])}" referrerpolicy="no-referrer" loading="lazy" data-try="0" onerror="onPhotoErr(this, ${idx})" alt="${esc(g.store)}">
+        <div class="photo-tile-meta">
+          <div class="photo-tile-store">${esc(g.store)}</div>
+          ${g.date ? `<div style="font-size:10px; color:var(--text-muted);" class="mono">${esc(g.date)}</div>` : ''}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function openLightboxByIdx(idx) {
+    const item = filteredGallery[idx];
+    if (!item) return;
+    currentLightboxIdx = idx;
+    const imgEl = document.getElementById('lightboxImg');
+    let attempt = 0;
+    imgEl.onerror = function() {
+      if (attempt < item.fulls.length - 1) imgEl.src = item.fulls[++attempt];
+      else { imgEl.onerror = null; imgEl.src = FALLBACK_SVG; }
+    };
+    imgEl.src = item.fulls[0];
+    document.getElementById('lightboxCaption').innerText = `${item.store} (${idx + 1}/${filteredGallery.length})`;
+    const link = document.getElementById('lightboxDriveLink');
+    if (item.driveView) { link.href = item.driveView; link.style.display = 'inline-flex'; }
+    else link.style.display = 'none';
+    openSheet('lightboxModal');
+  }
+
+  function stepLightbox(d) {
+    if (!filteredGallery.length) return;
+    openLightboxByIdx((currentLightboxIdx + d + filteredGallery.length) % filteredGallery.length);
+  }
+
+  /* SMART GPS & NEAREST STORE */
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    const R = 6371, rad = Math.PI / 180;
+    const dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+    const a = Math.sin(dLat/2)**2 + Math.cos(lat1*rad)*Math.cos(lat2*rad)*Math.sin(dLon/2)**2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function detectNearestStore() {
+    if (!navigator.geolocation) return showToast('Cihazda GPS dəstəklənmir', 'error');
+    document.getElementById('gpsTitle').innerText = 'GPS axtarılır...';
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        userGpsLocation = { latitude: pos.coords.latitude, longitude: pos.coords.longitude };
+        let best = null, bestKm = Infinity;
+        STORES_DB.forEach(s => {
+          const km = haversineKm(pos.coords.latitude, pos.coords.longitude, s.lat, s.lng);
+          if (km < bestKm) { bestKm = km; best = s; }
+        });
+        document.getElementById('gpsTitle').innerText = `GPS Aktiv • ${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`;
+        if (best) {
+          const distStr = bestKm < 1 ? `${Math.round(bestKm * 1000)} m` : `${bestKm.toFixed(1)} km`;
+          document.getElementById('gpsSub').innerText = `Ən yaxın: ${best.name} (${distStr})`;
+          selectStore(best.name, false);
+          showToast(`Ən yaxın filial seçildi: ${best.name} (${distStr})`, 'success');
+        }
+      },
+      () => {
+        document.getElementById('gpsTitle').innerText = 'GPS icazəsi verilmədi';
+        document.getElementById('gpsSub').innerText = 'Mağazanı əl ilə seçə bilərsiniz';
+        showToast('GPS aktiv edilə bilmədi', 'error');
+      },
+      { enableHighAccuracy: true, timeout: 8000 }
+    );
+  }
+
+  /* STORE PICKER SHEET */
+  function openStorePicker() {
+    document.getElementById('storePickerSearch').value = '';
+    renderStorePickerList('');
+    openSheet('storePickerSheet');
+    setTimeout(() => document.getElementById('storePickerSearch').focus(), 120);
+  }
+
+  function renderStorePickerList(query) {
+    const q = cleanStr(query);
+    let list = STORES_DB.map(s => {
+      const km = userGpsLocation ? haversineKm(userGpsLocation.latitude, userGpsLocation.longitude, s.lat, s.lng) : null;
+      return { ...s, km };
+    });
+    if (q) list = list.filter(s => cleanStr(s.name).includes(q));
+    if (userGpsLocation) list.sort((a, b) => a.km - b.km);
+
+    document.getElementById('storePickerList').innerHTML = list.map(s => {
+      const dist = s.km !== null ? (s.km < 1 ? `${Math.round(s.km*1000)} m` : `${s.km.toFixed(1)} km`) : '';
+      const active = selectedStoreName === s.name ? 'selected' : '';
+      return `
+        <div class="store-opt-item ${active}" onclick="selectStore('${s.name.replace(/'/g,"\\'")}', true)">
+          <span style="font-size:13.5px; font-weight:600;">${esc(s.name)}</span>
+          ${dist ? `<span class="mono" style="font-size:11px; color:var(--emerald); font-weight:700;">${dist}</span>` : ''}
+        </div>
+      `;
+    }).join('') || '<div class="empty-box">Filial tapılmadı</div>';
+  }
+
+  function selectStore(name, close) {
+    selectedStoreName = name;
+    document.getElementById('selectedStoreLabel').innerText = name;
+    if (close) closeSheet('storePickerSheet');
+  }
+
+  /* PHOTO COMPRESSION */
+  function handlePhotoSelected(event) {
+    const file = event.target.files[0];
+    event.target.value = '';
+    if (!file) return;
+    showToast('Foto sıxışdırılır...', 'info');
+
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        let w = img.width, h = img.height, MAX = 1200;
+        if (w > h && w > MAX) { h *= MAX / w; w = MAX; }
+        else if (h >= w && h > MAX) { w *= MAX / h; h = MAX; }
+        canvas.width = Math.round(w);
+        canvas.height = Math.round(h);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        currentCompressedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.72);
+        const approxKb = Math.round((currentCompressedPhotoBase64.length * 3 / 4) / 1024);
+
+        const prev = document.getElementById('capturedImagePreview');
+        prev.src = currentCompressedPhotoBase64;
+        prev.style.display = 'block';
+        document.getElementById('cameraPlaceholder').style.display = 'none';
+        const badge = document.getElementById('photoSizeBadge');
+        badge.innerText = `${approxKb} KB • Hazır`;
+        badge.style.display = 'inline-block';
+        showToast(`Foto hazırdır (${approxKb} KB)`, 'success');
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  async function submitNewVisit() {
+    if (!selectedStoreName) return showToast('Zəhmət olmasa mağaza seçin!', 'error');
+    if (!currentCompressedPhotoBase64) return showToast('Zəhmət olmasa foto çəkin və ya seçin!', 'error');
+
+    const btn = document.getElementById('btnSubmitVisit');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="material-symbols-rounded spin">progress_activity</span> Göndərilir...';
+
+    const res = await apiCall('submitStoreVisit', {
+      username: currentUser.name,
+      store: selectedStoreName,
+      month: document.getElementById('empMonthSelect').value,
+      photoBase64: currentCompressedPhotoBase64,
+      gps: userGpsLocation
+    });
+
+    btn.disabled = false;
+    btn.innerHTML = '<span class="material-symbols-rounded">cloud_upload</span> Ziyarəti Göndər';
+
+    if (res && res.success) {
+      showToast(res.message || 'Ziyarət uğurla qeydə alındı!', 'success');
+      selectedStoreName = '';
+      currentCompressedPhotoBase64 = null;
+      document.getElementById('selectedStoreLabel').innerText = 'Mağaza seçin...';
+      document.getElementById('capturedImagePreview').style.display = 'none';
+      document.getElementById('photoSizeBadge').style.display = 'none';
+      document.getElementById('cameraPlaceholder').style.display = 'block';
+      await loadEmployeeCabinetData();
+      switchTab('visitsTab');
+    } else {
+      showToast(res ? res.message : 'Ziyarət göndərilə bilmədi!', 'error');
+    }
+  }
+
+  /* CHARTS (FIXED DECEMBER BUG) */
+  function parseMonthMeta(monthStr) {
+    const map = {
+      january:0, yanvar:0, february:1, fevral:1, march:2, mart:2,
+      april:3, aprel:3, may:4, mayis:4, june:5, iyun:5, july:6, iyul:6,
+      august:7, avqust:7, september:8, sentyabr:8, october:9, oktyabr:9,
+      november:10, noyabr:10, december:11, dekabr:11
+    };
+    const c = cleanStr(monthStr);
+    const ym = String(monthStr || '').match(/\d{4}/);
+    const year = ym ? parseInt(ym[0], 10) : new Date().getFullYear();
+    let monthIdx = new Date().getMonth();
+    for (const k in map) { if (c.includes(k)) { monthIdx = map[k]; break; } }
+    return { monthIdx, year };
+  }
+
+  function renderDailyTrendFromVisits(monthStr, visitsArray) {
+    const { monthIdx, year } = parseMonthMeta(monthStr);
+    const days = new Date(year, monthIdx + 1, 0).getDate();
+    const counts = new Array(days + 1).fill(0);
+
+    visitsArray.forEach(v => {
+      const p = String(v.date || '').trim().split(' ')[0].split('.');
+      let d = p.length === 3 ? parseInt(p[0], 10) : new Date(v.date).getDate();
+      if (d >= 1 && d <= days) counts[d]++;
+    });
+
+    const labels = [], values = [];
+    for (let i = 1; i <= days; i++) { labels.push(String(i)); values.push(counts[i]); }
+
+    const ctx = document.getElementById('empDailyTrendChart').getContext('2d');
+    if (empDailyTrendChartInstance) empDailyTrendChartInstance.destroy();
+
+    const grad = ctx.createLinearGradient(0, 0, 0, 145);
+    grad.addColorStop(0, 'rgba(225, 29, 72, 0.30)');
+    grad.addColorStop(1, 'rgba(225, 29, 72, 0.0)');
+    const tickCol = document.body.classList.contains('dark-mode') ? '#94A3B8' : '#64748B';
+    const gridCol = document.body.classList.contains('dark-mode') ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)';
+
+    empDailyTrendChartInstance = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [{
+          data: values,
+          borderColor: '#E11D48',
+          borderWidth: 2.5,
+          backgroundColor: grad,
+          fill: true,
+          tension: 0.38,
+          pointRadius: 2.5,
+          pointBackgroundColor: '#E11D48'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: tickCol, font: { size: 9 } } },
+          y: { beginAtZero: true, grid: { color: gridCol }, ticks: { color: tickCol, precision: 0, font: { size: 9 } } }
+        }
+      }
+    });
+  }
+
+  function renderEmpChart(visits, target) {
+    const ctx = document.getElementById('empProgressChart').getContext('2d');
+    if (empChartInstance) empChartInstance.destroy();
+    const remain = Math.max(0, target - visits);
+    const tickCol = document.body.classList.contains('dark-mode') ? '#94A3B8' : '#64748B';
+
+    empChartInstance = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Ay'],
+        datasets: [
+          { label: 'İcra Olunan', data: [visits], backgroundColor: '#10B981', borderRadius: 8 },
+          { label: 'Qalan', data: [remain], backgroundColor: 'rgba(148,163,184,0.22)', borderRadius: 8 }
+        ]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: { stacked: true, ticks: { color: tickCol, font: { size: 10 } }, grid: { display: false } },
+          y: { stacked: true, display: false }
+        },
+        plugins: { legend: { position: 'bottom', labels: { color: tickCol, boxWidth: 10, font: { size: 11 } } } }
+      }
+    });
+  }
+
+  /* LEADERBOARD PODIUM + LIST */
+  function renderLeaderboard(allEmps) {
+    const podium = document.getElementById('podiumBox');
+    const listBox = document.getElementById('leaderboardList');
+    if (!allEmps || !allEmps.length) {
+      podium.innerHTML = '';
+      listBox.innerHTML = '<div class="empty-box">Məlumat tapılmadı</div>';
+      return;
+    }
+
+    const sorted = [...allEmps].sort((a, b) => (b.visits - a.visits) || (b.percent - a.percent));
+    const top3 = sorted.slice(0, 3);
+    const podiumOrder = [top3[1], top3[0], top3[2]];
+    const medals = ['🥈', '🥇', '🥉'];
+
+    podium.innerHTML = podiumOrder.map((emp, pos) => {
+      if (!emp) return '<div></div>';
+      const realIdx = pos === 1 ? 0 : (pos === 0 ? 1 : 2);
+      const isMe = cleanStr(emp.emp) === cleanStr(currentUser.name);
+      const lbl = isMe ? 'SİZ' : `Əməkdaş #${realIdx + 1}`;
+      return `
+        <div class="podium-card ${pos === 1 ? 'p-first' : ''}">
+          <div class="podium-medal">${medals[pos]}</div>
+          <div class="podium-name">${esc(lbl)}</div>
+          <div class="podium-val">${emp.visits}</div>
+          <div class="podium-pct">${emp.percent}%</div>
+        </div>
+      `;
+    }).join('');
+
+    listBox.innerHTML = sorted.map((emp, idx) => {
+      const isMe = cleanStr(emp.emp) === cleanStr(currentUser.name);
+      const lbl = isMe ? `${emp.emp} (SİZ)` : `Əməkdaş #${idx + 1}`;
+      return `
+        <div class="rank-row ${isMe ? 'me' : ''}">
+          <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+            <span class="mono" style="font-size:12px; font-weight:700; color:var(--text-sub); width:26px;">#${idx + 1}</span>
+            <span style="font-size:13px; font-weight:700; color:${isMe ? 'var(--brand)' : 'var(--text-main)'}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(lbl)}</span>
+          </div>
+          <span class="mono" style="font-size:12px; font-weight:700; color:var(--emerald); flex-shrink:0;">${emp.visits} (${emp.percent}%)</span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  /* NAVIGATION */
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.bnav-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    const activeBtn = document.querySelector(`.bnav-btn[data-tab="${tabId}"]`);
+    if (activeBtn) activeBtn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
