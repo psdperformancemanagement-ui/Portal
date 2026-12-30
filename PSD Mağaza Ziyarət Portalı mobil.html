@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>PSD Ziyarət — Mobil Tətbiq</title>
+  <title>PSD Mağaza Ziyarət — Performance Management</title>
 
   <!-- PWA & Mobile App Meta -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="PSD Ziyarət">
   <meta name="application-name" content="PSD Ziyarət">
-  <meta name="theme-color" content="#0F172A" id="metaThemeColor">
+  <meta name="theme-color" content="#F2F2F7" id="metaThemeColor">
 
   <!-- App Icon -->
   <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1vkddz2JLZrm5ua7aY807Fzo1PbECexEy&sz=w500">
@@ -27,64 +27,134 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <style>
+    /* =====================================================================
+       BASE RESET & SHARED TOKENS
+       ===================================================================== */
     :root {
-      /* CLEAN NEO-MOBILE DAYLIGHT PALETTE (Fintech / Birbank / Revolut Style) */
-      --bg-app: #F3F5F9;
+      --bg-app: #F2F2F7;
       --bg-card: #FFFFFF;
-      --bg-soft: #EEF2F7;
-      --bg-hero: linear-gradient(145deg, #0F172A 0%, #1E1B3A 58%, #3B1228 100%);
+      --bg-soft: rgba(118, 118, 128, 0.11);
+      --bg-elevated: rgba(255, 255, 255, 0.86);
+      --sep: rgba(60, 60, 67, 0.14);
       --border: rgba(15, 23, 42, 0.08);
-      --border-strong: rgba(15, 23, 42, 0.14);
-      --text-main: #0F172A;
-      --text-sub: #64748B;
-      --text-muted: #94A3B8;
+      --border-strong: rgba(15, 23, 42, 0.15);
+      --text-main: #000000;
+      --text-sub: #6C6C70;
+      --text-muted: #8E8E93;
       --brand: #E11D48;
-      --brand-dark: #9F1239;
-      --brand-soft: rgba(225, 29, 72, 0.10);
-      --indigo: #4F46E5;
-      --indigo-soft: rgba(79, 70, 229, 0.10);
-      --emerald: #059669;
-      --emerald-soft: rgba(16, 185, 129, 0.12);
-      --amber: #D97706;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --nav-bg: rgba(255, 255, 255, 0.94);
-      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.045);
-      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.08);
-      --shadow-nav: 0 14px 36px rgba(15, 23, 42, 0.14);
-      --radius-xl: 24px;
-      --radius-lg: 18px;
-      --radius-md: 14px;
+      --brand-container: rgba(225, 29, 72, 0.11);
+      --on-brand-container: #9F1239;
+      --blue: #007AFF;
+      --blue-soft: rgba(0, 122, 255, 0.12);
+      --green: #34C759;
+      --green-soft: rgba(52, 199, 89, 0.14);
+      --amber: #FF9500;
+      --amber-soft: rgba(255, 149, 0, 0.15);
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.045);
+      --radius-card: 18px;
+      --radius-btn: 14px;
     }
 
-    body.dark-mode {
-      --bg-app: #0A0D14;
-      --bg-card: #131824;
-      --bg-soft: #1B2232;
-      --bg-hero: linear-gradient(145deg, #161B2E 0%, #1F1838 58%, #411127 100%);
+    /* ==================== iOS 18 CUPERTINO THEME ==================== */
+    body.os-ios {
+      --bg-app: #F2F2F7;
+      --bg-card: #FFFFFF;
+      --bg-soft: rgba(118, 118, 128, 0.11);
+      --bg-elevated: rgba(249, 249, 251, 0.84);
+      --sep: rgba(60, 60, 67, 0.15);
+      --border: rgba(60, 60, 67, 0.11);
+      --border-strong: rgba(60, 60, 67, 0.18);
+      --text-main: #000000;
+      --text-sub: #6C6C70;
+      --text-muted: #8E8E93;
+      --brand: #E11D48;
+      --brand-container: rgba(225, 29, 72, 0.10);
+      --on-brand-container: #BE123C;
+      --blue: #007AFF;
+      --blue-soft: rgba(0, 122, 255, 0.12);
+      --green: #28A745;
+      --green-soft: rgba(52, 199, 89, 0.14);
+      --amber: #D97706;
+      --amber-soft: rgba(255, 149, 0, 0.15);
+      --radius-card: 18px;
+      --radius-btn: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+    }
+    body.os-ios.dark-mode {
+      --bg-app: #000000;
+      --bg-card: #1C1C1E;
+      --bg-soft: rgba(118, 118, 128, 0.24);
+      --bg-elevated: rgba(28, 28, 30, 0.84);
+      --sep: rgba(84, 84, 88, 0.50);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-main: #FFFFFF;
+      --text-sub: #98989F;
+      --text-muted: #6E6E73;
+      --brand: #FF375F;
+      --brand-container: rgba(255, 55, 95, 0.18);
+      --on-brand-container: #FF8FA3;
+      --blue: #0A84FF;
+      --blue-soft: rgba(10, 132, 255, 0.18);
+      --green: #30D158;
+      --green-soft: rgba(48, 209, 88, 0.16);
+      --amber: #FF9F0A;
+      --amber-soft: rgba(255, 159, 10, 0.18);
+      --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ==================== ANDROID 15 MATERIAL YOU (M3) THEME ==================== */
+    body.os-android {
+      --bg-app: #F7F5FA;
+      --bg-card: #FFFFFF;
+      --bg-soft: #EFEBF6;
+      --bg-elevated: #EFEBF6;
+      --sep: rgba(27, 27, 31, 0.09);
+      --border: rgba(27, 27, 31, 0.08);
+      --border-strong: rgba(27, 27, 31, 0.15);
+      --text-main: #1B1B1F;
+      --text-sub: #5E5E67;
+      --text-muted: #787882;
+      --brand: #C81E4B;
+      --brand-container: #FFD9E0;
+      --on-brand-container: #3F0014;
+      --blue: #4F46E5;
+      --blue-soft: #E0E4FF;
+      --green: #046C4E;
+      --green-soft: #D3F5E5;
+      --amber: #B45309;
+      --amber-soft: #FEF0C7;
+      --radius-card: 24px;
+      --radius-btn: 99px;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    body.os-android.dark-mode {
+      --bg-app: #0F1218;
+      --bg-card: #171B24;
+      --bg-soft: #202633;
+      --bg-elevated: #1E2430;
+      --sep: rgba(255, 255, 255, 0.08);
       --border: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.15);
-      --text-main: #F8FAFC;
-      --text-sub: #94A3B8;
+      --text-main: #F1F5F9;
+      --text-sub: #9AA3B5;
       --text-muted: #64748B;
-      --brand: #F43F5E;
-      --brand-soft: rgba(244, 63, 94, 0.16);
-      --indigo: #818CF8;
-      --indigo-soft: rgba(129, 140, 248, 0.16);
-      --emerald: #34D399;
-      --emerald-soft: rgba(52, 211, 153, 0.15);
+      --brand: #FF5C7C;
+      --brand-container: rgba(244, 63, 94, 0.22);
+      --on-brand-container: #FFD9E0;
+      --blue: #818CF8;
+      --blue-soft: rgba(129, 140, 248, 0.20);
+      --green: #34D399;
+      --green-soft: rgba(52, 211, 153, 0.18);
       --amber: #FBBF24;
-      --amber-soft: rgba(251, 191, 36, 0.15);
-      --nav-bg: rgba(19, 24, 36, 0.94);
-      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
-      --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.45);
-      --shadow-nav: 0 16px 40px rgba(0, 0, 0, 0.65);
+      --amber-soft: rgba(251, 191, 36, 0.18);
+      --shadow-card: 0 6px 22px rgba(0, 0, 0, 0.38);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -113,113 +183,174 @@
       position: relative;
     }
 
+    .ios-only { display: none !important; }
+    .and-only { display: none !important; }
+    body.os-ios .ios-only { display: block !important; }
+    body.os-ios .ios-only-flex { display: flex !important; }
+    body.os-android .and-only { display: block !important; }
+    body.os-android .and-only-flex { display: flex !important; }
+    body.os-ios .and-only-flex { display: none !important; }
+    body.os-android .ios-only-flex { display: none !important; }
+
     @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .spin { animation: spin 0.9s linear infinite; display: inline-block; }
 
-    /* ========================================
-       1. LOGIN SCREEN (NATIVE SPLASH STYLE)
-       ======================================== */
-    .login-screen {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 24px 18px;
-      background: var(--bg-hero);
-      color: #fff;
-    }
-
-    .login-brand {
-      text-align: center;
-      margin-bottom: 26px;
-    }
-
-    .brand-avatar {
-      width: 78px;
-      height: 78px;
-      border-radius: 24px;
-      padding: 3px;
-      margin: 0 auto 14px auto;
-      background: linear-gradient(135deg, #F43F5E, #FBBF24);
-      box-shadow: 0 14px 32px rgba(225, 29, 72, 0.35);
-    }
-
-    .brand-avatar img {
-      width: 100%;
-      height: 100%;
-      border-radius: 21px;
-      object-fit: cover;
-      display: block;
-      background: #0F172A;
-    }
-
-    .login-brand h1 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.4px;
-      color: #fff;
-    }
-
     .gold-label {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 12.5px;
       font-weight: 800;
-      letter-spacing: 0.8px;
-      background: linear-gradient(110deg, #D97706 0%, #FBBF24 25%, #FEF9C3 48%, #F59E0B 72%, #FDE047 100%);
+      letter-spacing: 0.75px;
+      background: linear-gradient(110deg, #D97706 0%, #FBBF24 26%, #FEF9C3 48%, #F59E0B 72%, #FDE047 100%);
       background-size: 220% auto;
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
       animation: goldFlow 4s linear infinite;
-      margin-top: 3px;
     }
     @keyframes goldFlow { 0% { background-position: 0% center; } 100% { background-position: 220% center; } }
 
-    .login-sheet {
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 26px;
-      padding: 24px 20px;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    /* =====================================================================
+       1. LOGIN SCREEN WITH LIVE iOS / ANDROID PLATFORM SELECTOR
+       ===================================================================== */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(28px + env(safe-area-inset-top, 0px)) 18px calc(28px + env(safe-area-inset-bottom, 0px)) 18px;
+      background: linear-gradient(160deg, #0B0E1A 0%, #1E1434 55%, #421027 100%);
+      color: #fff;
     }
 
-    .field-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .login-brand {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .brand-avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      padding: 3px;
+      margin: 0 auto 14px auto;
+      background: linear-gradient(135deg, #FF375F, #FBBF24);
+      box-shadow: 0 14px 32px rgba(225, 29, 72, 0.38);
+      transition: border-radius 0.25s ease;
+    }
+    body.os-android .brand-avatar { border-radius: 26px; }
+    .brand-avatar img {
+      width: 100%; height: 100%; border-radius: inherit;
+      object-fit: cover; display: block; background: #0F172A;
+    }
+
+    .login-brand h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 22px; font-weight: 800; letter-spacing: -0.4px; color: #fff;
+    }
+
+    .login-card {
+      background: rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 26px;
+      padding: 22px 18px;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.4);
+    }
+
+    .os-picker-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: #FCD34D;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .os-switcher-login {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
       background: rgba(15, 23, 42, 0.55);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 15px;
-      padding: 13px 14px;
-      margin-bottom: 12px;
-      transition: 0.2s;
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      transition: border-radius 0.25s ease;
     }
-    .field-box:focus-within {
-      border-color: #F43F5E;
-      box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.22);
-    }
-    .field-box .material-symbols-rounded { color: #94A3B8; font-size: 20px; }
-    .field-box input {
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #fff;
-      font-size: 14.5px;
-      width: 100%;
-    }
-    .field-box input::placeholder { color: #94A3B8; }
+    body.os-android .os-switcher-login { border-radius: 99px; }
 
-    .btn-main {
+    .os-pick-btn {
+      height: 38px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    body.os-android .os-pick-btn { border-radius: 99px; }
+    .os-pick-btn.active {
+      background: #FFFFFF;
+      color: #0F172A;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    }
+    body.os-android .os-pick-btn.active {
+      background: #FFD9E0;
+      color: #3F0014;
+    }
+
+    .login-fields-ios {
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 15px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .login-field {
+      display: flex; align-items: center; gap: 10px;
+      padding: 13px 14px;
+    }
+    .login-field + .login-field {
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .login-field .material-symbols-rounded { color: #94A3B8; font-size: 20px; }
+    .login-field input {
+      background: transparent; border: none; outline: none;
+      color: #fff; font-size: 14.5px; width: 100%;
+    }
+    .login-field input::placeholder { color: #94A3B8; }
+
+    /* Android outlined login fields override */
+    body.os-android .login-fields-ios {
+      background: transparent; border: none; overflow: visible;
+    }
+    body.os-android .login-field {
+      background: rgba(0, 0, 0, 0.26);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      margin-bottom: 10px;
+    }
+    body.os-android .login-field:focus-within {
+      border-color: #FF5C7C;
+    }
+    body.os-android .login-field + .login-field {
+      border-top: 1.5px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-primary {
       width: 100%;
       height: 48px;
       border: none;
-      border-radius: 15px;
+      border-radius: var(--radius-btn);
       background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);
       color: #fff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 15px;
       font-weight: 700;
       display: flex;
@@ -227,80 +358,64 @@
       justify-content: center;
       gap: 8px;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.35);
-      transition: transform 0.15s ease, opacity 0.2s;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.32);
+      transition: transform 0.15s ease, opacity 0.2s, border-radius 0.25s;
     }
-    .btn-main:active { transform: scale(0.98); }
-    .btn-main:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
 
-    /* ========================================
-       2. TOP APP BAR
-       ======================================== */
+    /* =====================================================================
+       2. APP SHELL — ADAPTIVE TOP BAR (iOS FROSTED vs ANDROID M3)
+       ===================================================================== */
     .app-shell { display: none; }
 
     .top-bar {
       position: sticky;
       top: 0;
       z-index: 800;
-      background: var(--nav-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
+      background: var(--bg-elevated);
       padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px 16px;
+      transition: background 0.25s ease;
+    }
+    body.os-ios .top-bar {
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 0.5px solid var(--sep);
+    }
+    body.os-android .top-bar {
+      background: var(--bg-app);
+      border-bottom: none;
+      padding-bottom: 8px;
+    }
+
+    .top-bar-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .user-pill {
+    .top-brand-line {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
     }
 
-    .avatar-initials {
-      width: 38px;
-      height: 38px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, #E11D48, #9F1239);
+    .avatar-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand), #9F1239);
       color: #fff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 13.5px;
+      font-size: 12px;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 6px 14px rgba(225, 29, 72, 0.28);
     }
-
-    .user-meta { min-width: 0; }
-    .user-meta h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .user-meta span {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--emerald);
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .live-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #10B981;
-      display: inline-block;
-    }
+    body.os-android .avatar-badge { border-radius: 12px; }
 
     .top-actions {
       display: flex;
@@ -309,78 +424,117 @@
       flex-shrink: 0;
     }
 
-    .month-chip {
-      height: 34px;
-      padding: 0 26px 0 10px;
-      border-radius: 11px;
+    .month-select {
+      height: 32px;
+      padding: 0 24px 0 10px;
+      border-radius: 99px;
       background: var(--bg-soft);
-      border: 1px solid var(--border);
-      color: var(--text-main);
+      border: none;
+      color: var(--brand);
       font-size: 11.5px;
       font-weight: 700;
       outline: none;
-      max-width: 122px;
+      max-width: 124px;
       appearance: none;
       -webkit-appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23E11D48' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 7px center;
+      cursor: pointer;
+    }
+    body.os-android .month-select {
+      border-radius: 10px;
+      color: var(--text-main);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
     }
 
     .icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
       background: var(--bg-soft);
       color: var(--text-sub);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: 0.15s;
+      transition: transform 0.15s;
     }
-    .icon-btn:active { transform: scale(0.93); }
-    .icon-btn .material-symbols-rounded { font-size: 19px; }
+    body.os-android .icon-btn { border-radius: 10px; }
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn .material-symbols-rounded { font-size: 18px; }
 
-    /* MAIN CONTENT PADDING */
-    .content-wrap {
-      padding: 14px 14px 10px 14px;
+    .page-title-bar {
+      margin-top: 6px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
     }
+    .page-large-title {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+    body.os-android .page-large-title {
+      font-size: 21px;
+      letter-spacing: -0.35px;
+    }
+
+    /* =====================================================================
+       3. CONTENT CONTAINERS & ADAPTIVE CARDS
+       ===================================================================== */
+    .content-wrap { padding: 12px 16px 16px 16px; }
+    body.os-android .content-wrap { padding-bottom: 84px; }
 
     .tab-view { display: none; }
-    .tab-view.active {
-      display: block;
-      animation: tabSlide 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    .tab-view.active { display: block; animation: tabIn 0.22s ease; }
+    @keyframes tabIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .sec-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 0 10px 6px 10px;
+      margin-top: 14px;
     }
-    @keyframes tabSlide {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    body.os-android .sec-label { padding: 0 4px 7px 4px; }
+
+    .surface-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-card);
+    }
+    body.os-android .surface-card {
+      box-shadow: none;
+      border: 1px solid var(--border);
     }
 
-    /* ========================================
-       3. HERO PROGRESS RING CARD (DASHBOARD)
-       ======================================== */
+    /* HERO CARD: iOS Apple-Fitness White Widget vs Android M3 Expressive Tonal Hero */
     .hero-card {
-      background: var(--bg-hero);
-      color: #fff;
-      border-radius: var(--radius-xl);
-      padding: 20px;
-      margin-bottom: 14px;
-      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.22);
-      position: relative;
-      overflow: hidden;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-card);
     }
-    .hero-card::after {
-      content: '';
-      position: absolute;
-      width: 170px;
-      height: 170px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(244, 63, 94, 0.32), transparent 70%);
-      top: -55px;
-      right: -45px;
-      pointer-events: none;
+    body.os-android .hero-card {
+      background: var(--brand-container);
+      color: var(--on-brand-container);
+      border-radius: 28px;
+      box-shadow: none;
+    }
+    body.os-android.dark-mode .hero-card {
+      background: linear-gradient(140deg, #3A1022 0%, #1F1B38 100%);
+      color: #FFF1F2;
     }
 
     .hero-top {
@@ -388,597 +542,374 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      position: relative;
-      z-index: 2;
     }
+    body.os-ios .hero-top { flex-direction: row-reverse; }
 
-    .hero-text { flex: 1; min-width: 0; }
-    .hero-eyebrow {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: #FCD34D;
-      margin-bottom: 4px;
-    }
-    .hero-headline {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 20px;
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 8px;
-    }
-    .hero-pacing {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 5px 10px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 600;
-      color: #E2E8F0;
-    }
-
-    /* SVG Circular Progress Ring */
-    .ring-box {
-      position: relative;
-      width: 92px;
-      height: 92px;
-      flex-shrink: 0;
-    }
-    .ring-box svg {
-      transform: rotate(-90deg);
-      width: 92px;
-      height: 92px;
-    }
-    .ring-track { fill: none; stroke: rgba(255, 255, 255, 0.14); stroke-width: 8; }
+    .ring-box { position: relative; width: 88px; height: 88px; flex-shrink: 0; }
+    .ring-box svg { width: 88px; height: 88px; transform: rotate(-90deg); }
+    .ring-track { fill: none; stroke: rgba(120, 120, 128, 0.18); stroke-width: 8; }
+    body.os-android .ring-track { stroke: rgba(63, 0, 20, 0.12); }
+    body.os-android.dark-mode .ring-track { stroke: rgba(255, 255, 255, 0.16); }
     .ring-fill {
-      fill: none;
-      stroke: #34D399;
-      stroke-width: 8;
-      stroke-linecap: round;
-      stroke-dasharray: 238.76;
-      stroke-dashoffset: 238.76;
-      transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s;
+      fill: none; stroke: var(--brand); stroke-width: 8; stroke-linecap: round;
+      stroke-dasharray: 238.76; stroke-dashoffset: 238.76;
+      transition: stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s;
     }
     .ring-center {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
     }
-    .ring-pct { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: #fff; }
-    .ring-lbl { font-size: 9px; color: #94A3B8; text-transform: uppercase; font-weight: 600; }
+    .ring-pct { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 800; }
+    .ring-lbl { font-size: 9px; font-weight: 700; opacity: 0.65; text-transform: uppercase; }
 
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      position: relative;
-      z-index: 2;
+    .hero-info { flex: 1; min-width: 0; }
+    .hero-sub-lbl { font-size: 11.5px; font-weight: 600; opacity: 0.72; }
+    .hero-main-num { font-family: 'JetBrains Mono', monospace; font-size: 26px; font-weight: 800; margin: 2px 0 6px 0; line-height: 1.1; }
+    .pacing-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 99px;
+      font-size: 11px; font-weight: 700;
+      background: var(--green-soft); color: var(--green);
     }
-    .h-stat {
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 13px;
-      padding: 9px 10px;
-      text-align: center;
+    body.os-android .pacing-pill {
+      background: rgba(255, 255, 255, 0.52); color: var(--on-brand-container);
     }
-    .h-stat-val { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; color: #fff; }
-    .h-stat-lbl { font-size: 9.5px; color: #CBD5E1; margin-top: 2px; font-weight: 500; }
+    body.os-android.dark-mode .pacing-pill {
+      background: rgba(255, 255, 255, 0.14); color: #FCD34D;
+    }
 
-    /* QUICK ACTION STRIP */
-    .quick-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
+    /* 3 KPI STAT STRIP */
+    .kpi-3-ios {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-top: 14px; padding-top: 12px; border-top: 0.5px solid var(--sep); text-align: center;
     }
-    .quick-btn {
+    .kpi-3-and {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px;
+    }
+    .m3-stat-box {
+      background: var(--bg-card); border-radius: 20px; padding: 12px 8px;
+      text-align: center; border: 1px solid var(--border);
+    }
+    .m3-stat-box.tonal-green { background: var(--green-soft); border-color: transparent; color: var(--green); }
+    .m3-stat-box.tonal-amber { background: var(--amber-soft); border-color: transparent; color: var(--amber); }
+
+    /* iOS INSET GROUPED LIST */
+    .ios-group {
       background: var(--bg-card);
-      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 12px 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.15s ease;
-    }
-    .quick-btn:active { transform: scale(0.96); }
-    .q-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .q-icon.red { background: var(--brand-soft); color: var(--brand); }
-    .q-icon.green { background: var(--emerald-soft); color: var(--emerald); }
-    .q-icon.indigo { background: var(--indigo-soft); color: var(--indigo); }
-    .quick-btn span.q-txt { font-size: 11px; font-weight: 700; color: var(--text-main); text-align: center; }
-
-    /* SURFACE CARDS */
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow-sm);
-    }
-    .card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      gap: 8px;
-    }
-    .card-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-    .card-title .material-symbols-rounded { font-size: 20px; color: var(--brand); }
-    .card-pill {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-sub);
-      background: var(--bg-soft);
-      padding: 4px 10px;
-      border-radius: 99px;
-    }
-
-    /* ========================================
-       4. VISITS LIST (NATIVE CARD FEED)
-       ======================================== */
-    .search-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 13px;
-      margin-bottom: 12px;
-    }
-    .search-pill .material-symbols-rounded { color: var(--text-muted); font-size: 19px; }
-    .search-pill input {
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--text-main);
-      font-size: 13.5px;
-      width: 100%;
-    }
-
-    .visit-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px;
-      border-radius: 15px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      margin-bottom: 9px;
-    }
-    .visit-idx {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: var(--bg-card);
-      color: var(--brand);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-    }
-    .visit-info { flex: 1; min-width: 0; }
-    .visit-store {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-main);
-      white-space: nowrap;
       overflow: hidden;
-      text-overflow: ellipsis;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-card);
     }
-    .visit-date {
-      font-size: 11px;
-      color: var(--text-sub);
-      margin-top: 2px;
+    .ios-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 11px;
+      padding: 12px 14px; position: relative; cursor: pointer;
     }
-    .visit-photo-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 99px;
-      flex-shrink: 0;
+    .ios-row + .ios-row::before {
+      content: ''; position: absolute; top: 0; left: 54px; right: 0;
+      height: 0.5px; background: var(--sep);
     }
+    .ios-icon-sq {
+      width: 30px; height: 30px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; flex-shrink: 0;
+    }
+    .ios-icon-sq .material-symbols-rounded { font-size: 18px; }
 
-    /* ========================================
-       5. NEW VISIT TAB (SMART GPS + STORE SHEET + DUAL CAMERA)
-       ======================================== */
-    .gps-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--emerald-soft);
-      border: 1px solid rgba(16, 185, 129, 0.28);
-      border-radius: 15px;
-      padding: 11px 13px;
-      margin-bottom: 14px;
-    }
-    .gps-banner-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .gps-banner-left .material-symbols-rounded { color: var(--emerald); font-size: 22px; flex-shrink: 0; }
-    .gps-title { font-size: 12px; font-weight: 700; color: var(--text-main); }
-    .gps-sub { font-size: 10.5px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .gps-btn {
-      border: none;
-      background: var(--emerald);
-      color: #fff;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 7px 11px;
-      border-radius: 10px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .picker-trigger {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    /* ANDROID TONAL ACTION BANNER */
+    .m3-tonal-banner {
       background: var(--bg-soft);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 15px;
-      padding: 13px 14px;
-      margin-bottom: 14px;
+      border-radius: 20px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
       cursor: pointer;
-      text-align: left;
-      color: var(--text-main);
     }
-    .picker-trigger-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .picker-trigger-left .material-symbols-rounded { color: var(--brand); font-size: 22px; }
-    .picker-label-small { font-size: 10px; font-weight: 700; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.6px; }
-    .picker-val { font-size: 14px; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* =====================================================================
+       4. SEARCH, VISITS LIST & GALLERY
+       ===================================================================== */
+    .search-box {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--bg-soft);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+    }
+    body.os-android .search-box { border-radius: 99px; padding: 10px 16px; }
+    .search-box .material-symbols-rounded { color: var(--text-muted); font-size: 19px; }
+    .search-box input {
+      background: transparent; border: none; outline: none;
+      color: var(--text-main); font-size: 14px; width: 100%;
+    }
+
+    /* Visits list adapts: iOS grouped inset vs Android elevated cards */
+    body.os-ios .visits-feed {
+      background: var(--bg-card); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-card);
+    }
+    .visit-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 11px;
+      padding: 12px 14px; position: relative;
+    }
+    body.os-ios .visit-item + .visit-item::before {
+      content: ''; position: absolute; top: 0; left: 56px; right: 0;
+      height: 0.5px; background: var(--sep);
+    }
+    body.os-android .visit-item {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 20px; margin-bottom: 9px; padding: 13px 15px;
+    }
+
+    .visit-num {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--brand-container); color: var(--on-brand-container);
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    body.os-android .visit-num { border-radius: 13px; }
+
+    .visit-meta { flex: 1; min-width: 0; }
+    .visit-store { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .visit-date { font-size: 11px; color: var(--text-sub); margin-top: 2px; }
+    .visit-photo-tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 99px; flex-shrink: 0;
+      background: var(--green-soft); color: var(--green);
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .visit-photo-tag.zero { background: var(--bg-soft); color: var(--text-sub); }
+
+    /* =====================================================================
+       5. NEW VISIT FORM (OPTIONAL PHOTO + SMART GPS + 35 STORES)
+       ===================================================================== */
+    .gps-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--green-soft);
+      border-radius: var(--radius-card);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .gps-btn {
+      border: none; border-radius: var(--radius-btn);
+      background: var(--green); color: #fff;
+      font-size: 11.5px; font-weight: 700; padding: 7px 12px;
+      cursor: pointer; flex-shrink: 0;
+    }
+
+    .store-trigger {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--bg-card); border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-card); padding: 13px 15px;
+      margin-bottom: 12px; cursor: pointer; text-align: left; color: var(--text-main);
+    }
 
     .camera-stage {
-      width: 100%;
-      height: 210px;
-      border-radius: 18px;
-      border: 2px dashed rgba(225, 29, 72, 0.35);
-      background: var(--bg-soft);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
-      margin-bottom: 10px;
-      cursor: pointer;
+      width: 100%; height: 205px; border-radius: var(--radius-card);
+      border: 1.5px dashed var(--border-strong);
+      background: var(--bg-card);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      overflow: hidden; position: relative; margin-bottom: 10px; cursor: pointer;
     }
-    .camera-stage img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-    }
+    body.os-android .camera-stage { background: var(--bg-soft); border-style: solid; border-color: transparent; }
+    .camera-stage img { width: 100%; height: 100%; object-fit: cover; display: none; }
+
     .photo-size-badge {
-      position: absolute;
-      bottom: 10px;
-      right: 10px;
-      background: rgba(15, 23, 42, 0.82);
-      color: #34D399;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 99px;
+      position: absolute; bottom: 10px; right: 10px;
+      background: rgba(15, 23, 42, 0.84); color: #34D399;
+      font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 99px;
       display: none;
     }
     .photo-clear-btn {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
+      position: absolute; top: 10px; right: 10px;
+      width: 32px; height: 32px; border-radius: 50%;
       border: 1px solid rgba(255,255,255,0.22);
-      background: rgba(15, 23, 42, 0.84);
-      color: #fff;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 3;
+      background: rgba(15, 23, 42, 0.84); color: #fff;
+      display: none; align-items: center; justify-content: center; cursor: pointer; z-index: 3;
     }
-    .photo-clear-btn .material-symbols-rounded { font-size: 18px; }
 
-    .dual-photo-btns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin-bottom: 16px;
-    }
+    .dual-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 14px; }
     .btn-soft {
-      height: 40px;
-      border-radius: 12px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-soft);
-      color: var(--text-main);
-      font-size: 12.5px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      cursor: pointer;
+      height: 42px; border-radius: var(--radius-btn);
+      border: 1px solid var(--border); background: var(--bg-card);
+      color: var(--text-main); font-size: 13px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
     }
+    body.os-android .btn-soft { background: var(--bg-soft); border-color: transparent; }
     .btn-soft .material-symbols-rounded { font-size: 18px; color: var(--brand); }
 
-    /* ========================================
-       6. GALLERY TAB
-       ======================================== */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
+    /* GALLERY */
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .photo-tile {
-      background: var(--bg-soft);
+      background: var(--bg-card); border-radius: var(--radius-card);
+      overflow: hidden; cursor: pointer; box-shadow: var(--shadow-card);
       border: 1px solid var(--border);
-      border-radius: 15px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.15s;
     }
-    .photo-tile:active { transform: scale(0.97); }
-    .photo-tile img {
-      width: 100%;
-      height: 132px;
-      object-fit: cover;
-      display: block;
-      background: #1E293B;
-    }
-    .photo-tile-meta {
-      padding: 8px 10px;
-    }
-    .photo-tile-store {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .photo-tile img { width: 100%; height: 132px; object-fit: cover; display: block; background: #1E293B; }
+    .photo-tile-meta { padding: 9px 10px; }
+    .photo-tile-store { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* ========================================
-       7. LEADERBOARD PODIUM + LIST
-       ======================================== */
-    .podium-wrap {
-      display: grid;
-      grid-template-columns: 1fr 1.12fr 1fr;
-      gap: 8px;
-      align-items: end;
-      margin-bottom: 16px;
-      padding-top: 8px;
-    }
+    /* LEADERBOARD */
+    .podium-3 { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 8px; align-items: end; margin-bottom: 14px; }
     .podium-card {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 8px;
-      text-align: center;
+      background: var(--bg-card); border-radius: var(--radius-card);
+      padding: 12px 6px; text-align: center; border: 1px solid var(--border);
     }
-    .podium-card.p-first {
-      background: linear-gradient(160deg, rgba(245, 158, 11, 0.18), rgba(225, 29, 72, 0.10));
-      border-color: rgba(245, 158, 11, 0.45);
-      padding-top: 16px;
-      padding-bottom: 16px;
+    body.os-android .podium-card { background: var(--bg-soft); border-color: transparent; }
+    .podium-card.first {
+      background: var(--amber-soft); border-color: var(--amber);
+      padding: 16px 6px;
     }
-    .podium-medal { font-size: 22px; margin-bottom: 4px; }
-    .podium-name { font-size: 11px; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .podium-val { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 800; color: var(--brand); margin-top: 3px; }
-    .podium-pct { font-size: 10px; font-weight: 700; color: var(--emerald); }
-
+    body.os-ios .rank-feed {
+      background: var(--bg-card); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-card);
+    }
     .rank-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 11px 13px;
-      border-radius: 14px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; position: relative;
     }
-    .rank-row.me {
-      background: var(--brand-soft);
-      border-color: rgba(225, 29, 72, 0.45);
+    body.os-ios .rank-row + .rank-row::before {
+      content: ''; position: absolute; top: 0; left: 46px; right: 0; height: 0.5px; background: var(--sep);
     }
+    body.os-android .rank-row {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 18px; margin-bottom: 8px;
+    }
+    .rank-row.me { background: var(--brand-container); }
 
-    /* ========================================
-       8. NATIVE BOTTOM NAVIGATION WITH RAISED FAB
-       ======================================== */
-    .bottom-nav {
+    /* =====================================================================
+       6. ADAPTIVE BOTTOM NAVIGATION (iOS TAB BAR vs ANDROID M3 BAR + FAB)
+       ===================================================================== */
+    /* iOS Frosted Tab Bar */
+    .ios-tabbar {
       position: fixed;
-      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 20px);
-      max-width: 456px;
-      height: 66px;
-      background: var(--nav-bg);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--border-strong);
-      border-radius: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      box-shadow: var(--shadow-nav);
+      bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px;
+      height: calc(64px + env(safe-area-inset-bottom, 0px));
+      padding: 6px 6px env(safe-area-inset-bottom, 0px) 6px;
+      background: var(--bg-elevated);
+      backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px);
+      border-top: 0.5px solid var(--sep);
+      align-items: center; justify-content: space-around;
       z-index: 950;
-      padding: 0 6px;
     }
-
-    .bnav-btn {
-      flex: 1;
-      height: 100%;
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      font-size: 9.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: color 0.18s;
+    .ios-tab-btn {
+      flex: 1; height: 100%; background: none; border: none;
+      color: var(--text-muted); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 2px;
+      font-size: 10px; font-weight: 500; cursor: pointer;
     }
-    .bnav-btn .material-symbols-rounded { font-size: 22px; }
-    .bnav-btn.active { color: var(--brand); }
+    .ios-tab-btn .material-symbols-rounded { font-size: 24px; }
+    .ios-tab-btn.active { color: var(--brand); font-weight: 600; }
+    .ios-tab-btn.ios-add-tab .material-symbols-rounded { color: var(--brand); font-size: 30px; }
+    .ios-tab-btn.ios-add-tab span:last-child { color: var(--brand); font-weight: 700; }
 
-    .bnav-btn.fab-center {
-      flex: 0 0 58px;
-      height: 58px;
-      margin-top: -24px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #E11D48 0%, #9F1239 100%);
-      color: #fff;
-      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.45);
-      border: 3px solid var(--bg-app);
-    }
-    .bnav-btn.fab-center .material-symbols-rounded { font-size: 26px; }
-
-    /* ========================================
-       9. BOTTOM SHEETS & LIGHTBOX & TOAST
-       ======================================== */
-    .overlay {
+    /* Android M3 Navigation Bar + Extended FAB */
+    .m3-navbar {
       position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 2000;
+      bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px;
+      height: calc(70px + env(safe-area-inset-bottom, 0px));
+      padding: 8px 8px env(safe-area-inset-bottom, 0px) 8px;
+      background: var(--bg-elevated);
+      align-items: center; justify-content: space-around;
+      z-index: 950;
+      box-shadow: 0 -2px 14px rgba(0, 0, 0, 0.06);
+    }
+    .m3-nav-btn {
+      flex: 1; height: 100%; background: none; border: none;
+      color: var(--text-sub); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 3px;
+      font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .m3-nav-pill {
+      width: 60px; height: 32px; border-radius: 99px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s ease;
+    }
+    .m3-nav-btn .material-symbols-rounded { font-size: 22px; }
+    .m3-nav-btn.active { color: var(--text-main); font-weight: 700; }
+    .m3-nav-btn.active .m3-nav-pill {
+      background: var(--brand-container);
+      color: var(--on-brand-container);
+    }
+
+    .m3-fab {
+      position: fixed;
+      right: max(16px, calc(50% - 224px));
+      bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      z-index: 960;
+      height: 54px; padding: 0 20px; border-radius: 16px; border: none;
+      background: var(--brand); color: #fff;
+      font-size: 14px; font-weight: 700;
+      align-items: center; gap: 8px; cursor: pointer;
+      box-shadow: 0 10px 26px rgba(200, 30, 75, 0.40);
+      transition: transform 0.15s ease;
+    }
+    .m3-fab:active { transform: scale(0.95); }
+    .m3-fab.fab-hidden { display: none !important; }
+
+    /* =====================================================================
+       7. SHEETS, LIGHTBOX, SKELETON & TOAST
+       ===================================================================== */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      display: none; align-items: flex-end; justify-content: center; z-index: 2000;
     }
     .sheet {
-      background: var(--bg-card);
-      color: var(--text-main);
+      background: var(--bg-card); color: var(--text-main);
       border-radius: 26px 26px 0 0;
       padding: 14px 18px calc(24px + env(safe-area-inset-bottom, 0px)) 18px;
-      width: 100%;
-      max-width: 480px;
-      max-height: 84vh;
-      overflow-y: auto;
+      width: 100%; max-width: 480px; max-height: 85vh; overflow-y: auto;
       animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-    .sheet-handle {
-      width: 42px;
-      height: 4px;
-      border-radius: 99px;
-      background: var(--border-strong);
-      margin: 0 auto 14px auto;
-    }
+    .sheet-handle { width: 40px; height: 4px; border-radius: 99px; background: var(--border-strong); margin: 0 auto 14px auto; }
 
-    .store-opt-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 13px;
-      border-radius: 13px;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      margin-bottom: 7px;
-      cursor: pointer;
+    .store-opt {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 13px; border-radius: 13px; border: 1px solid var(--border);
+      background: var(--bg-soft); margin-bottom: 7px; cursor: pointer;
     }
-    .store-opt-item.selected {
-      border-color: var(--brand);
-      background: var(--brand-soft);
-    }
+    .store-opt.selected { border-color: var(--brand); background: var(--brand-container); }
 
     .sheet-input {
-      width: 100%;
-      background: var(--bg-soft);
-      border: 1px solid var(--border-strong);
-      color: var(--text-main);
-      border-radius: 13px;
-      padding: 12px 14px;
-      font-size: 14px;
-      outline: none;
-      margin-bottom: 10px;
+      width: 100%; background: var(--bg-soft); border: 1px solid var(--border-strong);
+      color: var(--text-main); border-radius: 13px; padding: 12px 14px;
+      font-size: 14px; outline: none; margin-bottom: 10px;
+    }
+
+    .os-switcher-sheet {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--bg-soft); padding: 4px; border-radius: 14px; margin-bottom: 16px;
+    }
+    .os-sheet-btn {
+      height: 38px; border: none; border-radius: 10px; background: transparent;
+      color: var(--text-sub); font-size: 13px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .os-sheet-btn.active {
+      background: var(--bg-card); color: var(--brand);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
 
     .skeleton {
       background: linear-gradient(90deg, var(--bg-soft) 25%, rgba(148,163,184,0.16) 50%, var(--bg-soft) 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite;
-      border-radius: 14px;
+      background-size: 200% 100%; animation: shimmer 1.4s infinite; border-radius: 14px;
     }
     @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
 
-    .empty-box {
-      text-align: center;
-      padding: 32px 14px;
-      color: var(--text-sub);
-      font-size: 13px;
-      grid-column: 1 / -1;
-    }
+    .empty-box { text-align: center; padding: 32px 14px; color: var(--text-sub); font-size: 13px; grid-column: 1 / -1; }
     .empty-box .material-symbols-rounded { font-size: 38px; color: var(--text-muted); display: block; margin-bottom: 6px; }
 
     #toastStack {
-      position: fixed;
-      top: calc(14px + env(safe-area-inset-top, 0px));
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 28px);
-      max-width: 390px;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      pointer-events: none;
+      position: fixed; top: calc(14px + env(safe-area-inset-top, 0px));
+      left: 50%; transform: translateX(-50%); width: calc(100% - 28px); max-width: 390px;
+      z-index: 9999; display: flex; flex-direction: column; gap: 7px; pointer-events: none;
     }
     .toast {
-      background: #0F172A;
-      color: #fff;
-      padding: 11px 14px;
-      border-radius: 14px;
-      font-size: 12.5px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
-      border-left: 4px solid #6366F1;
+      background: #0F172A; color: #fff; padding: 11px 14px; border-radius: 14px;
+      font-size: 12.5px; font-weight: 600; display: flex; align-items: center; gap: 9px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35); border-left: 4px solid #6366F1;
       animation: toastDrop 0.22s ease;
     }
     .toast.success { border-left-color: #10B981; }
@@ -986,62 +917,88 @@
     @keyframes toastDrop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
-<body>
+<body class="os-ios">
 
 <div class="app-frame">
 
-  <!-- 1. GİRİŞ EKRANI -->
+  <!-- ==================== 1. GİRİŞ EKRANI ==================== -->
   <div class="login-screen" id="loginScreen">
     <div class="login-brand">
       <div class="brand-avatar">
         <img src="https://drive.google.com/thumbnail?id=1vkddz2JLZrm5ua7aY807Fzo1PbECexEy&sz=w500" referrerpolicy="no-referrer" alt="Baku Electronics">
       </div>
       <h1>PSD Mağaza Ziyarət</h1>
-      <div class="gold-label">Performance Management</div>
+      <div class="gold-label" style="font-size: 12.5px; margin-top: 3px;">Performance Management</div>
       <p style="font-size: 11.5px; color: #94A3B8; margin-top: 6px;">Əməkdaş Mobil Kabineti</p>
     </div>
 
-    <div class="login-sheet">
-      <div class="field-box">
-        <span class="material-symbols-rounded">person</span>
-        <input type="text" id="loginUsername" placeholder="İstifadəçi adı (Ad Soyad)" autocomplete="username">
+    <div class="login-card">
+      <div class="os-picker-label">Cihaz Dizaynını Seçin</div>
+      <div class="os-switcher-login">
+        <button type="button" class="os-pick-btn active" id="loginPickIos" onclick="setPlatform('ios', true)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.96 1.07.08 2.15-.53 2.82-1.34z"/></svg>
+          iOS (iPhone)
+        </button>
+        <button type="button" class="os-pick-btn" id="loginPickAndroid" onclick="setPlatform('android', true)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 00-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.08 10.95 2.5 13.45 2.5 16.35h19c0-2.9-1.58-5.4-3.9-6.87zM8.5 13.75a1 1 0 110-2 1 1 0 010 2zm7 0a1 1 0 110-2 1 1 0 010 2z"/></svg>
+          Android
+        </button>
       </div>
-      <div class="field-box" style="margin-bottom: 18px;">
-        <span class="material-symbols-rounded">lock</span>
-        <input type="password" id="loginPassword" placeholder="Şifrə" autocomplete="current-password" onkeyup="if(event.key==='Enter') handleLogin()">
-      </div>
-      <button class="btn-main" id="btnLogin" onclick="handleLogin()">
-        <span class="material-symbols-rounded">login</span> Kabinetə Daxil Ol
-      </button>
-    </div>
-  </div>
 
-  <!-- 2. ƏSAS MOBİL TƏTBİQ -->
-  <div class="app-shell" id="appShell">
-
-    <!-- ÜST APP BAR -->
-    <header class="top-bar">
-      <div class="user-pill">
-        <div class="avatar-initials" id="userInitials">BE</div>
-        <div class="user-meta">
-          <h3 id="currentEmpName">Əməkdaş</h3>
-          <span><i class="live-dot"></i> Aktiv sessiya</span>
+      <div class="login-fields-ios">
+        <div class="login-field">
+          <span class="material-symbols-rounded">person</span>
+          <input type="text" id="loginUsername" placeholder="İstifadəçi adı (Ad Soyad)" autocomplete="username">
+        </div>
+        <div class="login-field">
+          <span class="material-symbols-rounded">lock</span>
+          <input type="password" id="loginPassword" placeholder="Şifrə" autocomplete="current-password" onkeyup="if(event.key==='Enter') handleLogin()">
         </div>
       </div>
 
-      <div class="top-actions">
-        <select id="empMonthSelect" class="month-chip" onchange="loadEmployeeCabinetData()">
-          <option value="">Aylar...</option>
-        </select>
-        <button class="icon-btn" onclick="openSheet('installSheet')" title="Telefona quraşdır">
-          <span class="material-symbols-rounded">install_mobile</span>
-        </button>
-        <button class="icon-btn" onclick="toggleDarkMode()" title="Gecə / Gündüz">
-          <span class="material-symbols-rounded" id="themeIcon">dark_mode</span>
-        </button>
-        <button class="icon-btn" onclick="openSheet('profileSheet')" title="Profil və Ayarlar">
-          <span class="material-symbols-rounded">tune</span>
-        </button>
+      <button class="btn-primary" id="btnLogin" onclick="handleLogin()">
+        <span class="material-symbols-rounded">login</span> Kabinetə Daxil Ol
+      </button>
+
+      <div style="text-align:center; font-size:11px; color:rgba(255,255,255,0.52); margin-top:12px;" id="loginOsHint">
+        iOS Cupertino dizaynı seçildi
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. ƏSAS MOBİL TƏTBİQ ==================== -->
+  <div class="app-shell" id="appShell">
+
+    <!-- ADAPTİV ÜST BAR -->
+    <header class="top-bar">
+      <div class="top-bar-row">
+        <div class="top-brand-line">
+          <div class="avatar-badge" id="userInitials">BE</div>
+          <div style="min-width:0;">
+            <div class="gold-label" style="font-size: 9.5px; line-height: 1.2;">PERFORMANCE MANAGEMENT</div>
+            <div id="currentEmpName" style="font-size: 12px; font-weight: 700; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Əməkdaş</div>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <select id="empMonthSelect" class="month-select" onchange="loadEmployeeCabinetData()">
+            <option value="">Aylar...</option>
+          </select>
+          <button class="icon-btn" onclick="openSheet('installSheet')" title="Telefona quraşdır">
+            <span class="material-symbols-rounded">install_mobile</span>
+          </button>
+          <button class="icon-btn" onclick="toggleDarkMode()" title="Gecə / Gündüz">
+            <span class="material-symbols-rounded" id="themeIcon">dark_mode</span>
+          </button>
+          <button class="icon-btn" onclick="openSheet('profileSheet')" title="Ayarlar və Dizayn">
+            <span class="material-symbols-rounded">tune</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="page-title-bar">
+        <div class="page-large-title" id="dynamicPageTitle">Salam!</div>
+        <span class="mono" style="font-size:11px; font-weight:700; color:var(--text-muted);" id="headerOsTag">iOS</span>
       </div>
     </header>
 
@@ -1050,16 +1007,21 @@
 
       <!-- TAB 1: ANA PANEL -->
       <section id="dashboardTab" class="tab-view active">
+
+        <!-- HERO WIDGET (iOS Ring Widget / Android M3 Hero) -->
         <div class="hero-card">
           <div class="hero-top">
-            <div class="hero-text">
-              <div class="hero-eyebrow">Performance Management</div>
-              <div class="hero-headline" id="heroGreeting">Salam!</div>
-              <div class="hero-pacing">
-                <span class="material-symbols-rounded" style="font-size:14px; color:#FCD34D;">trending_up</span>
-                <span id="heroPacingText">Proqnoz hesablanır...</span>
+            <div class="hero-info">
+              <div class="hero-sub-lbl">Aylıq Ziyarət İcrası</div>
+              <div class="hero-main-num">
+                <span id="heroVisitsVal">0</span><span style="font-size:15px; opacity:0.6; font-weight:600;"> / <span id="heroTargetVal">0</span></span>
+              </div>
+              <div class="pacing-pill">
+                <span class="material-symbols-rounded" style="font-size:14px;">trending_up</span>
+                <span id="heroPacingText">Hesablanır...</span>
               </div>
             </div>
+
             <div class="ring-box">
               <svg viewBox="0 0 88 88">
                 <circle class="ring-track" cx="44" cy="44" r="38"></circle>
@@ -1072,55 +1034,80 @@
             </div>
           </div>
 
-          <div class="hero-stats">
-            <div class="h-stat">
-              <div class="h-stat-val" id="empKpiTarget">0</div>
-              <div class="h-stat-lbl">Hədəf</div>
+          <!-- iOS inline 3 stats -->
+          <div class="kpi-3-ios ios-only-flex" style="display:grid !important;" id="iosHeroStats">
+            <div><div class="mono" style="font-size:16px; font-weight:800;" id="iosKpiTarget">0</div><div style="font-size:10px; color:var(--text-sub); margin-top:2px;">Hədəf</div></div>
+            <div><div class="mono" style="font-size:16px; font-weight:800; color:var(--green);" id="iosKpiVisits">0</div><div style="font-size:10px; color:var(--text-sub); margin-top:2px;">Faktiki</div></div>
+            <div><div class="mono" style="font-size:16px; font-weight:800; color:var(--amber);" id="iosKpiRemain">0</div><div style="font-size:10px; color:var(--text-sub); margin-top:2px;">Qalan</div></div>
+          </div>
+        </div>
+
+        <!-- ANDROID 3 tonal KPI cards -->
+        <div class="kpi-3-and and-only" id="andHeroStats" style="display:grid;">
+          <div class="m3-stat-box"><div class="mono" style="font-size:18px; font-weight:800;" id="andKpiTarget">0</div><div style="font-size:10.5px; color:var(--text-sub); margin-top:2px;">Hədəf</div></div>
+          <div class="m3-stat-box tonal-green"><div class="mono" style="font-size:18px; font-weight:800;" id="andKpiVisits">0</div><div style="font-size:10.5px; font-weight:700; margin-top:2px;">Faktiki</div></div>
+          <div class="m3-stat-box tonal-amber"><div class="mono" style="font-size:18px; font-weight:800;" id="andKpiRemain">0</div><div style="font-size:10.5px; font-weight:700; margin-top:2px;">Qalan</div></div>
+        </div>
+
+        <!-- iOS GROUPED QUICK ACTIONS -->
+        <div class="ios-only">
+          <div class="sec-label">Sürətli Əməliyyatlar</div>
+          <div class="ios-group">
+            <div class="ios-row" onclick="switchTab('addVisitTab')">
+              <div style="display:flex; align-items:center; gap:11px;">
+                <div class="ios-icon-sq" style="background:var(--brand);"><span class="material-symbols-rounded">add_a_photo</span></div>
+                <div><div style="font-size:14px; font-weight:600;">Yeni Ziyarət Qeyd Et</div><div style="font-size:11px; color:var(--text-sub);">Şəkil ilə və ya şəkilsiz göndər</div></div>
+              </div>
+              <span class="material-symbols-rounded" style="color:var(--text-muted); font-size:20px;">chevron_right</span>
             </div>
-            <div class="h-stat">
-              <div class="h-stat-val" id="empKpiVisits" style="color:#34D399;">0</div>
-              <div class="h-stat-lbl">Faktiki</div>
+            <div class="ios-row" onclick="switchTab('addVisitTab'); detectNearestStore();">
+              <div style="display:flex; align-items:center; gap:11px;">
+                <div class="ios-icon-sq" style="background:var(--green);"><span class="material-symbols-rounded">near_me</span></div>
+                <div><div style="font-size:14px; font-weight:600;">Yaxın Mağazanı Tap</div><div style="font-size:11px; color:var(--text-sub);">GPS ilə avtomatik filial seçimi</div></div>
+              </div>
+              <span class="material-symbols-rounded" style="color:var(--text-muted); font-size:20px;">chevron_right</span>
             </div>
-            <div class="h-stat">
-              <div class="h-stat-val" id="empKpiRemain" style="color:#FCD34D;">0</div>
-              <div class="h-stat-lbl">Qalan</div>
+            <div class="ios-row" onclick="loadEmployeeCabinetData(true)">
+              <div style="display:flex; align-items:center; gap:11px;">
+                <div class="ios-icon-sq" style="background:var(--blue);"><span class="material-symbols-rounded">sync</span></div>
+                <div><div style="font-size:14px; font-weight:600;">Məlumatları Yenilə</div><div style="font-size:11px; color:var(--text-sub);">Google Sheets ilə sinxronlaşdır</div></div>
+              </div>
+              <span class="material-symbols-rounded" style="color:var(--text-muted); font-size:20px;">chevron_right</span>
             </div>
           </div>
         </div>
 
-        <!-- SÜRƏTLİ KEÇİDLƏR -->
-        <div class="quick-strip">
-          <button class="quick-btn" onclick="switchTab('addVisitTab')">
-            <div class="q-icon red"><span class="material-symbols-rounded">add_a_photo</span></div>
-            <span class="q-txt">Yeni Ziyarət</span>
-          </button>
-          <button class="quick-btn" onclick="switchTab('addVisitTab'); detectNearestStore();">
-            <div class="q-icon green"><span class="material-symbols-rounded">near_me</span></div>
-            <span class="q-txt">Yaxın Mağaza</span>
-          </button>
-          <button class="quick-btn" onclick="loadEmployeeCabinetData(true)">
-            <div class="q-icon indigo"><span class="material-symbols-rounded">sync</span></div>
-            <span class="q-txt">Yenilə</span>
-          </button>
+        <!-- ANDROID TONAL QUICK BANNER -->
+        <div class="and-only">
+          <div class="m3-tonal-banner" onclick="switchTab('addVisitTab'); detectNearestStore();">
+            <div style="display:flex; align-items:center; gap:11px;">
+              <div style="width:38px; height:38px; border-radius:12px; background:var(--green-soft); color:var(--green); display:flex; align-items:center; justify-content:center;">
+                <span class="material-symbols-rounded">near_me</span>
+              </div>
+              <div>
+                <div style="font-size:13.5px; font-weight:700;">Yaxın Mağazanı Avtomatik Tap</div>
+                <div style="font-size:11px; color:var(--text-sub);">GPS ilə ən yaxın filialı seçib ziyarətə başla</div>
+              </div>
+            </div>
+            <span class="material-symbols-rounded" style="color:var(--text-sub);">arrow_forward</span>
+          </div>
         </div>
 
-        <!-- GÜNLÜK DİNAMİKA -->
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title"><span class="material-symbols-rounded">show_chart</span> Günlük Ziyarət Dinamikası</div>
-            <span class="card-pill mono" id="dashMonthTag">-</span>
+        <!-- CHARTS -->
+        <div class="sec-label">Günlük Ziyarət Dinamikası</div>
+        <div class="surface-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="font-size:13px; font-weight:700;">Aylıq Gedişat</span>
+            <span class="mono" style="font-size:11px; color:var(--text-sub); background:var(--bg-soft); padding:3px 9px; border-radius:99px;" id="dashMonthTag">-</span>
           </div>
-          <div style="height: 155px; position: relative;">
+          <div style="height: 150px; position: relative;">
             <canvas id="empDailyTrendChart"></canvas>
           </div>
         </div>
 
-        <!-- HƏDƏF TƏRƏQQİSİ -->
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title"><span class="material-symbols-rounded" style="color:var(--emerald);">bar_chart</span> Aylıq Hədəf İcrası</div>
-          </div>
-          <div style="height: 120px; position: relative;">
+        <div class="sec-label">Hədəf Tərəqqisi</div>
+        <div class="surface-card">
+          <div style="height: 112px; position: relative;">
             <canvas id="empProgressChart"></canvas>
           </div>
         </div>
@@ -1128,143 +1115,125 @@
 
       <!-- TAB 2: ZİYARƏT TARİXÇƏSİ -->
       <section id="visitsTab" class="tab-view">
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title"><span class="material-symbols-rounded">history</span> Ziyarət Tarixçəm</div>
-            <span class="card-pill mono" id="visitsCountPill">0 ziyarət</span>
-          </div>
-          <div class="search-pill">
-            <span class="material-symbols-rounded">search</span>
-            <input type="text" id="visitsSearch" placeholder="Mağaza adı ilə axtar..." oninput="filterVisitsList(this.value)">
-          </div>
-          <div id="empVisitsList">
-            <div class="skeleton" style="height: 58px; margin-bottom: 8px;"></div>
-            <div class="skeleton" style="height: 58px;"></div>
-          </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span style="font-size:12px; font-weight:600; color:var(--text-sub);">Seçilmiş ay üzrə siyahı</span>
+          <span class="mono" style="font-size:11.5px; font-weight:700; color:var(--brand); background:var(--brand-container); padding:4px 10px; border-radius:99px;" id="visitsCountPill">0 ziyarət</span>
+        </div>
+        <div class="search-box">
+          <span class="material-symbols-rounded">search</span>
+          <input type="text" id="visitsSearch" placeholder="Mağaza adı ilə axtar..." oninput="filterVisitsList(this.value)">
+        </div>
+        <div class="visits-feed" id="empVisitsList">
+          <div class="skeleton" style="height:58px; margin-bottom:8px;"></div>
+          <div class="skeleton" style="height:58px;"></div>
         </div>
       </section>
 
-      <!-- TAB 3: YENİ ZİYARƏT (KAMERA + QALEREYA + AĞILLI GPS) -->
+      <!-- TAB 3: YENİ ZİYARƏT (ŞƏKİL İSTƏYƏ BAĞLI) -->
       <section id="addVisitTab" class="tab-view">
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title"><span class="material-symbols-rounded">photo_camera</span> Yeni Ziyarət Qeydi</div>
-          </div>
-
-          <!-- GPS & YAXIN MAĞAZA -->
-          <div class="gps-banner">
-            <div class="gps-banner-left">
-              <span class="material-symbols-rounded">my_location</span>
-              <div style="min-width:0;">
-                <div class="gps-title" id="gpsTitle">Ağıllı GPS Mövqe</div>
-                <div class="gps-sub mono" id="gpsSub">Yaxın mağazanı tapmaq üçün toxunun</div>
-              </div>
+        <div class="gps-card">
+          <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+            <span class="material-symbols-rounded" style="color:var(--green); font-size:22px; flex-shrink:0;">my_location</span>
+            <div style="min-width:0;">
+              <div style="font-size:12.5px; font-weight:700;" id="gpsTitle">Ağıllı GPS Mövqe</div>
+              <div class="mono" style="font-size:10.5px; color:var(--text-sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="gpsSub">Yaxın mağazanı tapmaq üçün toxunun</div>
             </div>
-            <button type="button" class="gps-btn" onclick="detectNearestStore()">Mövqe Al</button>
           </div>
+          <button type="button" class="gps-btn" onclick="detectNearestStore()">Mövqe Al</button>
+        </div>
 
-          <!-- AXTARILABİLƏN MAĞAZA SEÇİMİ (35 MAĞAZA) -->
-          <button type="button" class="picker-trigger" onclick="openStorePicker()">
-            <div class="picker-trigger-left">
-              <span class="material-symbols-rounded">storefront</span>
-              <div style="min-width:0;">
-                <div class="picker-label-small">Ziyarət olunan mağaza</div>
-                <div class="picker-val" id="selectedStoreLabel">Mağaza seçin...</div>
-              </div>
+        <button type="button" class="store-trigger" onclick="openStorePicker()">
+          <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+            <span class="material-symbols-rounded" style="color:var(--brand); font-size:22px;">storefront</span>
+            <div style="min-width:0;">
+              <div style="font-size:10px; font-weight:700; color:var(--text-sub); text-transform:uppercase; letter-spacing:0.6px;">Ziyarət olunan mağaza *</div>
+              <div style="font-size:14.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="selectedStoreLabel">Mağaza seçin...</div>
             </div>
-            <span class="material-symbols-rounded" style="color:var(--text-muted);">expand_more</span>
+          </div>
+          <span class="material-symbols-rounded" style="color:var(--text-muted);">expand_more</span>
+        </button>
+
+        <input type="file" id="cameraCaptureInput" accept="image/*" capture="environment" style="display:none;" onchange="handlePhotoSelected(event)">
+        <input type="file" id="galleryPickInput" accept="image/*" style="display:none;" onchange="handlePhotoSelected(event)">
+
+        <div class="camera-stage" onclick="document.getElementById('cameraCaptureInput').click()">
+          <img id="capturedImagePreview" src="" alt="Ziyarət Fotosu">
+          <button type="button" class="photo-clear-btn" id="photoClearBtn" onclick="clearSelectedPhoto(event)" title="Fotonu sil">
+            <span class="material-symbols-rounded" style="font-size:18px;">close</span>
           </button>
-
-          <!-- GİZLİ INPUTLAR (KAMERA + QALEREYA) -->
-          <input type="file" id="cameraCaptureInput" accept="image/*" capture="environment" style="display:none;" onchange="handlePhotoSelected(event)">
-          <input type="file" id="galleryPickInput" accept="image/*" style="display:none;" onchange="handlePhotoSelected(event)">
-
-          <!-- FOTO PREVYU (İSTƏYƏ BAĞLI) -->
-          <div class="camera-stage" onclick="document.getElementById('cameraCaptureInput').click()">
-            <img id="capturedImagePreview" src="" alt="Ziyarət Fotosu">
-            <button type="button" class="photo-clear-btn" id="photoClearBtn" onclick="clearSelectedPhoto(event)" title="Fotonu sil">
-              <span class="material-symbols-rounded">close</span>
-            </button>
-            <span class="photo-size-badge mono" id="photoSizeBadge"></span>
-            <div id="cameraPlaceholder" style="text-align:center; padding:16px;">
-              <span class="material-symbols-rounded" style="font-size:40px; color:var(--brand); display:block; margin-bottom:6px;">add_a_photo</span>
-              <div style="font-size:13.5px; font-weight:700; color:var(--text-main);">Mağaza Fotosu Çək <span style="font-weight:500; color:var(--text-sub); font-size:12px;">(istəyə bağlı)</span></div>
-              <div style="font-size:11px; color:var(--text-sub); margin-top:3px;">Şəkil əlavə etmədən də ziyarəti göndərə bilərsiniz</div>
-            </div>
+          <span class="photo-size-badge mono" id="photoSizeBadge"></span>
+          <div id="cameraPlaceholder" style="text-align:center; padding:16px;">
+            <span class="material-symbols-rounded" style="font-size:38px; color:var(--brand); display:block; margin-bottom:5px;">add_a_photo</span>
+            <div style="font-size:13.5px; font-weight:700;">Mağaza Fotosu <span style="font-weight:500; color:var(--text-sub); font-size:12px;">(istəyə bağlı)</span></div>
+            <div style="font-size:11px; color:var(--text-sub); margin-top:3px;">Şəkil əlavə etmədən də ziyarəti göndərə bilərsiniz</div>
           </div>
+        </div>
 
-          <div class="dual-photo-btns">
-            <button type="button" class="btn-soft" onclick="document.getElementById('cameraCaptureInput').click()">
-              <span class="material-symbols-rounded">photo_camera</span> Kamera
-            </button>
-            <button type="button" class="btn-soft" onclick="document.getElementById('galleryPickInput').click()">
-              <span class="material-symbols-rounded">photo_library</span> Qalereyadan
-            </button>
-          </div>
-
-          <button class="btn-main" id="btnSubmitVisit" onclick="submitNewVisit()">
-            <span class="material-symbols-rounded">cloud_upload</span> Ziyarəti Göndər
+        <div class="dual-btns">
+          <button type="button" class="btn-soft" onclick="document.getElementById('cameraCaptureInput').click()">
+            <span class="material-symbols-rounded">photo_camera</span> Kamera
+          </button>
+          <button type="button" class="btn-soft" onclick="document.getElementById('galleryPickInput').click()">
+            <span class="material-symbols-rounded">photo_library</span> Qalereya
           </button>
         </div>
+
+        <button class="btn-primary" id="btnSubmitVisit" onclick="submitNewVisit()">
+          <span class="material-symbols-rounded">cloud_upload</span> Ziyarəti Göndər
+        </button>
       </section>
 
       <!-- TAB 4: ŞƏXSİ FOTOLAR -->
       <section id="galleryTab" class="tab-view">
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title"><span class="material-symbols-rounded" style="color:var(--indigo);">collections</span> Şəxsi Foto Arxivim</div>
-            <span class="card-pill mono" id="galleryCountPill">0 foto</span>
-          </div>
-          <div class="search-pill" style="margin-bottom:12px;">
-            <span class="material-symbols-rounded">filter_list</span>
-            <input type="text" id="gallerySearchInput" placeholder="Mağaza adına görə fotoları süz..." oninput="renderGalleryGrid()">
-          </div>
-          <div class="gallery-grid" id="empGalleryGrid"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span style="font-size:12px; font-weight:600; color:var(--text-sub);">Google Drive foto arxivi</span>
+          <span class="mono" style="font-size:11.5px; font-weight:700; color:var(--blue); background:var(--blue-soft); padding:4px 10px; border-radius:99px;" id="galleryCountPill">0 foto</span>
         </div>
+        <div class="search-box">
+          <span class="material-symbols-rounded">filter_list</span>
+          <input type="text" id="gallerySearchInput" placeholder="Mağaza adına görə fotoları süz..." oninput="renderGalleryGrid()">
+        </div>
+        <div class="gallery-grid" id="empGalleryGrid"></div>
       </section>
 
       <!-- TAB 5: REYTİNQ -->
       <section id="leaderboardTab" class="tab-view">
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title"><span class="material-symbols-rounded" style="color:var(--amber);">trophy</span> Komanda Reytinqi</div>
-            <span class="card-pill">Anonim</span>
-          </div>
-          <div id="podiumBox" class="podium-wrap"></div>
-          <div id="leaderboardList"></div>
-        </div>
+        <div id="podiumBox" class="podium-3"></div>
+        <div class="rank-feed" id="leaderboardList"></div>
       </section>
 
     </main>
 
-    <!-- MOBİL ALT NAVİQASİYA -->
-    <nav class="bottom-nav">
-      <button class="bnav-btn active" data-tab="dashboardTab" onclick="switchTab('dashboardTab')">
-        <span class="material-symbols-rounded">dashboard</span><span>Panel</span>
-      </button>
-      <button class="bnav-btn" data-tab="visitsTab" onclick="switchTab('visitsTab')">
-        <span class="material-symbols-rounded">history</span><span>Ziyarətlər</span>
-      </button>
-      <button class="bnav-btn fab-center" data-tab="addVisitTab" onclick="switchTab('addVisitTab')" aria-label="Yeni Ziyarət">
-        <span class="material-symbols-rounded">photo_camera</span>
-      </button>
-      <button class="bnav-btn" data-tab="galleryTab" onclick="switchTab('galleryTab')">
-        <span class="material-symbols-rounded">collections</span><span>Fotolar</span>
-      </button>
-      <button class="bnav-btn" data-tab="leaderboardTab" onclick="switchTab('leaderboardTab')">
-        <span class="material-symbols-rounded">trophy</span><span>Reytinq</span>
-      </button>
+    <!-- iOS BOTTOM TAB BAR (5 ITEMS) -->
+    <nav class="ios-tabbar ios-only-flex" id="iosTabBar">
+      <button class="ios-tab-btn active" data-tab="dashboardTab" onclick="switchTab('dashboardTab')"><span class="material-symbols-rounded">grid_view</span><span>Panel</span></button>
+      <button class="ios-tab-btn" data-tab="visitsTab" onclick="switchTab('visitsTab')"><span class="material-symbols-rounded">history</span><span>Ziyarətlər</span></button>
+      <button class="ios-tab-btn ios-add-tab" data-tab="addVisitTab" onclick="switchTab('addVisitTab')"><span class="material-symbols-rounded">add_circle</span><span>Yeni</span></button>
+      <button class="ios-tab-btn" data-tab="galleryTab" onclick="switchTab('galleryTab')"><span class="material-symbols-rounded">photo_library</span><span>Fotolar</span></button>
+      <button class="ios-tab-btn" data-tab="leaderboardTab" onclick="switchTab('leaderboardTab')"><span class="material-symbols-rounded">emoji_events</span><span>Reytinq</span></button>
+    </nav>
+
+    <!-- ANDROID M3 FLOATING EXTENDED FAB + 4-ITEM PILL NAV BAR -->
+    <button class="m3-fab and-only-flex" id="andFabBtn" onclick="switchTab('addVisitTab')">
+      <span class="material-symbols-rounded">add_a_photo</span> Yeni Ziyarət
+    </button>
+
+    <nav class="m3-navbar and-only-flex" id="andNavBar">
+      <button class="m3-nav-btn active" data-tab="dashboardTab" onclick="switchTab('dashboardTab')"><div class="m3-nav-pill"><span class="material-symbols-rounded">dashboard</span></div><span>Panel</span></button>
+      <button class="m3-nav-btn" data-tab="visitsTab" onclick="switchTab('visitsTab')"><div class="m3-nav-pill"><span class="material-symbols-rounded">history</span></div><span>Ziyarətlər</span></button>
+      <button class="m3-nav-btn" data-tab="galleryTab" onclick="switchTab('galleryTab')"><div class="m3-nav-pill"><span class="material-symbols-rounded">collections</span></div><span>Fotolar</span></button>
+      <button class="m3-nav-btn" data-tab="leaderboardTab" onclick="switchTab('leaderboardTab')"><div class="m3-nav-pill"><span class="material-symbols-rounded">trophy</span></div><span>Reytinq</span></button>
     </nav>
 
   </div>
 </div>
 
-<!-- SHEET: MAĞAZA SEÇİMİ (35 MAĞAZA + AXTARIŞ) -->
+<!-- SHEET: 35 FİLİAL SEÇİCİSİ -->
 <div class="overlay" id="storePickerSheet" onclick="closeSheet('storePickerSheet')">
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
-    <h3 style="font-family:'Plus Jakarta Sans',sans-serif; font-size:16px; margin-bottom:12px;">Mağaza Seçin (35 Filial)</h3>
-    <div class="search-pill">
+    <h3 style="font-size:16px; font-weight:800; margin-bottom:12px;">Mağaza Seçin (35 Filial)</h3>
+    <div class="search-box">
       <span class="material-symbols-rounded">search</span>
       <input type="text" id="storePickerSearch" placeholder="Filial adını yazın..." oninput="renderStorePickerList(this.value)">
     </div>
@@ -1272,33 +1241,42 @@
   </div>
 </div>
 
-<!-- SHEET: PROFİL VƏ ŞİFRƏ -->
+<!-- SHEET: PROFİL, PLATFORM DƏYİŞMƏ VƏ ŞİFRƏ -->
 <div class="overlay" id="profileSheet" onclick="closeSheet('profileSheet')">
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
-    <h3 style="font-family:'Plus Jakarta Sans',sans-serif; font-size:16px; margin-bottom:14px;">Hesab Ayarları</h3>
+    <h3 style="font-size:16px; font-weight:800; margin-bottom:12px;">Tətbiq Dizaynı və Hesab</h3>
+
+    <div style="font-size:11px; font-weight:700; color:var(--text-sub); text-transform:uppercase; letter-spacing:0.6px; margin-bottom:6px;">Telefon İnterfeys Üslubu</div>
+    <div class="os-switcher-sheet">
+      <button type="button" class="os-sheet-btn" id="sheetPickIos" onclick="setPlatform('ios', true)"> iOS (Cupertino)</button>
+      <button type="button" class="os-sheet-btn" id="sheetPickAndroid" onclick="setPlatform('android', true)">Android (Material You)</button>
+    </div>
+
+    <div style="font-size:11px; font-weight:700; color:var(--text-sub); text-transform:uppercase; letter-spacing:0.6px; margin-bottom:6px;">Şifrəni Dəyişdir</div>
     <input type="password" id="oldPassInput" class="sheet-input" placeholder="Cari şifrə">
     <input type="password" id="newPassInput" class="sheet-input" placeholder="Yeni şifrə (min. 4 simvol)">
     <input type="password" id="newPassConfirmInput" class="sheet-input" placeholder="Yeni şifrənin təkrarı">
-    <button class="btn-main" style="margin-bottom:10px;" id="btnSavePass" onclick="handleChangePassword()">
+
+    <button class="btn-primary" style="margin-bottom:10px;" id="btnSavePass" onclick="handleChangePassword()">
       <span class="material-symbols-rounded">key</span> Şifrəni Yenilə
     </button>
-    <button class="btn-soft" style="width:100%; height:44px; color:var(--brand); border-color:rgba(225,29,72,0.3);" onclick="handleLogout()">
+    <button class="btn-soft" style="width:100%; height:44px; color:var(--brand);" onclick="handleLogout()">
       <span class="material-symbols-rounded">logout</span> Hesabdan Çıxış Et
     </button>
   </div>
 </div>
 
-<!-- SHEET: TELEFONA QURAŞDIRMA BƏLƏDÇİSİ -->
+<!-- SHEET: TELEFONA QURAŞDIRMA -->
 <div class="overlay" id="installSheet" onclick="closeSheet('installSheet')">
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
-    <h3 style="font-family:'Plus Jakarta Sans',sans-serif; font-size:16px; margin-bottom:10px;">Telefona Tətbiq Kimi Quraşdır</h3>
-    <div style="font-size:12.5px; color:var(--text-sub); line-height:1.6; margin-bottom:14px;">
-      <p style="margin-bottom:10px;"><b style="color:var(--text-main);">Android (Chrome):</b> Sağ üst küncdəki <b>⋮</b> menyusuna toxunun → <b>"Ana ekrana əlavə et" / "Tətbiqi quraşdır"</b> seçin.</p>
-      <p><b style="color:var(--text-main);">iPhone (Safari):</b> Aşağıdakı <b>Paylaş (↑)</b> düyməsinə toxunun → <b>"Ana ekrana əlavə et"</b> seçin.</p>
+    <h3 style="font-size:16px; font-weight:800; margin-bottom:10px;">Telefona Tətbiq Kimi Quraşdır</h3>
+    <div style="font-size:13px; color:var(--text-sub); line-height:1.6; margin-bottom:16px;">
+      <p style="margin-bottom:10px;"><b style="color:var(--text-main);">iPhone (Safari):</b> Aşağıdakı <b>Paylaş (↑)</b> düyməsinə toxunun → <b>"Ana ekrana əlavə et"</b> seçin.</p>
+      <p><b style="color:var(--text-main);">Android (Chrome):</b> Sağ üst küncdəki <b>⋮</b> menyusuna toxunun → <b>"Ana ekrana əlavə et" / "Tətbiqi quraşdır"</b> seçin.</p>
     </div>
-    <button class="btn-main" onclick="closeSheet('installSheet')">Aydındır</button>
+    <button class="btn-primary" onclick="closeSheet('installSheet')">Aydındır</button>
   </div>
 </div>
 
@@ -1363,6 +1341,8 @@
     `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><rect width="100%" height="100%" fill="#1E293B"/><text x="50%" y="50%" fill="#94A3B8" font-family="Inter,sans-serif" font-size="13" text-anchor="middle" dominant-baseline="middle">Şəkil açılmadı</text></svg>`
   );
 
+  let currentPlatform = 'ios';
+  let currentTabId = 'dashboardTab';
   let currentUser = null;
   let empChartInstance = null;
   let empDailyTrendChartInstance = null;
@@ -1375,7 +1355,7 @@
   let userGpsLocation = null;
 
   window.onload = function() {
-    initTheme();
+    initPlatformAndTheme();
     const saved = localStorage.getItem('BE_EMP_SESSION');
     if (saved) {
       try {
@@ -1385,26 +1365,81 @@
     }
   };
 
-  /* THEME */
-  function initTheme() {
+  /* ==================== PLATFORM (iOS / ANDROID) & THEME ==================== */
+  function detectDefaultPlatform() {
+    const ua = navigator.userAgent || '';
+    if (/iPad|iPhone|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+      return 'ios';
+    }
+    if (/Android/i.test(ua)) return 'android';
+    return 'ios';
+  }
+
+  function initPlatformAndTheme() {
+    const savedOs = localStorage.getItem('PSD_UI_PLATFORM') || detectDefaultPlatform();
+    setPlatform(savedOs, false);
+
     if (localStorage.getItem('PSD_MOB_THEME') === 'dark') {
       document.body.classList.add('dark-mode');
       document.getElementById('themeIcon').innerText = 'light_mode';
-      document.getElementById('metaThemeColor').setAttribute('content', '#0A0D14');
     }
+    syncMetaThemeColor();
+  }
+
+  function setPlatform(os, notify) {
+    currentPlatform = (os === 'android') ? 'android' : 'ios';
+    document.body.classList.remove('os-ios', 'os-android');
+    document.body.classList.add('os-' + currentPlatform);
+    try { localStorage.setItem('PSD_UI_PLATFORM', currentPlatform); } catch (_) {}
+
+    // Update login & settings switchers
+    document.getElementById('loginPickIos').classList.toggle('active', currentPlatform === 'ios');
+    document.getElementById('loginPickAndroid').classList.toggle('active', currentPlatform === 'android');
+    document.getElementById('sheetPickIos').classList.toggle('active', currentPlatform === 'ios');
+    document.getElementById('sheetPickAndroid').classList.toggle('active', currentPlatform === 'android');
+
+    document.getElementById('loginOsHint').innerText =
+      currentPlatform === 'ios' ? 'iOS Cupertino dizaynı aktivdir' : 'Android Material You dizaynı aktivdir';
+    document.getElementById('headerOsTag').innerText =
+      currentPlatform === 'ios' ? 'iOS' : 'Android';
+
+    // Handle iOS/Android grid stats visibility cleanly
+    const iosStats = document.getElementById('iosHeroStats');
+    const andStats = document.getElementById('andHeroStats');
+    if (iosStats) iosStats.style.display = currentPlatform === 'ios' ? 'grid' : 'none';
+    if (andStats) andStats.style.display = currentPlatform === 'android' ? 'grid' : 'none';
+
+    syncMetaThemeColor();
+    updateFabVisibility();
+
+    if (currentUser && allPersonalVisits.length >= 0) {
+      const m = document.getElementById('empMonthSelect').value;
+      if (m) renderDailyTrendFromVisits(m, allPersonalVisits);
+    }
+
+    if (notify) {
+      showToast(currentPlatform === 'ios' ? 'iOS (Cupertino) dizaynı seçildi' : 'Android (Material You) dizaynı seçildi', 'info');
+    }
+  }
+
+  function syncMetaThemeColor() {
+    const isDark = document.body.classList.contains('dark-mode');
+    const color = currentPlatform === 'ios'
+      ? (isDark ? '#000000' : '#F2F2F7')
+      : (isDark ? '#0F1218' : '#F7F5FA');
+    document.getElementById('metaThemeColor').setAttribute('content', color);
   }
 
   function toggleDarkMode() {
     const isDark = document.body.classList.toggle('dark-mode');
-    localStorage.setItem('PSD_MOB_THEME', isDark ? 'dark' : 'light');
+    try { localStorage.setItem('PSD_MOB_THEME', isDark ? 'dark' : 'light'); } catch (_) {}
     document.getElementById('themeIcon').innerText = isDark ? 'light_mode' : 'dark_mode';
-    document.getElementById('metaThemeColor').setAttribute('content', isDark ? '#0A0D14' : '#0F172A');
-    if (allPersonalVisits.length >= 0) {
-      renderDailyTrendFromVisits(document.getElementById('empMonthSelect').value, allPersonalVisits);
-    }
+    syncMetaThemeColor();
+    const m = document.getElementById('empMonthSelect').value;
+    if (m) renderDailyTrendFromVisits(m, allPersonalVisits);
   }
 
-  /* HELPERS */
+  /* ==================== HELPERS ==================== */
   function esc(s) {
     return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
@@ -1451,7 +1486,7 @@
     }
   }
 
-  /* AUTH */
+  /* ==================== AUTH ==================== */
   async function handleLogin() {
     const u = document.getElementById('loginUsername').value.trim();
     const p = document.getElementById('loginPassword').value.trim();
@@ -1509,15 +1544,33 @@
     }
   }
 
-  /* APP INIT */
+  /* ==================== APP INIT & DATA ==================== */
   async function showAppScreen() {
     document.getElementById('loginScreen').style.display = 'none';
     document.getElementById('appShell').style.display = 'block';
     document.getElementById('currentEmpName').innerText = currentUser.name;
     document.getElementById('userInitials').innerText = getInitials(currentUser.name);
-    const firstName = String(currentUser.name || '').split(/\s+/)[0];
-    document.getElementById('heroGreeting').innerText = `Salam, ${firstName}!`;
+    updateDynamicTitle('dashboardTab');
+    setPlatform(currentPlatform, false);
     await fetchAvailableMonths();
+  }
+
+  function updateDynamicTitle(tabId) {
+    const firstName = currentUser ? String(currentUser.name || '').split(/\s+/)[0] : '';
+    const map = {
+      dashboardTab: firstName ? `Salam, ${firstName}` : 'Panel',
+      visitsTab: 'Ziyarətlərim',
+      addVisitTab: 'Yeni Ziyarət',
+      galleryTab: 'Fotolar',
+      leaderboardTab: 'Reytinq'
+    };
+    document.getElementById('dynamicPageTitle').innerText = map[tabId] || 'Panel';
+  }
+
+  function updateFabVisibility() {
+    const fab = document.getElementById('andFabBtn');
+    if (!fab) return;
+    fab.classList.toggle('fab-hidden', currentTabId === 'addVisitTab');
   }
 
   async function fetchAvailableMonths() {
@@ -1534,6 +1587,21 @@
     loadEmployeeCabinetData();
   }
 
+  function parseMonthMeta(monthStr) {
+    const map = {
+      january:0, yanvar:0, february:1, fevral:1, march:2, mart:2,
+      april:3, aprel:3, may:4, mayis:4, june:5, iyun:5, july:6, iyul:6,
+      august:7, avqust:7, september:8, sentyabr:8, october:9, oktyabr:9,
+      november:10, noyabr:10, december:11, dekabr:11
+    };
+    const c = cleanStr(monthStr);
+    const ym = String(monthStr || '').match(/\d{4}/);
+    const year = ym ? parseInt(ym[0], 10) : new Date().getFullYear();
+    let monthIdx = new Date().getMonth();
+    for (const k in map) { if (c.includes(k)) { monthIdx = map[k]; break; } }
+    return { monthIdx, year };
+  }
+
   function updatePacing(monthStr, visits, target) {
     const el = document.getElementById('heroPacingText');
     if (!target || target <= 0) { el.innerText = 'Aylıq hədəf təyin edilməyib'; return; }
@@ -1544,7 +1612,7 @@
       const ratio = Math.max(1, now.getDate()) / totalDays;
       const proj = Math.round(visits / ratio);
       const projPct = Math.round((proj / target) * 100);
-      el.innerText = `Ay sonu proqnozu: ${projPct}% (${proj} ziyarət)`;
+      el.innerText = `Proqnoz: ${projPct}% (${proj} ziyarət)`;
     } else {
       const pct = Math.round((visits / target) * 100);
       el.innerText = `Dövr yekunu: ${pct}% (${visits}/${target})`;
@@ -1571,17 +1639,19 @@
     }
 
     const remain = Math.max(0, target - visits);
-    document.getElementById('empKpiTarget').innerText = target;
-    document.getElementById('empKpiVisits').innerText = visits;
+    document.getElementById('heroVisitsVal').innerText = visits;
+    document.getElementById('heroTargetVal').innerText = target;
     document.getElementById('empKpiPercent').innerText = percent + '%';
-    document.getElementById('empKpiRemain').innerText = remain;
 
-    // Animate Hero Ring
+    ['iosKpiTarget', 'andKpiTarget'].forEach(id => document.getElementById(id).innerText = target);
+    ['iosKpiVisits', 'andKpiVisits'].forEach(id => document.getElementById(id).innerText = visits);
+    ['iosKpiRemain', 'andKpiRemain'].forEach(id => document.getElementById(id).innerText = remain);
+
     const circ = 2 * Math.PI * 38;
     const clamped = Math.min(100, Math.max(0, percent));
     const ring = document.getElementById('heroRingFill');
     ring.style.strokeDashoffset = circ * (1 - clamped / 100);
-    ring.style.stroke = percent >= 90 ? '#34D399' : (percent >= 50 ? '#FBBF24' : '#F43F5E');
+    ring.style.stroke = percent >= 90 ? '#10B981' : (percent >= 50 ? '#F59E0B' : '#E11D48');
 
     updatePacing(month, visits, target);
     renderEmpChart(visits, target);
@@ -1589,7 +1659,7 @@
     if (manual) showToast('Məlumatlar yeniləndi!', 'success');
   }
 
-  /* DRIVE URL HELPERS (FIXES GALLERY 403 & BASE64) */
+  /* ==================== DRIVE GALLERY HELPERS ==================== */
   function extractDriveId(raw) {
     if (!raw) return null;
     const str = String(raw).trim();
@@ -1604,9 +1674,7 @@
   function buildPhotoCandidates(item) {
     const raw = typeof item === 'string' ? item : (item.url || item.originalUrl || item.rawDriveUrl || item.link || '');
     const str = String(raw || '').trim();
-    if (str.startsWith('data:image')) {
-      return { thumbs: [str], fulls: [str], driveView: '' };
-    }
+    if (str.startsWith('data:image')) return { thumbs: [str], fulls: [str], driveView: '' };
     const id = extractDriveId(str);
     if (!id) return { thumbs: [str || FALLBACK_SVG], fulls: [str || FALLBACK_SVG], driveView: str.startsWith('http') ? str : '' };
     return {
@@ -1636,7 +1704,7 @@
   }
 
   async function loadEmpVisitsAndPhotos(month) {
-    document.getElementById('empVisitsList').innerHTML = '<div class="skeleton" style="height:58px; margin-bottom:8px;"></div><div class="skeleton" style="height:58px;"></div>';
+    document.getElementById('empVisitsList').innerHTML = '<div class="skeleton" style="height:56px; margin-bottom:8px;"></div><div class="skeleton" style="height:56px;"></div>';
     document.getElementById('empGalleryGrid').innerHTML = '<div class="skeleton" style="height:145px;"></div><div class="skeleton" style="height:145px;"></div>';
 
     const visits = await apiCall('getLiveData', { month, emp: currentUser.name }) || [];
@@ -1646,14 +1714,11 @@
 
     const rawImgs = await apiCall('getImagesByMonthAndEmp', { month, emp: currentUser.name });
     const list = Array.isArray(rawImgs) ? rawImgs : (Array.isArray(rawImgs?.data) ? rawImgs.data : []);
-    galleryItems = list.map(i => {
-      const c = buildPhotoCandidates(i);
-      return {
-        store: (typeof i === 'object' && i.store) ? i.store : 'Mağaza',
-        date: (typeof i === 'object' && i.date) ? i.date : '',
-        ...c
-      };
-    });
+    galleryItems = list.map(i => ({
+      store: (typeof i === 'object' && i.store) ? i.store : 'Mağaza',
+      date: (typeof i === 'object' && i.date) ? i.date : '',
+      ...buildPhotoCandidates(i)
+    }));
     renderGalleryGrid();
   }
 
@@ -1664,16 +1729,20 @@
       box.innerHTML = '<div class="empty-box"><span class="material-symbols-rounded">event_busy</span>Bu ay üçün ziyarət qeydi tapılmadı.</div>';
       return;
     }
-    box.innerHTML = data.map((v, i) => `
-      <div class="visit-row">
-        <div class="visit-idx">${String(i + 1).padStart(2, '0')}</div>
-        <div class="visit-info">
-          <div class="visit-store">${esc(v.store || '-')}</div>
-          <div class="visit-date mono">${esc(v.date || '-')}</div>
-        </div>
-        <span class="visit-photo-pill mono"><span class="material-symbols-rounded" style="font-size:14px;">photo_camera</span> ${v.photosCount ?? 0}</span>
-      </div>
-    `).join('');
+    box.innerHTML = data.map((v, i) => {
+      const cnt = Number(v.photosCount ?? 0);
+      return `
+        <div class="visit-item">
+          <div class="visit-num">${String(i + 1).padStart(2, '0')}</div>
+          <div class="visit-meta">
+            <div class="visit-store">${esc(v.store || '-')}</div>
+            <div class="visit-date mono">${esc(v.date || '-')}</div>
+          </div>
+          <span class="visit-photo-tag ${cnt === 0 ? 'zero' : ''}">
+            <span class="material-symbols-rounded" style="font-size:13px;">photo_camera</span> ${cnt}
+          </span>
+        </div>`;
+    }).join('');
   }
 
   function filterVisitsList(q) {
@@ -1698,8 +1767,7 @@
           <div class="photo-tile-store">${esc(g.store)}</div>
           ${g.date ? `<div style="font-size:10px; color:var(--text-muted);" class="mono">${esc(g.date)}</div>` : ''}
         </div>
-      </div>
-    `).join('');
+      </div>`).join('');
   }
 
   function openLightboxByIdx(idx) {
@@ -1725,7 +1793,7 @@
     openLightboxByIdx((currentLightboxIdx + d + filteredGallery.length) % filteredGallery.length);
   }
 
-  /* SMART GPS & NEAREST STORE */
+  /* ==================== GPS & 35 STORE PICKER ==================== */
   function haversineKm(lat1, lon1, lat2, lon2) {
     const R = 6371, rad = Math.PI / 180;
     const dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
@@ -1761,7 +1829,6 @@
     );
   }
 
-  /* STORE PICKER SHEET */
   function openStorePicker() {
     document.getElementById('storePickerSearch').value = '';
     renderStorePickerList('');
@@ -1771,22 +1838,20 @@
 
   function renderStorePickerList(query) {
     const q = cleanStr(query);
-    let list = STORES_DB.map(s => {
-      const km = userGpsLocation ? haversineKm(userGpsLocation.latitude, userGpsLocation.longitude, s.lat, s.lng) : null;
-      return { ...s, km };
-    });
+    let list = STORES_DB.map(s => ({
+      ...s,
+      km: userGpsLocation ? haversineKm(userGpsLocation.latitude, userGpsLocation.longitude, s.lat, s.lng) : null
+    }));
     if (q) list = list.filter(s => cleanStr(s.name).includes(q));
     if (userGpsLocation) list.sort((a, b) => a.km - b.km);
 
     document.getElementById('storePickerList').innerHTML = list.map(s => {
       const dist = s.km !== null ? (s.km < 1 ? `${Math.round(s.km*1000)} m` : `${s.km.toFixed(1)} km`) : '';
-      const active = selectedStoreName === s.name ? 'selected' : '';
       return `
-        <div class="store-opt-item ${active}" onclick="selectStore('${s.name.replace(/'/g,"\\'")}', true)">
+        <div class="store-opt ${selectedStoreName === s.name ? 'selected' : ''}" onclick="selectStore('${s.name.replace(/'/g,"\\'")}', true)">
           <span style="font-size:13.5px; font-weight:600;">${esc(s.name)}</span>
-          ${dist ? `<span class="mono" style="font-size:11px; color:var(--emerald); font-weight:700;">${dist}</span>` : ''}
-        </div>
-      `;
+          ${dist ? `<span class="mono" style="font-size:11px; color:var(--green); font-weight:700;">${dist}</span>` : ''}
+        </div>`;
     }).join('') || '<div class="empty-box">Filial tapılmadı</div>';
   }
 
@@ -1796,7 +1861,7 @@
     if (close) closeSheet('storePickerSheet');
   }
 
-  /* PHOTO COMPRESSION */
+  /* ==================== OPTIONAL PHOTO & SUBMIT ==================== */
   function handlePhotoSelected(event) {
     const file = event.target.files[0];
     event.target.value = '';
@@ -1879,22 +1944,7 @@
     }
   }
 
-  /* CHARTS (FIXED DECEMBER BUG) */
-  function parseMonthMeta(monthStr) {
-    const map = {
-      january:0, yanvar:0, february:1, fevral:1, march:2, mart:2,
-      april:3, aprel:3, may:4, mayis:4, june:5, iyun:5, july:6, iyul:6,
-      august:7, avqust:7, september:8, sentyabr:8, october:9, oktyabr:9,
-      november:10, noyabr:10, december:11, dekabr:11
-    };
-    const c = cleanStr(monthStr);
-    const ym = String(monthStr || '').match(/\d{4}/);
-    const year = ym ? parseInt(ym[0], 10) : new Date().getFullYear();
-    let monthIdx = new Date().getMonth();
-    for (const k in map) { if (c.includes(k)) { monthIdx = map[k]; break; } }
-    return { monthIdx, year };
-  }
-
+  /* ==================== CHARTS ==================== */
   function renderDailyTrendFromVisits(monthStr, visitsArray) {
     const { monthIdx, year } = parseMonthMeta(monthStr);
     const days = new Date(year, monthIdx + 1, 0).getDate();
@@ -1912,25 +1962,29 @@
     const ctx = document.getElementById('empDailyTrendChart').getContext('2d');
     if (empDailyTrendChartInstance) empDailyTrendChartInstance.destroy();
 
+    const isDark = document.body.classList.contains('dark-mode');
+    const accent = currentPlatform === 'ios' ? (isDark ? '#FF375F' : '#E11D48') : (isDark ? '#FF5C7C' : '#C81E4B');
+    const tickCol = isDark ? '#94A3B8' : '#64748B';
+    const gridCol = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)';
+
     const grad = ctx.createLinearGradient(0, 0, 0, 145);
-    grad.addColorStop(0, 'rgba(225, 29, 72, 0.30)');
+    grad.addColorStop(0, 'rgba(225, 29, 72, 0.28)');
     grad.addColorStop(1, 'rgba(225, 29, 72, 0.0)');
-    const tickCol = document.body.classList.contains('dark-mode') ? '#94A3B8' : '#64748B';
-    const gridCol = document.body.classList.contains('dark-mode') ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)';
 
     empDailyTrendChartInstance = new Chart(ctx, {
-      type: 'line',
+      type: currentPlatform === 'android' ? 'bar' : 'line',
       data: {
         labels,
         datasets: [{
           data: values,
-          borderColor: '#E11D48',
-          borderWidth: 2.5,
-          backgroundColor: grad,
-          fill: true,
+          borderColor: accent,
+          borderWidth: currentPlatform === 'android' ? 0 : 2.5,
+          backgroundColor: currentPlatform === 'android' ? accent : grad,
+          borderRadius: currentPlatform === 'android' ? 99 : 0,
+          fill: currentPlatform === 'ios',
           tension: 0.38,
           pointRadius: 2.5,
-          pointBackgroundColor: '#E11D48'
+          pointBackgroundColor: accent
         }]
       },
       options: {
@@ -1956,8 +2010,8 @@
       data: {
         labels: ['Ay'],
         datasets: [
-          { label: 'İcra Olunan', data: [visits], backgroundColor: '#10B981', borderRadius: 8 },
-          { label: 'Qalan', data: [remain], backgroundColor: 'rgba(148,163,184,0.22)', borderRadius: 8 }
+          { label: 'İcra Olunan', data: [visits], backgroundColor: '#10B981', borderRadius: 10 },
+          { label: 'Qalan', data: [remain], backgroundColor: 'rgba(148,163,184,0.22)', borderRadius: 10 }
         ]
       },
       options: {
@@ -1973,7 +2027,7 @@
     });
   }
 
-  /* LEADERBOARD PODIUM + LIST */
+  /* ==================== LEADERBOARD ==================== */
   function renderLeaderboard(allEmps) {
     const podium = document.getElementById('podiumBox');
     const listBox = document.getElementById('leaderboardList');
@@ -1985,22 +2039,21 @@
 
     const sorted = [...allEmps].sort((a, b) => (b.visits - a.visits) || (b.percent - a.percent));
     const top3 = sorted.slice(0, 3);
-    const podiumOrder = [top3[1], top3[0], top3[2]];
+    const order = [top3[1], top3[0], top3[2]];
     const medals = ['🥈', '🥇', '🥉'];
 
-    podium.innerHTML = podiumOrder.map((emp, pos) => {
+    podium.innerHTML = order.map((emp, pos) => {
       if (!emp) return '<div></div>';
       const realIdx = pos === 1 ? 0 : (pos === 0 ? 1 : 2);
       const isMe = cleanStr(emp.emp) === cleanStr(currentUser.name);
       const lbl = isMe ? 'SİZ' : `Əməkdaş #${realIdx + 1}`;
       return `
-        <div class="podium-card ${pos === 1 ? 'p-first' : ''}">
-          <div class="podium-medal">${medals[pos]}</div>
-          <div class="podium-name">${esc(lbl)}</div>
-          <div class="podium-val">${emp.visits}</div>
-          <div class="podium-pct">${emp.percent}%</div>
-        </div>
-      `;
+        <div class="podium-card ${pos === 1 ? 'first' : ''}">
+          <div style="font-size:${pos === 1 ? 24 : 20}px;">${medals[pos]}</div>
+          <div style="font-size:11px; font-weight:700; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(lbl)}</div>
+          <div class="mono" style="font-size:${pos === 1 ? 17 : 15}px; font-weight:800; color:var(--brand); margin-top:2px;">${emp.visits}</div>
+          <div class="mono" style="font-size:10px; font-weight:700; color:var(--green);">${emp.percent}%</div>
+        </div>`;
     }).join('');
 
     listBox.innerHTML = sorted.map((emp, idx) => {
@@ -2009,22 +2062,27 @@
       return `
         <div class="rank-row ${isMe ? 'me' : ''}">
           <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-            <span class="mono" style="font-size:12px; font-weight:700; color:var(--text-sub); width:26px;">#${idx + 1}</span>
-            <span style="font-size:13px; font-weight:700; color:${isMe ? 'var(--brand)' : 'var(--text-main)'}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(lbl)}</span>
+            <span class="mono" style="font-size:12px; font-weight:700; color:var(--text-sub); width:24px;">#${idx + 1}</span>
+            <span style="font-size:13.5px; font-weight:700; color:${isMe ? 'var(--brand)' : 'var(--text-main)'}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(lbl)}</span>
           </div>
-          <span class="mono" style="font-size:12px; font-weight:700; color:var(--emerald); flex-shrink:0;">${emp.visits} (${emp.percent}%)</span>
-        </div>
-      `;
+          <span class="mono" style="font-size:12px; font-weight:700; color:var(--green); flex-shrink:0;">${emp.visits} (${emp.percent}%)</span>
+        </div>`;
     }).join('');
   }
 
-  /* NAVIGATION */
+  /* ==================== NAVIGATION ==================== */
   function switchTab(tabId) {
+    currentTabId = tabId;
     document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
-    document.querySelectorAll('.bnav-btn').forEach(el => el.classList.remove('active'));
-    document.getElementById(tabId).classList.add('active');
-    const activeBtn = document.querySelector(`.bnav-btn[data-tab="${tabId}"]`);
-    if (activeBtn) activeBtn.classList.add('active');
+    document.querySelectorAll('.ios-tab-btn, .m3-nav-btn').forEach(el => el.classList.remove('active'));
+
+    const target = document.getElementById(tabId);
+    if (target) target.classList.add('active');
+
+    document.querySelectorAll(`.ios-tab-btn[data-tab="${tabId}"], .m3-nav-btn[data-tab="${tabId}"]`).forEach(b => b.classList.add('active'));
+
+    updateDynamicTitle(tabId);
+    updateFabVisibility();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 </script>
